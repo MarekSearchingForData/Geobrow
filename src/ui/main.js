@@ -8,7 +8,7 @@ import * as Council from './council.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
-const SAVE_KEY = 'meridian.save.v4'; // bumped when the world gains fields older saves lack
+const SAVE_KEY = 'meridian.save.v5'; // bumped when the world gains fields older saves lack
 const SPEED_MS = [0, 1000, 400, 120];
 const FEATURED = [
   ['USA', 'The incumbent superpower'], ['CHN', 'The challenger'], ['IND', 'The rising giant'], ['RUS', 'At war, under sanctions'],
@@ -33,6 +33,9 @@ let markerLayer;
 let lastPanelKey = '';
 let councilBusy = false;
 let flowsOn = false;
+let forcesOn = false;
+let unitLayer;
+let zoomK = 1;
 let cabinetBusy = false;
 let cabinetPlan = null;
 let cabinetNote = '';
@@ -92,11 +95,14 @@ function drawMap() {
     .on('pointerleave', () => ($('tip').hidden = true));
   flowLayer = root.append('g');
   markerLayer = root.append('g');
+  unitLayer = root.append('g').on('click', (ev) => { const g = ev.target.closest('[data-go]'); if (g && world?.C[g.dataset.go]) pick(g.dataset.go); });
   mapSize = [W, H];
   for (const [id, ll] of Object.entries(data.geo.centroids)) centroidXY[id] = projection(ll);
   svg.call(zoom().scaleExtent([1, 12]).translateExtent([[0, 0], [W, H]]).on('zoom', (ev) => {
     root.attr('transform', ev.transform);
     markerLayer.selectAll('circle').attr('r', function () { return this.dataset.r / Math.sqrt(ev.transform.k); });
+    zoomK = ev.transform.k;
+    unitLayer.attr('class', zoomK > 2.2 ? 'near' : '');
   }));
 }
 
@@ -241,7 +247,8 @@ function renderMap() {
   }
   markerLayer.html(marks.join(''));
   flowLayer.html(flowArcs());
-  $('legend').innerHTML = m.legend() + `<span class="key"><i class="dot war"></i>War<i class="dot civ"></i>Civil war${mode === 'conflict' ? '<i class="dot ring"></i>Flashpoint' : ''}</span>` + (flowsOn ? `<span class="sub">Arrows: ${E.FLOW_GROUPS[flowGroup].label.toLowerCase()}, 2023 trade${selected ? ` of ${nm(selected)}` : ', largest links'} · red = disrupted</span>` : '');
+  unitLayer.html(forceMarks());
+  $('legend').innerHTML = m.legend() + `<span class="key"><i class="dot war"></i>War<i class="dot civ"></i>Civil war${mode === 'conflict' ? '<i class="dot ring"></i>Flashpoint' : ''}</span>` + (forcesOn ? '<span class="key"><i class="dot sq"></i>Army<i class="dot tri"></i>Fleet<i class="dot dia"></i>Strait</span>' : '') + (flowsOn ? `<span class="sub">Arrows: ${E.FLOW_GROUPS[flowGroup].label.toLowerCase()}, 2023 trade${selected ? ` of ${nm(selected)}` : ', largest links'} · red = disrupted</span>` : '');
 }
 
 // ---------- top bar ----------
@@ -535,6 +542,102 @@ function confirmShock() {
   });
 }
 
+// ---------- armed forces ----------
+function unitClass(owner) {
+  const p = world.player;
+  if (p) {
+    if (owner === p) return 'u-me';
+    if (E.atWar(world, p, owner)) return 'u-foe';
+    if (E.allied(world, p, owner)) return 'u-ally';
+    return E.opinion(world, p, owner) < -30 ? 'u-foe' : 'u-neutral';
+  }
+  const camp = campOf(owner);
+  return camp ? `u-${camp[0]}` : 'u-neutral';
+}
+
+function unitShape(kind, x, y, size, cls, title, extra = '') {
+  const s = size.toFixed(1);
+  // Armies are blocks, fleets are wedges. data-r lets the zoom handler keep them a constant size.
+  const shape = kind === 'army'
+    ? `<rect x="${-size}" y="${-size * 0.7}" width="${size * 2}" height="${size * 1.4}" rx="1"></rect>`
+    : `<path d="M0,${-size * 1.1}L${size * 1.1},${size * 0.8}L${-size * 1.1},${size * 0.8}Z"></path>`;
+  return `<g class="unit ${cls}" transform="translate(${x.toFixed(1)},${y.toFixed(1)})" data-s="${s}" ${extra}>${shape}<title>${title}</title></g>`;
+}
+
+function forceMarks() {
+  if (!forcesOn || !world.units) return '';
+  const out = [];
+  // Straits are places too.
+  for (const cp of world.chokepoints) {
+    const xy = projection(E.CP_POS[cp.id] ?? [0, 0]);
+    if (!E.CP_POS[cp.id]) continue;
+    out.push(`<path class="strait${cp.flow < 0.7 ? ' shut' : ''}" transform="translate(${xy[0].toFixed(1)},${xy[1].toFixed(1)})" d="M0,-5L5,0L0,5L-5,0Z"><title>${esc(cp.name)}: ${Math.round(cp.flow * 100)}% of normal traffic</title></path>`);
+  }
+  const groups = new Map(); // place -> owner|kind -> { n, str, mission }
+  for (const u of world.units) {
+    if (u.dest) {
+      const from = projection(E.unitPosition(world, u));
+      const to = projection(E.isCp(u.dest) ? E.CP_POS[u.dest.slice(3)] : data.geo.centroids[u.dest]);
+      if (!from || !to) continue;
+      out.push(`<line class="march ${unitClass(u.owner)}" x1="${from[0].toFixed(1)}" y1="${from[1].toFixed(1)}" x2="${to[0].toFixed(1)}" y2="${to[1].toFixed(1)}"></line>`);
+      out.push(unitShape(u.kind, from[0], from[1], 3.4, `${unitClass(u.owner)} moving`, `${nm(u.owner)} ${E.unitName(u)}, bound for ${esc(E.placeName(world, u.dest))}, arriving in ${Math.max(1, u.eta - world.turn)} month${u.eta - world.turn > 1 ? 's' : ''}`));
+      continue;
+    }
+    const g = groups.get(u.at) ?? groups.set(u.at, new Map()).get(u.at);
+    const k = `${u.owner}|${u.kind}`;
+    const e = g.get(k) ?? g.set(k, { owner: u.owner, kind: u.kind, n: 0, str: 0, mission: u.mission }).get(k);
+    e.n++;
+    e.str += E.unitStrength(world, u);
+    if (u.mission === 'blockade') e.mission = 'blockade';
+  }
+  for (const [place, g] of groups) {
+    const base = projection(E.isCp(place) ? E.CP_POS[place.slice(3)] : data.geo.centroids[place]);
+    if (!base) continue;
+    const list = [...g.values()].sort((a, b) => (a.owner === place ? -1 : 1) - (b.owner === place ? -1 : 1) || b.str - a.str);
+    list.forEach((e, i) => {
+      const home = e.owner === place;
+      const x = base[0] + ((i % 4) - Math.min(list.length - 1, 3) / 2) * 9;
+      const y = base[1] + 9 + Math.floor(i / 4) * 9;
+      const size = E.clamp(1.6 + Math.sqrt(e.str) * 0.75, 2.2, 7);
+      const where = E.isCp(place) ? `on ${esc(E.placeName(world, place))}` : home ? 'at home' : `in ${nm(place)}`;
+      const what = `${e.n} ${e.kind === 'army' ? (e.n > 1 ? 'armies' : 'army') : e.n > 1 ? 'fleets' : 'fleet'}`;
+      out.push(unitShape(e.kind, x, y, size, `${unitClass(e.owner)}${home ? '' : ' abroad'}${e.mission === 'blockade' ? ' blockade' : ''}`, `${nm(e.owner)}: ${what}, strength ${e.str.toFixed(1)}, ${where}${E.isCp(place) ? ` (${E.MISSIONS[e.mission].toLowerCase()})` : ''}`, E.isCp(place) ? '' : `data-go="${place}"`));
+    });
+  }
+  return out.join('');
+}
+
+function forcesHereBlock(id) {
+  if (!world.units) return '';
+  const here = E.unitsAt(world, id);
+  const coming = world.units.filter((u) => u.dest === id);
+  if (!here.length && !coming.length) return '';
+  const by = {};
+  for (const u of here) { const e = (by[u.owner] ??= { army: 0, fleet: 0, str: 0 }); e[u.kind]++; e.str += E.unitStrength(world, u); }
+  const rows = Object.entries(by).sort((a, b) => (a[0] === id ? -1 : 1) - (b[0] === id ? -1 : 1) || b[1].str - a[1].str);
+  const known = world.player && id !== world.player ? E.knowledge(world, id) : 100;
+  return `<div><h3 class="lbl">Forces here</h3><div class="list">${rows.map(([o, e]) => `<div class="row"><span>${o === id ? 'Its own' : nm(o)}: ${[e.army && `${e.army} arm${e.army > 1 ? 'ies' : 'y'}`, e.fleet && `${e.fleet} fleet${e.fleet > 1 ? 's' : ''}`].filter(Boolean).join(', ')}</span><span class="num sub">${known < 60 && o !== world.player ? '~' : ''}${e.str.toFixed(1)}</span></div>`).join('')}</div>
+    ${coming.length ? `<div class="sub" style="margin-top:4px">On the way: ${coming.map((u) => `${nm(u.owner)} ${E.unitName(u)} (${Math.max(1, u.eta - world.turn)} mo)`).join(', ')}.</div>` : ''}</div>`;
+}
+
+function armedForcesBlock(p) {
+  const mine = E.unitsOf(world, p);
+  if (!mine.length) return '<div><h3 class="lbl">Armed forces</h3><div class="sub">Your forces are too small to field formations worth directing.</div></div>';
+  const row = (u) => {
+    const where = u.dest ? `→ ${esc(E.placeName(world, u.dest))}, ${Math.max(1, u.eta - world.turn)} mo` : u.at === p ? 'At home' : esc(E.placeName(world, u.at));
+    const onStrait = u.kind === 'fleet' && E.isCp(u.dest ?? u.at);
+    const orders = onStrait ? `<select data-unitmission="${u.id}" aria-label="Orders for ${E.unitName(u)}">${['patrol', 'escort', 'blockade'].map((m) => `<option value="${m}" ${u.mission === m ? 'selected' : ''}>${E.MISSIONS[m]}</option>`).join('')}</select>` : '';
+    const recall = u.at !== p || u.dest ? `<button class="ghost" data-act="recall" data-unit="${u.id}" style="padding:1px 7px;font-size:12px">Recall</button>` : '';
+    return `<tr><td>${E.unitName(u)}</td><td class="r num">${E.unitStrength(world, u).toFixed(1)}</td><td>${where}</td><td class="r"><span class="inline" style="justify-content:flex-end">${orders}${recall}</span></td></tr>`;
+  };
+  const fleetFree = mine.some((u) => u.kind === 'fleet' && u.at === p && !u.dest);
+  const away = mine.reduce((s, u) => s + (u.at !== p || u.dest ? E.unitStrength(world, u) : 0), 0);
+  return `<div><div class="row"><h3 class="lbl">Armed forces</h3><button class="ghost" data-ui="forces" style="padding:2px 8px;font-size:12px">${forcesOn ? 'Hide on map' : 'Show on map'}</button></div>
+    <table><thead><tr><th>Formation</th><th class="r">Strength</th><th>Where</th><th></th></tr></thead><tbody>${mine.map(row).join('')}</tbody></table>
+    <div class="sub" style="margin-top:6px">${away > 0 ? `${away.toFixed(1)} of ${me().forces.toFixed(1)} strength is away from home: it costs more, and it is missing if you are attacked. ` : ''}To station a formation in a country or send it to a front, select the country and use Send an army or Send a fleet. Armies with an ally deter an attack on it; armies at a front fight at full weight.</div>
+    ${mine.some((u) => u.kind === 'fleet') ? `<div class="inline" style="margin-top:6px"><select id="cpSel" aria-label="Strait">${world.chokepoints.filter((c) => E.CP_POS[c.id]).map((c) => `<option value="cp:${c.id}">${esc(c.name)}</option>`).join('')}</select><select id="cpMission" aria-label="Orders"><option value="escort">Escort shipping</option><option value="patrol">Show the flag</option><option value="blockade">Blockade</option></select><button class="ghost" data-ui="sendFleet" ${fleetFree ? '' : 'disabled title="No fleet is free at home"'}>Send a fleet</button></div>` : ''}</div>`;
+}
+
 function countryPanel(id) {
   const c = world.C[id];
   const p = world.player;
@@ -565,12 +668,14 @@ function countryPanel(id) {
       ${c.overlord === p ? actionButton('release', { type: 'release', target: id }) : ''}
       ${E.chipLeverage(world, p) >= 0.03 ? actionButton('chipban', { type: 'chipban', target: id }, { label: world.chipControls[`${p}>${id}`] ? 'Tighten chip controls' : 'Impose chip controls' }) : ''}
       ${world.chipControls[`${p}>${id}`] ? actionButton('chiplift', { type: 'chiplift', target: id }) : ''}
+      ${actionButton('deploy', { type: 'deploy', kind: 'army', to: id }, { label: 'Send an army', extra: (r) => `arrives in ${r.months} mo · ${r.idle} free at home` })}
+      ${E.unitsOf(world, p).some((u) => u.kind === 'fleet') ? actionButton('deploy', { type: 'deploy', kind: 'fleet', to: id }, { label: 'Send a fleet', extra: (r) => `arrives in ${r.months} mo · ${r.idle} free at home` }) : ''}
       ${me().nukes > 0 ? actionButton('strike', { type: 'strike', target: id, level: 'tactical' }, { danger: true, wide: true, extra: (r) => `you hold ${r.mine.toLocaleString('en')} warheads, they hold ${r.theirs.toLocaleString('en')}` }) : ''}
       ${actionButton('war', { type: 'war', target: id }, { danger: true, wide: true, extra: (r) => `${Math.round(r.odds * 100)}% odds of winning${r.nuclear ? ' · nuclear umbrella' : ''}` })}
     </div></div>`;
   }
 
-  html += activityBlock(id) + governmentBlock(id) + resourceBlock(id) + tradeBlock(id);
+  html += forcesHereBlock(id) + activityBlock(id) + governmentBlock(id) + resourceBlock(id) + tradeBlock(id);
   const wars = E.warsOf(world, id);
   if (wars.length) html += `<div><h3 class="lbl">Wars</h3><div class="list" style="gap:8px">${wars.map(warCard).join('')}</div></div>`;
 
@@ -676,7 +781,7 @@ function nationPanel() {
     ${statusChips(p)}${ordersBlock()}${statGrid(c)}
     ${hist.length > 2 ? `<div><div class="row"><span class="lbl">Your power over time</span><span class="num sub">${hist.at(-1).toFixed(2)}</span></div>${sparkline(hist)}</div>` : ''}
     ${budgetBlock(c)}
-    ${governmentBlock(p)}${resourceBlock(p)}${tradeBlock(p)}${leversBlock(p)}
+    ${governmentBlock(p)}${resourceBlock(p)}${armedForcesBlock(p)}${tradeBlock(p)}${leversBlock(p)}
     ${wars.length ? `<div><h3 class="lbl">Your wars</h3><div class="list" style="gap:8px">${wars.map(warCard).join('')}</div></div>` : ''}
     <div><h3 class="lbl">Blocs and pacts</h3><div class="list">
       ${blocs.map((a) => `<div class="row"><span>${esc(a.name)} <span class="sub">${a.defense ? 'defence' : a.econ ? 'economic' : 'forum'} · ${a.members.length}</span></span><button class="ghost" data-act="leave" data-alliance="${a.id}" title="${E.COST.leave} influence">Leave</button></div>`).join('') || '<span class="sub">You belong to no bloc.</span>'}
@@ -984,7 +1089,7 @@ async function runCouncil() {
 
 function renderModes() {
   $('modes').innerHTML = Object.entries(MODES).map(([k, m]) => `<button data-mode="${k}" aria-pressed="${k === mode}">${m.label}</button>`).join('') +
-    (world?.trade ? `<span class="sep"></span><button data-flows="1" aria-pressed="${flowsOn}" title="Draw real trade flows on the map">Flows</button><select id="flowSel" aria-label="Which goods to show" ${flowsOn ? '' : 'hidden'}>${Object.entries(E.FLOW_GROUPS).map(([k, g]) => `<option value="${k}" ${k === flowGroup ? 'selected' : ''}>${g.label}</option>`).join('')}</select>` : '');
+    (world?.trade ? `<span class="sep"></span><button data-forces="1" aria-pressed="${forcesOn}" title="Show armies and fleets on the map">Forces</button><button data-flows="1" aria-pressed="${flowsOn}" title="Draw real trade flows on the map">Flows</button><select id="flowSel" aria-label="Which goods to show" ${flowsOn ? '' : 'hidden'}>${Object.entries(E.FLOW_GROUPS).map(([k, g]) => `<option value="${k}" ${k === flowGroup ? 'selected' : ''}>${g.label}</option>`).join('')}</select>` : '');
 }
 
 // ---------- events ----------
@@ -997,6 +1102,7 @@ function wire() {
     const b = ev.target.closest('button');
     if (!b) return;
     if (b.dataset.flows) flowsOn = !flowsOn;
+    else if (b.dataset.forces) forcesOn = !forcesOn;
     else mode = b.dataset.mode;
     renderModes();
     renderMap();
@@ -1030,6 +1136,14 @@ function wire() {
   });
   $('panel').addEventListener('change', (ev) => {
     if (ev.target.dataset.budget) { ev.target.blur(); autosave(); }
+    if (ev.target.dataset.unitmission) {
+      const res = E.act(world, world.player, { type: 'mission', unit: Number(ev.target.dataset.unitmission), mission: ev.target.value });
+      toast(res.ok ? res.text : res.reason);
+      ev.target.blur();
+      autosave();
+      return render(true);
+    }
+    if (ev.target.id === 'cpSel' || ev.target.id === 'cpMission') return;
     if (ev.target.dataset.lab) { lab[ev.target.dataset.lab] = ev.target.value; ev.target.blur(); return renderPanel(true); }
     if (ev.target.id === 'autoCab') { world.cabinetAuto = ev.target.checked; ev.target.blur(); autosave(); }
     if (ev.target.id === 'councilTier') { world.council = { on: !!world.council?.on, tier: ev.target.value }; ev.target.blur(); autosave(); }
@@ -1041,6 +1155,15 @@ function wire() {
     if (el.dataset.news) { newsFilter = el.dataset.news; return renderPanel(true); }
     if (el.dataset.ui === 'new') return showStart();
     if (el.dataset.ui === 'labFire') return confirmShock();
+    if (el.dataset.ui === 'forces') { forcesOn = !forcesOn; renderModes(); return render(true); }
+    if (el.dataset.ui === 'sendFleet') {
+      const res = E.act(world, world.player, { type: 'deploy', kind: 'fleet', to: $('cpSel').value, mission: $('cpMission').value });
+      toast(res.ok ? res.text : res.reason);
+      if (res.ok) forcesOn = true;
+      autosave();
+      renderModes();
+      return render(true);
+    }
     if (el.dataset.ui === 'briefPrev') { briefIndex++; return renderPanel(true); }
     if (el.dataset.ui === 'briefNext') { briefIndex--; return renderPanel(true); }
     if (el.dataset.ui === 'briefWrite') return writeBrief();
@@ -1068,7 +1191,7 @@ function wire() {
     const d = el.dataset;
     if (d.act === 'war') return confirmWar(d.target);
     if (d.act === 'strike') return confirmStrike(d.target);
-    const action = { type: d.act, target: d.target, sev: d.sev ? Number(d.sev) : undefined, war: d.war ? Number(d.war) : undefined, side: d.side, terms: d.terms, commodity: d.commodity, alliance: d.alliance ?? (d.act === 'join' ? $('joinSel')?.value : undefined) };
+    const action = { type: d.act, target: d.target, sev: d.sev ? Number(d.sev) : undefined, war: d.war ? Number(d.war) : undefined, side: d.side, terms: d.terms, commodity: d.commodity, kind: d.kind, to: d.to, unit: d.unit ? Number(d.unit) : undefined, alliance: d.alliance ?? (d.act === 'join' ? $('joinSel')?.value : undefined) };
     const res = E.act(world, world.player, action);
     toast(res.ok ? res.text : res.reason);
     autosave();

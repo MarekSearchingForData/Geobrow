@@ -145,6 +145,27 @@ button { cursor: pointer; }
 #map .nuked { fill: var(--panel); stroke: var(--foe); stroke-width: 3; vector-effect: non-scaling-stroke; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) { #map .nuked { animation: pulse 1.8s ease-in-out infinite; } }
 @keyframes pulse { 50% { stroke-opacity: 0.25; } }
+#map .unit rect, #map .unit path { stroke: var(--panel); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#map .unit { cursor: pointer; opacity: 0.8; }
+#map .unit.abroad, #map .unit.moving { opacity: 1; }
+#map .unit.abroad rect, #map .unit.abroad path { stroke: var(--ink); stroke-width: 1.4; }
+#map .unit.blockade path { stroke: var(--foe); stroke-width: 2.4; }
+#map .unit.u-me { fill: var(--accent); }
+#map .unit.u-ally { fill: var(--friend); }
+#map .unit.u-foe { fill: var(--foe); }
+#map .unit.u-neutral { fill: var(--muted); }
+#map .unit.u-camp0 { fill: var(--camp-0); }
+#map .unit.u-camp1 { fill: var(--camp-1); }
+#map .unit.u-camp2 { fill: var(--camp-2); }
+#map .unit.u-camp3 { fill: var(--camp-3); }
+#map .march { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; pointer-events: none; }
+#map .march.u-me { stroke: var(--accent); }
+#map .march.u-foe { stroke: var(--foe); }
+#map .strait { fill: var(--panel); stroke: var(--seq-hi); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+#map .strait.shut { stroke: var(--foe); }
+#legend .key .dot.sq { border-radius: 1px; background: var(--muted); width: 10px; height: 7px; }
+#legend .key .dot.tri { border-radius: 0; background: none; width: 0; height: 0; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 9px solid var(--muted); }
+#legend .key .dot.dia { border-radius: 0; background: var(--panel); border: 2px solid var(--seq-hi); transform: rotate(45deg); width: 7px; height: 7px; }
 #map .civil { fill: var(--warn); stroke: var(--panel); stroke-width: 1; vector-effect: non-scaling-stroke; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) { #map .front { animation: march 1.2s linear infinite; } }
 @keyframes march { to { stroke-dashoffset: -14; } }

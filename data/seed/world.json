@@ -27,9 +27,16 @@
   ],
   "wars": [
     { "name": "Russo-Ukrainian War", "attackers": ["RUS"], "defenders": ["UKR"], "backersA": ["PRK"], "backersD": ["DEU","GBR","FRA","POL"], "goal": "subjugate", "score": 18, "months": 57, "infamy": 40 },
-    { "name": "Iran War", "attackers": ["USA","ISR"], "defenders": ["IRN"], "goal": "regime", "score": 30, "months": 9, "intensity": 0.2, "infamy": 12 },
+    { "name": "Iran War", "attackers": ["USA","ISR"], "defenders": ["IRN"], "goal": "regime", "score": 30, "months": 9, "intensity": 0.2, "ground": false, "infamy": 12 },
     { "name": "Afghanistan–Pakistan War", "attackers": ["PAK"], "defenders": ["AFG"], "goal": "reparations", "score": 10, "months": 9, "intensity": 0.35, "infamy": 5 },
-    { "name": "Saudi–Houthi War", "attackers": ["SAU"], "defenders": ["YEM"], "goal": "regime", "score": -5, "months": 3, "intensity": 0.35, "infamy": 0 }
+    { "name": "Saudi–Houthi War", "attackers": ["SAU"], "defenders": ["YEM"], "goal": "regime", "score": -5, "months": 3, "intensity": 0.35, "ground": false, "infamy": 0 }
+  ],
+  "deployments": [
+    ["USA","army","DEU",1], ["USA","army","KOR",1], ["USA","army","JPN",1], ["USA","army","POL",1],
+    ["USA","fleet","JPN",1], ["USA","fleet","ITA",1], ["USA","fleet","cp:hormuz",1,"escort"],
+    ["GBR","fleet","cp:bab_el_mandeb",1,"escort"], ["FRA","fleet","cp:bab_el_mandeb",1,"escort"],
+    ["RUS","army","BLR",1], ["TUR","army","SYR",1], ["CHN","fleet","cp:taiwan_strait",1,"patrol"],
+    ["DEU","army","LTU",1], ["IND","fleet","cp:malacca",1,"patrol"]
   ],
   "civilWars": { "SDN": 80, "MMR": 60, "MLI": 60, "BFA": 45, "NER": 35, "SOM": 50, "YEM": 60, "HTI": 55, "ETH": 50, "SSD": 50, "COD": 50, "SYR": 15, "LBY": 15 },
   "sanctions": [

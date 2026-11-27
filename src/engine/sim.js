@@ -16,6 +16,7 @@ import { stepFlows, flowGrowth } from './flows.js';
 import { stepIntel, recordNote } from './intel.js';
 import { stepDoom } from './doom.js';
 import { runScript } from './scenarios.js';
+import { stepMilitary } from './military.js';
 
 function stepGlobal(world) {
   const g = world.global;
@@ -159,6 +160,7 @@ export function tick(world) {
   stepPolitics(world);
   stepFlashpoints(world);
   stepCivilWars(world);
+  stepMilitary(world);
   resolveWars(world);
   stepDoom(world);
   if (!world.over) rollEvents(world);

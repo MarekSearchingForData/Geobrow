@@ -11,11 +11,12 @@ import { COMMODITIES, supplyShare } from './markets.js';
 import { chipLeverage } from './airace.js';
 import { recordActivity, network } from './intel.js';
 import { nuclearUse, LEVELS } from './doom.js';
+import { canStation, orderMove, unitName, placeName, travelMonths, isCp, MISSIONS } from './military.js';
 
 export const COST = {
   improve: 8, denounce: 5, trade: 12, aid: 6, alliance: 25, join: 25, leave: 10, sanction: 10, lift: 3,
   destabilize: 20, arm: 10, war: 30, nuke: 30, peace: 0, budget: 0, release: 5,
-  restrict: 10, unrestrict: 2, chipban: 12, chiplift: 3, aipush: 15, spy: 12, strike: 0,
+  restrict: 10, unrestrict: 2, chipban: 12, chiplift: 3, aipush: 15, spy: 12, strike: 0, deploy: 3, recall: 0, mission: 0,
 };
 
 export const LABEL = {
@@ -23,7 +24,7 @@ export const LABEL = {
   alliance: 'Propose defence pact', join: 'Apply to join', leave: 'Leave', sanction: 'Impose sanctions',
   lift: 'Lift sanctions', destabilize: 'Back the opposition', arm: 'Send weapons', war: 'Declare war',
   nuke: 'Start weapons programme', peace: 'Offer peace', release: 'Release client',
-  restrict: 'Restrict exports', unrestrict: 'Reopen exports', chipban: 'Impose chip controls', chiplift: 'Lift chip controls', aipush: 'National AI programme', spy: 'Build spy network', strike: 'Nuclear strike',
+  restrict: 'Restrict exports', unrestrict: 'Reopen exports', chipban: 'Impose chip controls', chiplift: 'Lift chip controls', aipush: 'National AI programme', spy: 'Build spy network', strike: 'Nuclear strike', deploy: 'Deploy forces', recall: 'Recall', mission: 'Change orders',
 };
 
 const no = (reason) => ({ ok: false, reason });
@@ -49,7 +50,7 @@ export function check(world, actor, action) {
   const cost = COST[type] ?? 0;
   if (!A) return no('Unknown country');
   if (A.influence < cost) return no(`Needs ${cost} influence`);
-  if (target && !T) return no('Unknown target');
+  if (target && !T && !['deploy'].includes(type)) return no('Unknown target');
   if (target === actor) return no('Not on yourself');
   if (A.overlord && ['war', 'alliance', 'join', 'sanction', 'nuke'].includes(type)) return no(`${nameOf(world, A.overlord)} controls your foreign policy`);
   const op = T ? opinion(world, actor, target) : 0;
@@ -159,6 +160,27 @@ export function check(world, actor, action) {
     case 'aipush':
       if (A.mods.some((m) => m.key === 'aipush')) return no('A programme is already running');
       return yes({ cost, money: A.gdp * 0.005 });
+    case 'deploy': {
+      const kind = action.kind === 'fleet' ? 'fleet' : 'army';
+      const to = action.to;
+      const idle = world.units.filter((u) => u.owner === actor && u.kind === kind && u.at === actor && !u.dest);
+      if (!world.units.some((u) => u.owner === actor && u.kind === kind)) return no(kind === 'fleet' ? 'You have no fleet' : 'You have no formations');
+      if (!idle.length) return no(`No ${kind} is free at home`);
+      const where = canStation(world, actor, to, kind);
+      if (!where.ok) return no(where.reason);
+      if (to === actor) return no('Already at home');
+      if (action.mission && !MISSIONS[action.mission]) return no('Unknown orders');
+      if (action.mission === 'blockade' && !isCp(to)) return no('A blockade needs a strait');
+      return yes({ cost, unit: idle[0], months: travelMonths(world, actor, to), idle: idle.length });
+    }
+    case 'recall':
+    case 'mission': {
+      const u = world.units.find((x) => x.id === action.unit && x.owner === actor);
+      if (!u) return no('No such formation');
+      if (type === 'recall' && u.at === actor && !u.dest) return no('Already at home');
+      if (type === 'mission' && (!MISSIONS[action.mission] || u.kind !== 'fleet' || !isCp(u.dest ?? u.at))) return no('Only a fleet on a strait takes these orders');
+      return yes({ cost: 0, unit: u });
+    }
     case 'strike': {
       if (!(A.nukes > 0)) return no('You have no nuclear weapons');
       if (!LEVELS[action.level ?? 'tactical']) return no('Unknown scale');
@@ -342,6 +364,22 @@ export function act(world, actor, action) {
       A.chipSelf = clamp((A.chipSelf ?? 0) + 0.04, 0, 0.6);
       if (isPlayer) note('event', `${A.name} launches a national programme for AI compute, talent and chip-making.`, [actor]);
       return yes({ text: 'Programme launched: data centres, scholarships and fab subsidies.' });
+    case 'deploy': {
+      const u = res.unit;
+      orderMove(world, u, action.to, action.mission);
+      if (action.mission === 'blockade') world.global.tension = clamp(world.global.tension + 3, 0, 100);
+      if (isPlayer) note('war', `${A.name} orders its ${unitName(u)} to ${placeName(world, action.to)}${action.mission === 'blockade' ? ' to impose a blockade' : action.mission === 'escort' ? ' to escort shipping' : ''}. It arrives in ${res.months} month${res.months > 1 ? 's' : ''}.`, [actor]);
+      return yes({ text: `${unitName(u)} under way to ${placeName(world, action.to)}: ${res.months} month${res.months > 1 ? 's' : ''}.` });
+    }
+    case 'recall': {
+      orderMove(world, res.unit, actor);
+      return yes({ text: `${unitName(res.unit)} recalled.` });
+    }
+    case 'mission': {
+      res.unit.mission = action.mission;
+      if (action.mission === 'blockade') world.global.tension = clamp(world.global.tension + 3, 0, 100);
+      return yes({ text: `${unitName(res.unit)}: ${MISSIONS[action.mission].toLowerCase()}.` });
+    }
     case 'strike': {
       const w = world.wars.find((x) => (x.attackers.includes(actor) && x.defenders.includes(target)) || (x.attackers.includes(target) && x.defenders.includes(actor)));
       const out = nuclearUse(world, actor, target, action.level ?? 'tactical', { war: w ?? null });

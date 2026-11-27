@@ -249,3 +249,33 @@ test('a player strike needs warheads, draws an answer, and shocks can be forced'
   assert.equal(fireShock(w, 'nuclear', { a: 'DEU', b: 'RUS', level: 'full' }), false);
   assert.ok(w.sandbox);
 });
+
+test('formations move, deter where they are stationed, and fleets can blockade a strait', async () => {
+  const { unitsOf, armyPresence, warOdds, sideStrength } = await import('../src/engine/index.js');
+  const w = createWorld(data, { seed: 12, player: 'USA' });
+  w.C.USA.influence = 300;
+  assert.ok(unitsOf(w, 'USA').some((u) => u.kind === 'fleet' && u.at === 'cp:hormuz'), 'the seeded Gulf fleet is on station');
+  assert.ok(armyPresence(w, 'RUS', 'UKR') > 0.4, 'Russian armies start at the front');
+  assert.equal(check(w, 'USA', { type: 'deploy', kind: 'army', to: 'RUS' }).ok, false, 'a rival will not host your army');
+  assert.equal(check(w, 'USA', { type: 'deploy', kind: 'army', to: 'cp:malacca' }).ok, false, 'armies cannot hold a strait');
+
+  const before = warOdds(w, 'RUS', 'EST');
+  for (let i = 0; i < 4; i++) assert.ok(act(w, 'USA', { type: 'deploy', kind: 'army', to: 'EST' }).ok);
+  assert.equal(armyPresence(w, 'USA', 'EST'), 0, 'in transit, not yet there');
+  for (let i = 0; i < 4; i++) { w.pending.length = 0; tick(w); }
+  assert.ok(armyPresence(w, 'USA', 'EST') > 0.3);
+  assert.ok(warOdds(w, 'RUS', 'EST') < before, 'forces stationed with an ally lower the attacker\'s odds');
+
+  // Armies at the front weigh more than armies left at home.
+  const war = w.wars.find((x) => x.attackers[0] === 'RUS');
+  const full = sideStrength(w, war, 'a');
+  for (const u of unitsOf(w, 'RUS')) if (u.kind === 'army') u.at = 'RUS';
+  assert.ok(sideStrength(w, war, 'a') < full * 0.75);
+
+  const malacca = w.chokepoints.find((c) => c.id === 'malacca');
+  assert.ok(act(w, 'USA', { type: 'deploy', kind: 'fleet', to: 'cp:malacca', mission: 'blockade' }).ok);
+  for (let i = 0; i < 6; i++) { w.pending.length = 0; tick(w); }
+  assert.ok(malacca.flow < 0.5, `Malacca at ${malacca.flow.toFixed(2)} under blockade`);
+  const fleet = unitsOf(w, 'USA').find((u) => u.at === 'cp:malacca');
+  assert.ok(act(w, 'USA', { type: 'recall', unit: fleet.id }).ok && fleet.dest === 'USA');
+});

@@ -8,6 +8,7 @@ import { attachFlows, stepFlows, pairTrade, flowFoodStress } from './flows.js';
 import { initIntel } from './intel.js';
 import { initDoom } from './doom.js';
 import { applyScenario } from './scenarios.js';
+import { initMilitary } from './military.js';
 
 export const START = { y: 2026, m: 12 };
 
@@ -154,6 +155,7 @@ export function createWorld(data, { seed = 1, player = null, scenario = 'baselin
       score: w.score ?? 0,
       goal: w.goal ?? 'subjugate',
       intensity: w.intensity ?? 1,
+      ...(w.ground === false ? { ground: false } : {}),
       start: -(w.months ?? 0),
       stall: 0,
     });
@@ -187,6 +189,7 @@ export function createWorld(data, { seed = 1, player = null, scenario = 'baselin
   initFlashpoints(world, pol);
   stepFlows(world); // who is already short of what on day one
   initIntel(world);
+  initMilitary(world, s);
   applyScenario(world, scenario);
   for (const id of world.ids) world.C[id].forces = forceTarget(world.C[id]);
 

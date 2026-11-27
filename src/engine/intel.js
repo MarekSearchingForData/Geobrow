@@ -32,10 +32,11 @@ const PAST = {
   release: (w, a) => `restored sovereignty to ${nameOf(w, a.target)}`,
   spy: (w, a) => `expanded its espionage against ${nameOf(w, a.target)}`,
   strike: (w, a) => `used nuclear weapons against ${nameOf(w, a.target)}`,
+  deploy: (w, a) => `sent ${a.kind === 'fleet' ? 'a fleet' : 'an army'} to ${a.to?.startsWith('cp:') ? (w.chokepoints.find((c) => `cp:${c.id}` === a.to)?.name ?? 'a strait') : nameOf(w, a.to)}${a.mission === 'blockade' ? ' to impose a blockade' : ''}`,
 };
 const SECRET = new Set(['destabilize', 'nuke', 'spy']);
 // How much each kind of act matters to a reader of the brief.
-const WEIGHT = { strike: 6, war: 5, alliance: 4, sanction: 4, chipban: 4, restrict: 4, join: 4, leave: 4, arm: 3, release: 3, denounce: 2, trade: 2, lift: 2, chiplift: 2, unrestrict: 2, aipush: 2, aid: 1, improve: 1 };
+const WEIGHT = { strike: 6, deploy: 3, war: 5, alliance: 4, sanction: 4, chipban: 4, restrict: 4, join: 4, leave: 4, arm: 3, release: 3, denounce: 2, trade: 2, lift: 2, chiplift: 2, unrestrict: 2, aipush: 2, aid: 1, improve: 1 };
 
 // Called for every act a government carries out, logged or not.
 export function recordActivity(world, actor, action) {

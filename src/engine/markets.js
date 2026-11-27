@@ -3,6 +3,7 @@
 // each country's exposure comes from its World Bank trade structure.
 import { clamp, randNorm, chance, pick, randRange } from './util.js';
 import { warsOf, log, addMod, worldGdp, neighborsOf, opinion, shiftOpinion } from './world.js';
+import { navalEffect } from './military.js';
 
 // Elasticity: how far the price index moves for a given share of world supply lost.
 export const COMMODITIES = {
@@ -153,6 +154,7 @@ export function stepMarkets(world) {
     const target = 1 - 0.65 * threat;
     cp.flow = clamp(cp.flow + (target - cp.flow) * 0.06, 0.05, 1);
     if ((cp.blockedUntil ?? 0) > world.turn) cp.flow = 0.05; // shut outright (scenarios and the crisis lab)
+    else if (world.units) cp.flow = navalEffect(world, cp).flow; // escorts and blockades
   }
 
   const lost = supplyLost(world);

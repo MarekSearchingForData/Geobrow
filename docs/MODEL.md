@@ -141,3 +141,17 @@ A running toll counts deaths from war, nuclear strikes, famine and disease.
 ## Scenarios and the crisis lab (`scenarios.js`)
 
 A shock is an event forced from outside the rules: a war (the attacker leaves any pact in the way), a nuclear strike, a closed chokepoint, a lethal pandemic, a financial collapse, a failed world harvest, a coup, a state collapse. Starting scenarios are scripts of shocks on a timetable; the crisis lab fires single shocks on demand and marks the run as a sandbox. After a shock, everything else follows the ordinary rules.
+
+## Armed forces on the map (`military.js`)
+
+A country's strength is split into armies (land and air) and fleets, about one formation per seven points of strength, with a naval share set per maritime power. Each formation is somewhere: at home, stationed abroad, at a front, or (fleets) on a chokepoint. Moves take one to five months by distance. Today's main foreign deployments and the armies already committed to wars in progress are seeded.
+
+Where they are changes the war model. Each participant's weight is multiplied by `0.35 + 0.65 × (share of its army in the theatre ÷ the share normally committed)`, where the normal share is 60% for a war leader and 30% for an ally, capped at 1.25 for attackers and 1.6 for defenders. So deploying the normal share reproduces the abstract model, more helps, and forces left at home barely count. A defender fights with `0.4 + 0.6 ×` the share of its army that is at home. Wars flagged as air and naval campaigns ignore army placement. A fleet offshore adds half its strength.
+
+When a government weighs an attack, the defender's allies get credit for forces already stationed there, so a garrison lowers the attacker's odds: deterrence. Stationing an army next to a rival also raises tension on the flashpoint they share.
+
+A fleet on a strait can escort (each month it gets a little more cargo through a troubled passage, never all of it) or blockade: traffic falls toward `1 − blockade ÷ (blockade + escort + 2.5)`. A blockade raises world tension, costs the blockader reputation and angers the littoral states.
+
+A formation is sent home if its host no longer accepts it: hosts are allies, clients, countries where relations are 55 or better, co-belligerents, and any country you are at war with. Strength abroad adds to the debt.
+
+AI governments move armies to their wars, mass on a border before a planned attack, and bring them home afterwards. They do not yet redeploy fleets or reposition for deterrence.

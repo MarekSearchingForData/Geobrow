@@ -1,6 +1,7 @@
 // Interstate war: declaration, monthly resolution, nuclear escalation and peace terms.
 import { clamp, chance, randNorm, pairKey } from './util.js';
 import { nuclearUse, escalationRisk } from './doom.js';
+import { deploymentFactor, fleetAt } from './military.js';
 import {
   log, nameOf, opinion, shiftOpinion, allied, defenseAllies, isNeighbor, distanceKm, maxForces,
   sideOf, addMod, warsOf, atWar, recomputeOpinions,
@@ -24,13 +25,16 @@ export function projection(world, id, theatre) {
   return 0.8 * clamp(reach / distanceKm(world, id, theatre), 0.05, 1);
 }
 
-export function sideStrength(world, war, side) {
+export function sideStrength(world, war, side, { plan = false } = {}) {
   const theatre = war.defenders[0];
   const members = side === 'a' ? war.attackers : war.defenders;
   let s = 0;
   members.forEach((id, i) => {
     const commit = i === 0 ? (side === 'a' ? 0.8 : 1) : 0.6; // allies keep forces at home
-    s += world.C[id].forces * projection(world, id, theatre) * commit * (0.5 + world.C[id].stability / 200);
+    // Where the armies actually are scales each member's weight (see military.js).
+    const placed = world.units ? deploymentFactor(world, id, theatre, { leader: i === 0, attacker: side === 'a', plan, ground: war.ground !== false }) : 1;
+    s += world.C[id].forces * projection(world, id, theatre) * commit * (0.5 + world.C[id].stability / 200) * placed;
+    if (world.units && !plan && id !== theatre) s += fleetAt(world, id, theatre) * 0.5; // a fleet offshore adds firepower
   });
   for (const id of war.backers[side]) s += world.C[id].forces * BACKER_SHARE * projection(world, id, theatre);
   return s;
@@ -43,8 +47,8 @@ export function warOdds(world, attacker, defender) {
     defenders: [defender, ...defenseAllies(world, defender).filter((o) => o !== attacker && !allied(world, o, attacker))],
     backers: { a: [], d: [] },
   };
-  const a = sideStrength(world, mock, 'a');
-  const d = sideStrength(world, mock, 'd');
+  const a = sideStrength(world, mock, 'a', { plan: true });
+  const d = sideStrength(world, mock, 'd', { plan: true });
   return a / (a + d);
 }
 
