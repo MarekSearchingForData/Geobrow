@@ -1,0 +1,30 @@
+{
+  "name": "meridian",
+  "version": "1.0.0",
+  "description": "A real-world geopolitics simulation game seeded from live data",
+  "scripts": {
+    "data": "node scripts/fetch-data.mjs && node scripts/build-geo.mjs",
+    "geo": "node scripts/build-geo.mjs",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs --serve",
+    "sim": "node scripts/simulate.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "d3-geo": "^3.1.2",
+    "d3-selection": "^3.0.1",
+    "d3-transition": "^3.0.2",
+    "d3-zoom": "^3.0.1",
+    "i18n-iso-countries": "^7.14.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "type": "module",
+  "private": true
+}

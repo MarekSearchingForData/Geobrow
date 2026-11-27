@@ -1,0 +1,72 @@
+{
+  "note": "Starting conditions for 27 November 2026. Sources and confidence levels are in docs/research-2026-11-27.md. Relation values and aggression scores are editorial judgements, not data.",
+  "global": { "oil": 94, "mods": [{ "key": "hormuz", "growth": -0.5, "stability": -1, "months": 18 }] },
+  "alliances": [
+    { "id": "NATO", "name": "NATO", "defense": true, "members": ["ALB","BEL","BGR","CAN","HRV","CZE","DNK","EST","FIN","FRA","DEU","GRC","HUN","ISL","ITA","LVA","LTU","LUX","MNE","NLD","MKD","NOR","POL","PRT","ROU","SVK","SVN","ESP","SWE","TUR","GBR","USA"] },
+    { "id": "EU", "name": "European Union", "econ": true, "members": ["AUT","BEL","BGR","HRV","CYP","CZE","DNK","EST","FIN","FRA","DEU","GRC","HUN","IRL","ITA","LVA","LTU","LUX","MLT","NLD","POL","PRT","ROU","SVK","SVN","ESP","SWE"] },
+    { "id": "CSTO", "name": "CSTO", "defense": true, "members": ["BLR","KAZ","KGZ","RUS","TJK"] },
+    { "id": "EAEU", "name": "Eurasian Economic Union", "econ": true, "members": ["RUS","BLR","KAZ","KGZ","ARM"] },
+    { "id": "SCO", "name": "Shanghai Cooperation Organisation", "members": ["BLR","CHN","IND","IRN","KAZ","KGZ","PAK","RUS","TJK","UZB"] },
+    { "id": "BRICS", "name": "BRICS", "members": ["BRA","RUS","IND","CHN","ZAF","EGY","ETH","IRN","ARE","IDN"] },
+    { "id": "AUKUS", "name": "AUKUS", "defense": true, "closed": true, "members": ["AUS","GBR","USA"] },
+    { "id": "QUAD", "name": "Quad", "closed": true, "members": ["AUS","IND","JPN","USA"] },
+    { "id": "GCC", "name": "Gulf Cooperation Council", "defense": true, "econ": true, "closed": true, "members": ["BHR","KWT","OMN","QAT","SAU","ARE"] },
+    { "id": "ASEAN", "name": "ASEAN", "econ": true, "members": ["BRN","KHM","IDN","LAO","MYS","MMR","PHL","SGP","THA","TLS","VNM"] },
+    { "id": "AES", "name": "Alliance of Sahel States", "defense": true, "members": ["BFA","MLI","NER"] },
+    { "id": "MDA", "name": "Mecca Defence Alliance", "defense": true, "members": ["SAU","PAK","TUR"] },
+    { "id": "USMCA", "name": "USMCA", "econ": true, "closed": true, "members": ["USA","CAN","MEX"] },
+    { "id": "MERCOSUR", "name": "Mercosur", "econ": true, "members": ["ARG","BRA","PRY","URY","BOL"] },
+    { "id": "US_JPN", "name": "US–Japan Security Treaty", "defense": true, "closed": true, "bilateral": true, "members": ["USA","JPN"] },
+    { "id": "US_KOR", "name": "US–Korea Mutual Defense Treaty", "defense": true, "closed": true, "bilateral": true, "members": ["USA","KOR"] },
+    { "id": "US_PHL", "name": "US–Philippines Mutual Defense Treaty", "defense": true, "closed": true, "bilateral": true, "members": ["USA","PHL"] },
+    { "id": "US_ISR", "name": "US–Israel Strategic Partnership", "defense": true, "closed": true, "bilateral": true, "members": ["USA","ISR"] },
+    { "id": "AUS_PHL", "name": "Australia–Philippines Defence Agreement", "defense": true, "closed": true, "bilateral": true, "members": ["AUS","PHL"] },
+    { "id": "CHN_PRK", "name": "China–North Korea Treaty", "defense": true, "closed": true, "bilateral": true, "members": ["CHN","PRK"] },
+    { "id": "RUS_PRK", "name": "Russia–North Korea Strategic Partnership", "defense": true, "closed": true, "bilateral": true, "members": ["RUS","PRK"] },
+    { "id": "QAT_TUR", "name": "Qatar–Turkey Defence Pact", "defense": true, "closed": true, "bilateral": true, "members": ["QAT","TUR"] }
+  ],
+  "wars": [
+    { "name": "Russo-Ukrainian War", "attackers": ["RUS"], "defenders": ["UKR"], "backersA": ["PRK"], "backersD": ["DEU","GBR","FRA","POL"], "goal": "subjugate", "score": 18, "months": 57, "infamy": 40 },
+    { "name": "Iran War", "attackers": ["USA","ISR"], "defenders": ["IRN"], "goal": "regime", "score": 30, "months": 9, "intensity": 0.2, "infamy": 12 },
+    { "name": "Afghanistan–Pakistan War", "attackers": ["PAK"], "defenders": ["AFG"], "goal": "reparations", "score": 10, "months": 9, "intensity": 0.35, "infamy": 5 },
+    { "name": "Saudi–Houthi War", "attackers": ["SAU"], "defenders": ["YEM"], "goal": "regime", "score": -5, "months": 3, "intensity": 0.35, "infamy": 0 }
+  ],
+  "civilWars": { "SDN": 80, "MMR": 60, "MLI": 60, "BFA": 45, "NER": 35, "SOM": 50, "YEM": 60, "HTI": 55, "ETH": 50, "SSD": 50, "COD": 50, "SYR": 15, "LBY": 15 },
+  "sanctions": [
+    ["EU","RUS",3], ["USA","RUS",3], ["GBR","RUS",3], ["CAN","RUS",3], ["JPN","RUS",3], ["AUS","RUS",3], ["CHE","RUS",3], ["NOR","RUS",3],
+    ["USA","IRN",3], ["EU","IRN",2], ["GBR","IRN",2],
+    ["USA","PRK",3], ["JPN","PRK",3], ["KOR","PRK",3], ["AUS","PRK",3], ["EU","PRK",2],
+    ["USA","VEN",1], ["EU","BLR",2], ["GBR","BLR",2], ["USA","BLR",1], ["USA","CUB",3],
+    ["USA","MMR",2], ["GBR","MMR",2], ["CAN","MMR",2], ["EU","MMR",1],
+    ["USA","CHN",1], ["CHN","USA",1], ["CHN","JPN",1], ["USA","BRA",1], ["USA","CAN",1]
+  ],
+  "relations": [
+    ["USA","CHN",-28], ["USA","RUS",-22], ["USA","PRK",-25], ["USA","CUB",-15], ["USA","VEN",35], ["USA","COL",20], ["USA","SAU",30],
+    ["USA","TWN",45], ["USA","IND",20], ["USA","BRA",-10], ["USA","DNK",-10], ["USA","UKR",20], ["USA","ARE",25], ["USA","EGY",20],
+    ["CHN","TWN",-65], ["CHN","JPN",-28], ["CHN","IND",-32], ["CHN","PHL",-40], ["CHN","VNM",-15], ["CHN","AUS",-15], ["CHN","RUS",45],
+    ["CHN","PAK",50], ["CHN","IRN",25], ["CHN","KOR",-10], ["CHN","KHM",30], ["CHN","LAO",25],
+    ["RUS","IRN",35], ["RUS","IND",30], ["RUS","GEO",-45], ["RUS","MDA",-40], ["RUS","POL",-20], ["RUS","EST",-20], ["RUS","LVA",-20],
+    ["RUS","LTU",-20], ["RUS","FIN",-15], ["RUS","BLR",40], ["RUS","SRB",25], ["RUS","ARM",-15], ["RUS","SYR",-10], ["RUS","MLI",30],
+    ["RUS","BFA",30], ["RUS","NER",30], ["RUS","TUR",5],
+    ["UKR","POL",45], ["UKR","DEU",40], ["UKR","GBR",45], ["UKR","FRA",40], ["UKR","BLR",-50], ["UKR","PRK",-40], ["UKR","HUN",5],
+    ["UKR","EST",45], ["UKR","LVA",45], ["UKR","LTU",45], ["UKR","CAN",40], ["UKR","NLD",40], ["UKR","SWE",40], ["UKR","FIN",40], ["UKR","ROU",35], ["UKR","CZE",40],
+    ["IND","PAK",-78], ["PRK","KOR",-50], ["PRK","JPN",-30], ["KOR","JPN",10], ["JPN","TWN",35], ["JPN","AUS",30], ["JPN","IND",20], ["JPN","PHL",25],
+    ["ISR","PSE",-80], ["ISR","LBN",-55], ["ISR","SYR",-40], ["ISR","TUR",-45], ["ISR","EGY",5], ["ISR","JOR",5], ["ISR","ARE",20],
+    ["IRN","SAU",-30], ["IRN","BHR",-45], ["IRN","KWT",-40], ["IRN","ARE",-25], ["IRN","IRQ",25], ["IRN","SYR",-30], ["IRN","LBN",15], ["IRN","YEM",40], ["IRN","PAK",-5],
+    ["SAU","YEM",-20], ["SAU","ARE",10], ["SAU","EGY",25], ["SAU","PAK",20], ["TUR","AZE",55], ["TUR","ARM",-40], ["TUR","GRC",-60], ["TUR","CYP",-75], ["TUR","SYR",30], ["TUR","QAT",20],
+    ["ARM","AZE",-50], ["SRB","XKX",-70], ["ALB","XKX",45], ["ETH","ERI",-70], ["ETH","EGY",-40], ["ETH","SOM",-25], ["SOM","ARE",-30], ["SDN","ARE",-35], ["SDN","EGY",20],
+    ["MAR","DZA",-60], ["COD","RWA",-65], ["COD","UGA",-15], ["THA","KHM",-50], ["PAK","AFG",-30], ["IND","AFG",15], ["IND","BGD",-15], ["IND","FRA",20],
+    ["VEN","GUY",-35], ["VEN","COL",-10], ["CUB","VEN",-20], ["CUB","RUS",30], ["CUB","CHN",30], ["NIC","USA",-30], ["MEX","USA",-5], ["CAN","USA",-20],
+    ["GBR","FRA",10], ["GBR","DEU",10], ["GBR","IRL",10], ["AUS","NZL",50], ["GBR","AUS",20], ["GBR","CAN",30], ["GBR","NZL",40], ["USA","NZL",30], ["CAN","AUS",30],
+    ["HUN","RUS",10], ["AUS","SLB",20], ["CHN","SLB",-10], ["FRA","MLI",-45], ["FRA","BFA",-45], ["FRA","NER",-45], ["FRA","DZA",-25], ["SLV","HTI",15]
+  ],
+  "claims": [
+    ["CHN","TWN","subjugate"], ["RUS","UKR","subjugate"], ["PRK","KOR","subjugate"], ["AZE","ARM"], ["IND","PAK"], ["PAK","IND"], ["SRB","XKX","subjugate"],
+    ["ETH","ERI"], ["ERI","ETH"], ["RWA","COD"], ["ISR","LBN"], ["ISR","SYR"], ["THA","KHM"], ["KHM","THA"], ["CHN","PHL"], ["RUS","GEO","subjugate"],
+    ["RUS","MDA","subjugate"], ["RUS","EST"], ["RUS","LVA"], ["RUS","LTU"], ["VEN","GUY"], ["CHN","IND"], ["EGY","ETH"], ["IRN","ISR"], ["USA","CUB","regime"],
+    ["IRN","BHR"], ["TUR","CYP"], ["DZA","MAR"]
+  ],
+  "aggression": { "RUS": 0.8, "PRK": 0.6, "IRN": 0.5, "ISR": 0.5, "USA": 0.4, "CHN": 0.4, "PAK": 0.4, "TUR": 0.4, "AZE": 0.5, "RWA": 0.5, "ERI": 0.5, "ETH": 0.45, "SAU": 0.35, "IND": 0.3, "SRB": 0.2, "VEN": 0.1, "EGY": 0.25, "THA": 0.2, "KHM": 0.2, "DZA": 0.2 },
+  "nukes": { "USA": 5042, "RUS": 5420, "CHN": 620, "FRA": 370, "GBR": 225, "IND": 190, "PAK": 170, "ISR": 90, "PRK": 60 },
+  "debt": { "USA": 124, "JPN": 235, "CHN": 96, "DEU": 64, "FRA": 116, "ITA": 137, "GBR": 103, "IND": 81, "BRA": 92, "RUS": 21, "CAN": 112, "ESP": 100, "GRC": 145, "KOR": 54, "AUS": 51, "MEX": 59, "IDN": 41, "TUR": 26, "SAU": 31, "NLD": 44, "CHE": 37, "POL": 60, "BEL": 107, "ARG": 79, "SWE": 34, "IRL": 38, "ISR": 69, "SGP": 175, "ARE": 31, "NOR": 43, "EGY": 87, "ZAF": 77, "PAK": 72, "UKR": 105, "IRN": 37, "VEN": 160, "LBN": 165, "SDN": 250, "PRT": 91, "LKA": 100, "GHA": 70, "ZMB": 115, "KEN": 68, "NGA": 53, "ETH": 35, "COL": 60, "CHL": 43, "PER": 33, "THA": 64, "MYS": 70, "VNM": 34, "PHL": 59, "BGD": 41, "TWN": 26, "DNK": 28, "FIN": 86, "AUT": 83, "HUN": 74, "CZE": 44, "ROU": 59, "KAZ": 25, "QAT": 41, "KWT": 8, "BHR": 135, "JOR": 92, "TUN": 82, "MAR": 68, "DZA": 52, "AGO": 60, "MOZ": 97, "BOL": 95, "CUB": 120, "PRK": 20, "LAO": 110, "MDV": 130, "BTN": 115, "CPV": 110 }
+}
