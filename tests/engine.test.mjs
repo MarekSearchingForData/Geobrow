@@ -186,3 +186,29 @@ test('spies uncover a planned attack before it happens, and wars take months to 
   assert.ok(recentActivity(w, 'CHN').some(([, text]) => /declared war on Taiwan/.test(text)));
   assert.ok(w.intel.briefs.length >= 1, 'a quarterly brief was filed');
 });
+
+test('notes and overrides written in the vault survive a rebuild and reach the game', async () => {
+  const { buildVault, parseNote } = await import('../scripts/build-vault.mjs');
+  const { mkdtemp, readFile, writeFile } = await import('node:fs/promises');
+  const { tmpdir } = await import('node:os');
+  const { pathToFileURL } = await import('node:url');
+  const { briefing } = await import('../src/engine/index.js');
+  const dir = pathToFileURL(`${await mkdtemp(`${tmpdir()}/vault-`)}/`);
+  const first = await buildVault(dir, { ...data, vault: null });
+  assert.ok(first.count > 200);
+  const file = new URL('Countries/Brazil.md', dir);
+  let text = await readFile(file, 'utf8');
+  assert.match(text, /\[\[Mercosur\]\]/);
+  text = text.replace('overrides:\n', 'overrides:\n  nationalism: 77   # my call\n  bogus: 5\n  relations:\n    ARG: -55\n').replace(/## Notes\n[\s\S]*$/, '## Notes\nWatch the soy lobby. It decides trade policy.\n');
+  await writeFile(file, text);
+  const second = await buildVault(dir, { ...data, vault: null });
+  assert.deepEqual(second.vault.overrides.BRA, { nationalism: 77 });
+  assert.deepEqual(second.vault.relations.BRA, { ARG: -55 });
+  const again = parseNote(await readFile(file, 'utf8'));
+  assert.equal(again.notes, 'Watch the soy lobby. It decides trade policy.');
+  assert.equal(again.overrides.nationalism, 77, 'the override is written back into the regenerated note');
+  const w = createWorld({ ...data, vault: second.vault }, { seed: 1 });
+  assert.equal(w.C.BRA.pol.nationalism, 77);
+  assert.ok(opinion(w, 'BRA', 'ARG') < opinion(createWorld({ ...data, vault: null }, { seed: 1 }), 'BRA', 'ARG'));
+  assert.match(briefing(w, 'BRA').analyst_notes, /soy lobby/);
+});

@@ -165,6 +165,19 @@ export function createWorld(data, { seed = 1, player = null } = {}) {
   }
   const mine = countries.filter((d) => world.C[d.id]);
   initPolitics(world, pol, mine);
+  // Edits made in the Obsidian vault (scripts/build-vault.mjs): value overrides and analyst notes.
+  const V = data.vault ?? {};
+  for (const [id, o] of Object.entries(V.overrides ?? {})) {
+    const c = world.C[id];
+    if (!c) continue;
+    for (const k of ['nationalism', 'econ', 'religious']) if (Number.isFinite(o[k])) c.pol[k] = clamp(o[k], k === 'econ' ? -100 : 0, 100);
+    for (const k of ['democracy', 'stability']) if (Number.isFinite(o[k])) c[k] = clamp(o[k], 2, 98);
+    if (Number.isFinite(o.aggression)) c.aggression = clamp(o.aggression, 0, 1);
+    if (Number.isFinite(o.debt)) c.debt = c.debt0 = clamp(o.debt, 0, 400);
+  }
+  for (const [a, m] of Object.entries(V.relations ?? {})) for (const [b, v] of Object.entries(m)) if (known(a) && known(b) && Number.isFinite(v)) world.history0[pairKey(a, b)] = clamp(v, -100, 100);
+  world.notes = {};
+  for (const [id, text] of Object.entries(V.notes ?? {})) if (known(id) && typeof text === 'string') world.notes[id] = text.slice(0, 1500);
   initMarkets(world, res);
   initAI(world, res, mine);
   initFlashpoints(world, pol);

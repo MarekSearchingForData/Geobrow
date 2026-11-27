@@ -42,6 +42,7 @@ export function briefing(world, id) {
     name: c.name,
     rank,
     regime: describe(c),
+    ...(world.notes?.[id] ? { analyst_notes: world.notes[id].slice(0, 700) } : {}),
     public_anger: round(grievance(world, c)),
     ai_capability: round(c.ai),
     food_stress: round(c.foodStress ?? 0, 1),

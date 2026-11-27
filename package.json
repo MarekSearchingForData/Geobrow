@@ -6,6 +6,7 @@
     "data": "node scripts/fetch-data.mjs && node scripts/build-geo.mjs",
     "geo": "node scripts/build-geo.mjs",
     "flows": "node scripts/fetch-flows.mjs",
+    "vault": "node scripts/build-vault.mjs",
     "build": "node scripts/build.mjs",
     "dev": "node scripts/build.mjs --serve",
     "sim": "node scripts/simulate.mjs",

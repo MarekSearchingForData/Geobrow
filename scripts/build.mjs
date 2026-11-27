@@ -21,7 +21,7 @@ if (pol) for (const g of Object.values(pol.governments ?? {})) { delete g.note; 
 if (pol) for (const v of Object.values(pol.insurgencies ?? {})) { delete v.source; delete v.note; delete v.actors; }
 if (pol) delete pol.ideological_trends;
 const flows = await optional('data/flows.json');
-await writeFile(new URL('dist/world.json', root), JSON.stringify({ countries: slim, geo, seed, res, pol, flows }));
+await writeFile(new URL('dist/world.json', root), JSON.stringify({ countries: slim, geo, seed, res, pol, flows, vault: await optional('data/seed/vault.json') }));
 
 const page = (await read('src/page.html')).replace('/*CSS*/', await read('src/styles.css'));
 // dist/page.html is the body-only form some hosts wrap in their own document shell.

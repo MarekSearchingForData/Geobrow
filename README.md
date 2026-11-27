@@ -71,6 +71,7 @@ data/         generated country data, map geometry, hand-written seed
 scripts/      data fetch, geometry build, site build, headless simulation
 tests/        engine tests (node --test)
 docs/         research snapshot and model notes
+vault/        generated Obsidian vault; your notes and overrides in it feed the game
 ```
 
 ```sh
@@ -79,6 +80,12 @@ npm run sim -- 25 7      # 25 years headless with seed 7, prints the headline hi
 npm run sim -- 25 7 IND  # same, with India exempt from AI control
 npm run data             # refresh World Bank data and rebuild geometry
 ```
+
+## The vault
+
+`vault/` is an Obsidian vault generated from the same data the game starts with: a note per country, bloc, war, flashpoint, commodity and chokepoint, cross-linked so the graph view and backlinks show how they connect (for example, which importers sit behind the Strait of Hormuz, or every flashpoint a country is party to). Open the folder in Obsidian and start from `Index`.
+
+It is also an input. Text you write under `## Notes` in a country note is kept across rebuilds and is passed to the language-model governments and your cabinet as analyst notes on that country. Values you set under `overrides:` in a note's frontmatter (nationalism, economic line, stability, aggression, debt, standing relations with another country) replace the seeded ones. `npm run vault` reads your edits, regenerates everything else and writes `data/seed/vault.json`; `npm run build` then picks them up. See `vault/README.md`.
 
 ## Data licences
 
