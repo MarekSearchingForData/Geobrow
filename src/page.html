@@ -1,0 +1,40 @@
+<title>Meridian</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+/*CSS*/
+</style>
+<div id="app">
+  <header id="top">
+    <div class="brand">Meridian<small>World simulation from 2026</small></div>
+    <div class="clock">
+      <span id="date">Dec 2026</span>
+      <div class="speed" role="group" aria-label="Game speed">
+        <button id="sp0" data-speed="0" aria-pressed="true" title="Pause (space)">❚❚</button>
+        <button id="sp1" data-speed="1" aria-pressed="false" title="One month per second">▶</button>
+        <button id="sp2" data-speed="2" aria-pressed="false" title="Fast">▶▶</button>
+        <button id="sp3" data-speed="3" aria-pressed="false" title="Fastest">▶▶▶</button>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+  <main id="main">
+    <section id="mapwrap" aria-label="World map">
+      <svg id="map" role="img" aria-label="Map of the world coloured by the selected view"></svg>
+      <div id="modes" class="overlay" role="group" aria-label="Map view"></div>
+      <div id="legend" class="overlay"></div>
+      <div id="feed" class="overlay">
+        <header><span class="lbl">Dispatches</span><button id="feedToggle" type="button">Hide</button></header>
+        <ol id="feedList"></ol>
+      </div>
+      <div id="tip" class="overlay" hidden></div>
+    </section>
+    <aside id="side">
+      <nav id="tabs" role="tablist"></nav>
+      <div id="panel" role="tabpanel"></div>
+    </aside>
+  </main>
+</div>
+<div id="modal" hidden></div>
+<div id="toast" role="status" hidden></div>
+<script src="app.js"></script>

@@ -43,5 +43,7 @@ export function fmtMoney(usd) {
   const a = Math.abs(usd);
   if (a >= 1e12) return `$${(usd / 1e12).toFixed(a >= 1e13 ? 1 : 2)}tn`;
   if (a >= 1e9) return `$${(usd / 1e9).toFixed(a >= 1e11 ? 0 : 1)}bn`;
-  return `$${(usd / 1e6).toFixed(0)}m`;
+  if (a >= 1e6) return `$${(usd / 1e6).toFixed(0)}m`;
+  if (a >= 1e3) return `$${(usd / 1e3).toFixed(a >= 1e4 ? 0 : 1)}k`;
+  return `$${Math.round(usd)}`;
 }
