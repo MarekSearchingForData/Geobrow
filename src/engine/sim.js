@@ -8,17 +8,18 @@ import {
 import { resolveWars } from './wars.js';
 import { rollEvents, stepCivilWars } from './events.js';
 import { runAI } from './ai.js';
+import { stepMarkets, commodityGrowth, rollMarketEvents } from './markets.js';
+import { stepAI, aiGrowth, rollAIEvents } from './airace.js';
+import { stepPolitics } from './politics.js';
+import { stepFlashpoints } from './flashpoints.js';
+import { stepFlows, flowGrowth } from './flows.js';
 
 function stepGlobal(world) {
   const g = world.global;
   g.mods = g.mods.filter((m) => m.until > world.turn);
   // Business cycle: a slow mean-reverting wobble in world growth, in percentage points.
   g.cycle = g.cycle * 0.94 + randNorm(world) * 0.18;
-  // Oil drifts back toward a long-run price and rises with wars involving exporters.
-  let warPremium = 0;
-  for (const w of world.wars) for (const id of [w.attackers[0], w.defenders[0]]) warPremium += world.C[id].fuelShare * 25 * (w.intensity ?? 1);
-  const anchor = 72 + Math.min(40, warPremium) + g.cycle * 4;
-  g.oil = clamp(g.oil + (anchor - g.oil) * 0.04 + randNorm(world) * 2.2, 25, 220);
+  // Oil and the other commodity markets are stepped in markets.js.
 
   // Tension: wars weighted by the economic weight involved, plus sanctions among the biggest economies.
   const total = worldGdp(world);
@@ -38,7 +39,6 @@ function stepEconomy(world, c) {
   const g = world.global;
   const b = c.budget;
   const war = warIntensity(world, c);
-  const oilEffect = ((g.oil - 75) / 75) * (c.fuelShare * 6 - 0.6 * (1 - c.fuelShare));
   let trade = 0;
   if (world._cache.tradeCount) trade = Math.min(0.6, (world._cache.tradeCount[c.id] ?? 0) * 0.04);
 
@@ -48,7 +48,9 @@ function stepEconomy(world, c) {
     clamp(0.35 * (b.invest - c.norm.invest), -1.5, 1.5) +
     (c.stability - 50) * 0.02 +
     (g.cycle + globalModSum(world, 'growth')) * (0.5 + c.openness * 0.5) +
-    oilEffect +
+    commodityGrowth(world, c) +
+    aiGrowth(c) +
+    flowGrowth(world, c) +
     trade +
     modSum(c, 'growth') -
     sanctionHit(world, c) -
@@ -143,11 +145,18 @@ export function tick(world) {
   }
 
   stepGlobal(world);
+  stepMarkets(world);
+  stepFlows(world);
   countTrade(world);
   for (const id of world.ids) stepEconomy(world, world.C[id]);
+  stepAI(world);
+  stepPolitics(world);
+  stepFlashpoints(world);
   stepCivilWars(world);
   resolveWars(world);
   if (!world.over) rollEvents(world);
+  if (!world.over) rollMarketEvents(world);
+  if (!world.over) rollAIEvents(world);
   if (!world.over) runAI(world);
   decayMemory(world);
   recomputeOpinions(world);

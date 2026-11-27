@@ -32,6 +32,14 @@ let projection;
 let markerLayer;
 let lastPanelKey = '';
 let councilBusy = false;
+let flowsOn = false;
+let cabinetBusy = false;
+let cabinetPlan = null;
+let cabinetNote = '';
+let orderDraft = '';
+let flowGroup = 'fuels';
+let flowLayer;
+let mapSize = [960, 500];
 let councilNote = '';
 
 // ---------- formatting ----------
@@ -76,7 +84,9 @@ function drawMap() {
     .on('click', (ev, f) => { if (f.properties.id && world?.C[f.properties.id]) pick(f.properties.id); })
     .on('pointermove', (ev, f) => showTip(ev, f))
     .on('pointerleave', () => ($('tip').hidden = true));
+  flowLayer = root.append('g');
   markerLayer = root.append('g');
+  mapSize = [W, H];
   for (const [id, ll] of Object.entries(data.geo.centroids)) centroidXY[id] = projection(ll);
   svg.call(zoom().scaleExtent([1, 12]).translateExtent([[0, 0], [W, H]]).on('zoom', (ev) => {
     root.attr('transform', ev.transform);
@@ -131,6 +141,42 @@ const MODES = {
     tip: (id) => { const c = world.C[id]; return `${money(c.gdp / c.pop)} per head`; },
     legend: () => `<span>$500</span><span class="ramp" style="background:linear-gradient(90deg,var(--seq-lo),var(--seq-hi))"></span><span>$100k per head</span>`,
   },
+  regimes: {
+    label: 'Regimes',
+    style(id) {
+      const c = world.C[id];
+      const f = c.pol.family;
+      if (f === 'liberal_democracy' || f === 'electoral_democracy') return ['camp0', f === 'liberal_democracy' ? 0.85 : 0.5];
+      if (f === 'hybrid') return ['camp3', 0.6];
+      if (f === 'military_junta' || f === 'transitional' || f === 'failed_state') return ['warn', 0.75];
+      return ['camp1', f === 'one_party' || f === 'theocracy' ? 0.9 : 0.65];
+    },
+    tip: (id) => `${E.describe(world.C[id])} · nationalism ${Math.round(world.C[id].pol.nationalism)}`,
+    legend: () => '<span><i style="background:var(--camp-0)"></i>Democracy</span><span><i style="background:var(--camp-3)"></i>Hybrid</span><span><i style="background:var(--camp-1)"></i>Autocracy</span><span><i style="background:var(--warn)"></i>Junta or transition</span>',
+  },
+  food: {
+    label: 'Food',
+    style(id) {
+      const c = world.C[id];
+      const stress = c.foodStress ?? E.foodStress(world, c);
+      if (stress > 1.5) return ['neg', 0.25 + stress / 14];
+      const share = E.supplyShare(world, id, 'food');
+      if (share > 0.02) return ['pos', 0.3 + share * 4];
+      return ['warn', c.x.foodVuln * 0.8];
+    },
+    tip(id) {
+      const c = world.C[id];
+      const share = E.supplyShare(world, id, 'food');
+      return `${share > 0.02 ? `${Math.round(share * 100)}% of world grain exports · ` : ''}imports ${Math.round(c.x.cerealDep * 100)}% of its cereals · food stress ${(c.foodStress ?? 0).toFixed(1)}`;
+    },
+    legend: () => `<span><i style="background:var(--foe)"></i>Food crisis</span><span><i style="background:var(--warn)"></i>Vulnerable</span><span><i style="background:var(--friend)"></i>Grain exporter</span><span class="sub">index ${Math.round(world.markets.food)}</span>`,
+  },
+  ai: {
+    label: 'AI',
+    style: (id) => ['seq', E.clamp((world.C[id].ai - 15) / 70, 0.02, 1)],
+    tip: (id) => `AI capability ${Math.round(world.C[id].ai)} · compute access ${Math.round(E.computeAccess(world, world.C[id]) * 100)}%`,
+    legend: () => `<span>Little</span><span class="ramp" style="background:linear-gradient(90deg,var(--seq-lo),var(--seq-hi))"></span><span>Frontier (${Math.round(world.ai.frontier)}/100)</span>`,
+  },
   conflict: {
     label: 'Conflict',
     style(id) {
@@ -176,8 +222,18 @@ function renderMap() {
     if (a && d) marks.push(`<line class="front" x1="${a[0]}" y1="${a[1]}" x2="${d[0]}" y2="${d[1]}"></line><circle class="flash" data-r="4.5" r="4.5" cx="${d[0]}" cy="${d[1]}"><title>${esc(w.name)}</title></circle>`);
   }
   for (const id of world.ids) if (world.C[id].civilWar && centroidXY[id]) marks.push(`<circle class="civil" data-r="3" r="3" cx="${centroidXY[id][0]}" cy="${centroidXY[id][1]}"><title>Civil war in ${nm(id)}</title></circle>`);
+  for (const f of world.flashpoints) {
+    if (f.tension < 55 || f.tension >= 100) continue;
+    const pts = f.parties.map((id) => centroidXY[id]).filter(Boolean);
+    if (pts.length < 2) continue;
+    const x = pts.reduce((s, p) => s + p[0], 0) / pts.length;
+    const y = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+    const r = (3 + f.tension / 14).toFixed(1);
+    marks.push(`<circle class="hot${f.tension > 78 ? ' brink' : ''}" data-r="${r}" r="${r}" cx="${x}" cy="${y}"><title>${esc(f.name)}: tension ${Math.round(f.tension)}</title></circle>`);
+  }
   markerLayer.html(marks.join(''));
-  $('legend').innerHTML = m.legend();
+  flowLayer.html(flowArcs());
+  $('legend').innerHTML = m.legend() + (flowsOn ? `<span class="sub">Arrows: ${E.FLOW_GROUPS[flowGroup].label.toLowerCase()}, 2023 trade${selected ? ` of ${nm(selected)}` : ', largest links'} · red = disrupted</span>` : '');
 }
 
 // ---------- top bar ----------
@@ -234,7 +290,7 @@ function statGrid(c) {
 
 function statusChips(id) {
   const c = world.C[id];
-  const chips = [`<span class="chip">${regime(c)}</span>`];
+  const chips = [`<span class="chip">${esc(E.describe(c))}</span>`];
   if (c.overlord) chips.push(`<span class="chip bad">Client of ${nm(c.overlord)}</span>`);
   if (c.civilWar) chips.push('<span class="chip bad">Civil war</span>');
   if (c.nukes) chips.push('<span class="chip">Nuclear power</span>');
@@ -278,6 +334,116 @@ function actionButton(type, action, { label, danger, wide, extra } = {}) {
   return `<button class="act${danger ? ' danger' : ''}${wide ? ' wide' : ''}" ${attrs} ${r.ok ? '' : 'disabled'}><b>${label ?? E.LABEL[type]}</b><small>${esc(hint)}</small></button>`;
 }
 
+function flowArcs() {
+  if (!flowsOn || !world.trade) return '';
+  const links = E.flowLinks(world, flowGroup, selected, selected ? 28 : 48);
+  const W = mapSize[0];
+  const out = [];
+  for (const l of links) {
+    const a = centroidXY[l.from];
+    const b = centroidXY[l.to];
+    if (!a || !b) continue;
+    const w = E.clamp(Math.sqrt(l.value) * 0.42, 0.7, 7).toFixed(1);
+    const cls = `flow g-${flowGroup}${l.delivered < 0.8 ? ' cut' : ''}`;
+    const title = `<title>${nm(l.from)} → ${nm(l.to)}: $${l.value >= 10 ? l.value.toFixed(0) : l.value.toFixed(1)}bn a year of ${E.FLOW_GROUPS[flowGroup].label.toLowerCase()}, ${Math.round(l.delivered * 100)}% arriving</title>`;
+    const lonA = data.geo.centroids[l.from][0];
+    const lonB = data.geo.centroids[l.to][0];
+    const arc = (p, q) => {
+      const dx = q[0] - p[0];
+      const dy = q[1] - p[1];
+      const k = 0.16;
+      return `M${p[0].toFixed(1)},${p[1].toFixed(1)}Q${((p[0] + q[0]) / 2 - dy * k).toFixed(1)},${((p[1] + q[1]) / 2 + dx * k).toFixed(1)} ${q[0].toFixed(1)},${q[1].toFixed(1)}`;
+    };
+    let d;
+    if (Math.abs(lonA - lonB) > 180) {
+      // Across the Pacific: leave by one edge of the map and arrive by the other.
+      const y = (a[1] + b[1]) / 2;
+      const [exitA, enterB] = lonA < lonB ? [[4, y], [W - 4, y]] : [[W - 4, y], [4, y]];
+      d = `${arc(a, exitA)}${arc(enterB, b)}`;
+    } else d = arc(a, b);
+    out.push(`<path class="${cls}" d="${d}" style="stroke-width:${w}px;opacity:${(0.35 + 0.55 * l.delivered).toFixed(2)}">${title}</path>`);
+  }
+  return out.join('');
+}
+
+function tradeBlock(id) {
+  if (!world.trade) return '';
+  const c = world.C[id];
+  const usd = (v) => (v >= 100 ? `$${Math.round(v)}bn` : v >= 1 ? `$${v.toFixed(1)}bn` : v > 0 ? `$${Math.round(v * 1000)}m` : '–');
+  const rows = [];
+  const notes = [];
+  for (const g of ['fuels', 'food', 'ores', 'electronics']) {
+    const t = E.tradeProfile(world, id, g);
+    rows.push(`<tr><td>${E.FLOW_GROUPS[g].label}</td><td class="r num">${usd(t.imports)}</td><td class="r num">${usd(t.exports)}</td><td class="r num" style="color:var(--${t.short > 0.08 ? 'foe' : 'muted'})">${t.short > 0.005 ? `${Math.round(t.short * 100)}%` : '–'}</td></tr>`);
+    const big = t.imports >= t.exports ? t.suppliers : t.customers;
+    const total = t.imports >= t.exports ? t.imports : t.exports;
+    if (big.length && total > 0) notes.push(`<div class="sub"><b>${E.FLOW_GROUPS[g].label}</b> ${t.imports >= t.exports ? 'from' : 'to'} ${big.slice(0, 3).map(([o, v, d]) => `<button class="link" data-pick="${o}" style="display:inline;width:auto;padding:0">${nm(o)}</button> ${Math.round((v / total) * 100)}%${d < 0.8 ? ` <span style="color:var(--foe)">(${Math.round(d * 100)}% arriving)</span>` : ''}`).join(', ')}</div>`);
+  }
+  const home = [];
+  if (c.x.energySelf != null) home.push(`produces ${Math.round(E.clamp(c.x.energySelf, 0, 999))}% of the energy it uses`);
+  if (c.x.cerealsMt != null) home.push(`grows ${c.x.cerealsMt >= 10 ? Math.round(c.x.cerealsMt) : c.x.cerealsMt.toFixed(1)}m tonnes of cereals a year and imports ${Math.round(c.x.cerealDep * 100)}% of its supply`);
+  return `<div><div class="row"><h3 class="lbl">Trade flows</h3><button class="ghost" data-ui="flows" style="padding:2px 8px;font-size:12px">${flowsOn ? 'Hide on map' : 'Show on map'}</button></div>
+    <table><thead><tr><th>Goods</th><th class="r">Imports</th><th class="r">Exports</th><th class="r" title="Share of normal imports not arriving">Short</th></tr></thead><tbody>${rows.join('')}</tbody></table>
+    <div class="list" style="gap:3px;margin-top:6px">${notes.join('')}</div>
+    ${home.length ? `<div class="sub" style="margin-top:6px">At home: ${home.join('; ')}.</div>` : ''}</div>`;
+}
+
+function meterRow(label, value, max = 100, cls = '') {
+  return `<div><div class="row"><span class="lbl">${label}</span><b class="num">${Math.round(value)}</b></div><div class="meter ${cls}"><i style="width:${E.clamp((value / max) * 100, 0, 100)}%"></i></div></div>`;
+}
+
+function governmentBlock(id) {
+  const c = world.C[id];
+  const p = c.pol;
+  const econ = p.econ <= -45 ? 'statist' : p.econ <= -15 ? 'left of centre' : p.econ < 15 ? 'mixed' : p.econ < 50 ? 'market-friendly' : 'radically pro-market';
+  return `<div><h3 class="lbl">Government</h3>
+    <div class="sub" style="margin-bottom:6px">${p.leader ? `${esc(p.leader)}${p.party ? ` · ${esc(p.party)}` : ''}. ` : ''}Economic line: ${econ}.${p.religious >= 50 ? ' Religion shapes the state.' : ''}${E.holdsElections(c) ? '' : ' No competitive elections.'}</div>
+    <div class="list" style="gap:8px">${meterRow('Nationalism', p.nationalism)}${meterRow('Public anger', E.grievance(world, c))}</div></div>`;
+}
+
+function resourceBlock(id) {
+  const c = world.C[id];
+  const shares = Object.keys(E.COMMODITIES).map((k) => [k, E.supplyShare(world, id, k)]).filter(([, v]) => v >= 0.03).sort((a, b) => b[1] - a[1]);
+  const net = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}%`;
+  const controls = world.ids.filter((o) => world.chipControls[`${o}>${id}`]);
+  const banned = Object.keys(E.COMMODITIES).filter((k) => world.restrictions[`${id}:${k}`]);
+  return `<div><h3 class="lbl">Resources and technology</h3>
+    <div class="grid">
+      ${stat('AI capability', Math.round(c.ai), '', '100 stands for transformative AI')}${stat('Compute access', `${Math.round(E.computeAccess(world, c) * 100)}%`, '', 'Share of the chips it wants that it can get')}${stat('Food stress', (c.foodStress ?? 0).toFixed(1), (c.foodStress ?? 0) > 6 ? 'down' : '', 'Stability points lost to food prices')}
+      ${stat('Food trade', net(c.x.food), '', 'Net food exports, % of GDP')}${stat('Energy trade', net(c.x.energy), '', 'Net fuel exports, % of GDP')}${stat('Cereal imports', `${Math.round(c.x.cerealDep * 100)}%`, '', 'Share of cereal supply that is imported')}
+    </div>
+    ${shares.length ? `<div class="chips" style="margin-top:8px">${shares.map(([k, v]) => `<span class="chip good">${Math.round(v * 100)}% of world ${E.COMMODITIES[k].label.toLowerCase()}</span>`).join('')}</div>` : ''}
+    ${banned.length ? `<div class="chips" style="margin-top:6px">${banned.map((k) => `<span class="chip bad">Restricting ${E.COMMODITIES[k].label.toLowerCase()} exports</span>`).join('')}</div>` : ''}
+    ${controls.length ? `<div class="sub" style="margin-top:6px">Chip controls imposed by ${controls.map(nm).join(', ')}.</div>` : ''}</div>`;
+}
+
+function marketsBlock() {
+  const m = world.markets;
+  const row = (label, value, idx, title) => `<tr title="${title}"><td>${label}</td><td class="r num">${value}</td><td class="r num" style="color:var(--${idx > 115 ? 'foe' : idx < 92 ? 'friend' : 'muted'})">${idx >= 100 ? '+' : '−'}${Math.abs(Math.round(idx - 100))}%</td></tr>`;
+  const cps = world.chokepoints.filter((c) => c.flow < 0.95).sort((a, b) => a.flow - b.flow);
+  const bans = Object.keys(world.restrictions).filter((k) => world.restrictions[k]).map((k) => k.split(':'));
+  return `<div><h3 class="lbl">Markets</h3><table><thead><tr><th>Commodity</th><th class="r">Level</th><th class="r">vs normal</th></tr></thead><tbody>
+    ${row('Oil', `$${Math.round(world.global.oil)}`, (world.global.oil / 75) * 100, 'Brent crude, dollars a barrel')}
+    ${row('Gas', Math.round(m.gas), m.gas, 'Index, 100 is normal')}
+    ${row('Food', Math.round(m.food), m.food, 'World food price index, 100 is normal')}
+    ${row('Critical minerals', Math.round(m.minerals), m.minerals, 'Rare earths, lithium, cobalt, nickel, copper, graphite')}
+    ${row('Chips', Math.round(m.chips), m.chips, 'Scarcity of semiconductors')}
+    </tbody></table>
+    ${cps.length ? `<div class="sub" style="margin-top:6px">Chokepoints: ${cps.map((c) => `${esc(c.name)} at ${Math.round(c.flow * 100)}% of normal traffic`).join('; ')}.</div>` : ''}
+    ${bans.length ? `<div class="sub" style="margin-top:4px">Export restrictions: ${bans.map(([id, k]) => `${nm(id)} (${E.COMMODITIES[k].label.toLowerCase()})`).join(', ')}.</div>` : ''}</div>`;
+}
+
+function flashpointsBlock() {
+  const list = [...world.flashpoints].sort((a, b) => b.tension - a.tension).slice(0, 9);
+  if (!list.length) return '';
+  return `<div><h3 class="lbl">Flashpoints</h3><div class="list" style="gap:7px">${list.map((f) => `<div><div class="row"><button class="link" data-pick="${f.parties[0]}" style="width:auto;padding:0"><span>${esc(f.name)}</span></button><span class="num sub">${f.tension >= 100 ? 'war' : Math.round(f.tension)}</span></div><div class="meter"><i style="width:${f.tension}%;background:var(--${f.tension > 75 ? 'foe' : f.tension > 50 ? 'warn' : 'seq-hi'})"></i></div></div>`).join('')}</div></div>`;
+}
+
+function aiRaceBlock() {
+  const top = [...world.ids].sort((a, b) => world.C[b].ai - world.C[a].ai).slice(0, 7);
+  return `<div><div class="row"><h3 class="lbl">AI race</h3><span class="num sub">frontier ${Math.round(world.ai.frontier)} / 100</span></div><div class="list">${top.map((id) => `<button class="link" data-pick="${id}"><span>${nm(id)}</span><span class="num">${Math.round(world.C[id].ai)} <span class="sub">· ${Math.round(E.computeAccess(world, world.C[id]) * 100)}% compute</span></span></button>`).join('')}</div></div>`;
+}
+
 function countryPanel(id) {
   const c = world.C[id];
   const p = world.player;
@@ -305,10 +471,13 @@ function countryPanel(id) {
       ${actionButton('sanction', { type: 'sanction', target: id, sev: Math.min(3, E.sanctionOn(world, p, id) + 1) }, { label: E.sanctionOn(world, p, id) ? 'Tighten sanctions' : 'Impose sanctions' })}
       ${actionButton('destabilize', { type: 'destabilize', target: id }, { extra: (r) => `${Math.round(r.odds * 100)}% odds`, danger: true })}
       ${c.overlord === p ? actionButton('release', { type: 'release', target: id }) : ''}
+      ${E.chipLeverage(world, p) >= 0.03 ? actionButton('chipban', { type: 'chipban', target: id }, { label: world.chipControls[`${p}>${id}`] ? 'Tighten chip controls' : 'Impose chip controls' }) : ''}
+      ${world.chipControls[`${p}>${id}`] ? actionButton('chiplift', { type: 'chiplift', target: id }) : ''}
       ${actionButton('war', { type: 'war', target: id }, { danger: true, wide: true, extra: (r) => `${Math.round(r.odds * 100)}% odds of winning${r.nuclear ? ' · nuclear umbrella' : ''}` })}
     </div></div>`;
   }
 
+  html += governmentBlock(id) + resourceBlock(id) + tradeBlock(id);
   const wars = E.warsOf(world, id);
   if (wars.length) html += `<div><h3 class="lbl">Wars</h3><div class="list" style="gap:8px">${wars.map(warCard).join('')}</div></div>`;
 
@@ -333,6 +502,74 @@ function budgetBlock(c) {
   </div></div>`;
 }
 
+function leversBlock(p) {
+  const out = [];
+  for (const k of ['food', 'minerals', 'chips']) {
+    if (E.supplyShare(world, p, k) < 0.03) continue;
+    out.push(world.restrictions[`${p}:${k}`]
+      ? actionButton('unrestrict', { type: 'unrestrict', commodity: k }, { label: `Reopen ${E.COMMODITIES[k].label.toLowerCase()} exports` })
+      : actionButton('restrict', { type: 'restrict', commodity: k }, { label: `Restrict ${E.COMMODITIES[k].label.toLowerCase()} exports`, danger: true, extra: (r) => `${Math.round(r.share * 100)}% of world supply` }));
+  }
+  out.push(actionButton('aipush', { type: 'aipush' }, { extra: (r) => `costs ${money(r.money)}` }));
+  return `<div><h3 class="lbl">Economic levers</h3><div class="actions">${out.join('')}</div></div>`;
+}
+
+function ordersBlock() {
+  const head = '<h3 class="lbl">Your orders</h3>';
+  if (!Council.available()) return `<div>${head}<div class="sub">In the Claude-hosted version you govern by telling your cabinet what you want in plain words; it answers with what is feasible, who will push back, and a plan to approve. This copy has no access to Claude, so use the controls below.</div></div>`;
+  const p = cabinetPlan;
+  let body = '';
+  if (cabinetBusy) body = '<div class="sub" role="status">The cabinet is meeting. This can take up to a minute.</div>';
+  else if (p) {
+    const b = p.budget;
+    const budget = ['mil', 'social', 'invest'].filter((k) => b[k]).map((k) => `${{ mil: 'military', social: 'social', invest: 'investment' }[k]} ${b[k] > 0 ? '+' : '−'}${Math.abs(b[k])}`).join(', ');
+    const can = p.steps.filter((s) => s.ok).length + (budget ? 1 : 0);
+    body = `<div class="plan">
+      ${p.reading ? `<div class="sub">${esc(p.reading)}</div>` : ''}
+      ${p.assessment ? `<p>${esc(p.assessment)}</p>` : ''}
+      ${p.pushback.length ? `<div><span class="lbl">Pushback</span><ul>${p.pushback.map((x) => `<li><b>${esc(x.from)}:</b> ${esc(x.concern)}</li>`).join('')}</ul></div>` : ''}
+      ${p.steps.length || budget ? `<div><span class="lbl">The plan</span><ol>${p.steps.map((s) => `<li class="${s.ok ? (s.grave ? 'grave' : '') : 'no'}"><b>${esc(s.label)}</b>${s.cost ? ` <span class="num sub">${s.cost}</span>` : ''}${s.why ? ` · ${esc(s.why)}` : ''}${s.reason ? `<br><span class="sub">${s.ok ? '' : 'Cannot be done: '}${esc(s.reason)}</span>` : ''}</li>`).join('')}${budget ? `<li><b>Budget</b> · ${budget} points of GDP</li>` : ''}</ol></div>` : '<div class="sub">The cabinet proposes no action.</div>'}
+      ${p.later.length ? `<div><span class="lbl">Not yet</span><ul>${p.later.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+      ${p.risks ? `<div class="sub"><b>Risk:</b> ${esc(p.risks)}</div>` : ''}
+      <div class="inline">${can ? `<button class="primary" data-ui="carry">Carry it out</button>` : ''}<button class="ghost" data-ui="drop">Drop it</button></div>
+    </div>`;
+  } else if (cabinetNote) body = `<div class="sub">${esc(cabinetNote)}</div>`;
+  return `<div>${head}
+    <textarea id="orderText" rows="3" maxlength="1200" placeholder="Tell your government what you want. For example: cut our dependence on Gulf oil within five years, or: isolate Russia without being dragged into the war.">${esc(orderDraft)}</textarea>
+    <div class="inline" style="margin-top:6px"><button class="primary" data-ui="brief" ${cabinetBusy ? 'disabled' : ''}>Brief the cabinet</button>
+      <label class="sub inline" title="Each January the cabinet acts on your latest order without asking. It never starts a war or a weapons programme on its own."><input type="checkbox" id="autoCab" ${world.cabinetAuto ? 'checked' : ''}> Let it act on my standing order each year</label></div>
+    ${world.mandate ? `<div class="sub" style="margin-top:4px">Standing order: “${esc(world.mandate.slice(0, 140))}${world.mandate.length > 140 ? '…' : ''}”</div>` : ''}
+    <div style="margin-top:8px">${body}</div></div>`;
+}
+
+async function briefCabinet(directive, auto = false) {
+  if (cabinetBusy || !world?.player || !directive.trim()) return;
+  cabinetBusy = true;
+  cabinetPlan = null;
+  cabinetNote = '';
+  if (!auto) setSpeed(0);
+  renderPanel(true);
+  const forWorld = world;
+  try {
+    const reply = await Council.ask(E.cabinetPrompt(world, directive, auto ? '' : world.mandate ?? ''), world.council?.tier === 'quick' && auto ? 'quick' : 'default');
+    if (world !== forWorld) return;
+    const plan = E.reviewPlan(world, reply);
+    if (auto) {
+      const res = E.executePlan(world, plan, { allowGrave: false });
+      cabinetNote = res.done.length ? `${E.dateLabel(world.date)}: acting on your standing order, the cabinet did this: ${res.done.join('; ')}.${res.failed.length ? ` Held back: ${res.failed.join('; ')}.` : ''}` : `${E.dateLabel(world.date)}: the cabinet found nothing it could do on your standing order this year.`;
+      if (res.done.length) toast(`Cabinet acted: ${res.done.slice(0, 2).join('; ')}${res.done.length > 2 ? '…' : ''}`);
+    } else {
+      world.mandate = directive.trim().slice(0, 1200);
+      cabinetPlan = plan;
+    }
+  } catch (err) {
+    if (world === forWorld) cabinetNote = Council.reasonFor(err);
+  } finally {
+    cabinetBusy = false;
+    if (world === forWorld) { autosave(); render(true); }
+  }
+}
+
 function nationPanel() {
   const c = me();
   const p = world.player;
@@ -343,9 +580,10 @@ function nationPanel() {
   const wars = E.warsOf(world, p);
   const nuke = E.check(world, p, { type: 'nuke' });
   return `<div><h2>${nm(p)}</h2><div class="sub">You lead the government. ${c.democracy > 55 ? `Next election ${E.dateLabel(addMonths(world.date, 48 - (world.turn - c.lastElection)))}.` : 'There are no elections to lose, only coups and revolutions.'}</div></div>
-    ${statusChips(p)}${statGrid(c)}
+    ${statusChips(p)}${ordersBlock()}${statGrid(c)}
     ${hist.length > 2 ? `<div><div class="row"><span class="lbl">Your power over time</span><span class="num sub">${hist.at(-1).toFixed(2)}</span></div>${sparkline(hist)}</div>` : ''}
     ${budgetBlock(c)}
+    ${governmentBlock(p)}${resourceBlock(p)}${tradeBlock(p)}${leversBlock(p)}
     ${wars.length ? `<div><h3 class="lbl">Your wars</h3><div class="list" style="gap:8px">${wars.map(warCard).join('')}</div></div>` : ''}
     <div><h3 class="lbl">Blocs and pacts</h3><div class="list">
       ${blocs.map((a) => `<div class="row"><span>${esc(a.name)} <span class="sub">${a.defense ? 'defence' : a.econ ? 'economic' : 'forum'} · ${a.members.length}</span></span><button class="ghost" data-act="leave" data-alliance="${a.id}" title="${E.COST.leave} influence">Leave</button></div>`).join('') || '<span class="sub">You belong to no bloc.</span>'}
@@ -371,7 +609,10 @@ function worldPanel() {
     <div><h3 class="lbl">Power ranking</h3><table><thead><tr><th></th><th>State</th><th class="r">Power</th><th class="r">GDP</th><th class="r">Forces</th></tr></thead><tbody>
       ${rank.map((r, i) => { const c = world.C[r.id]; return `<tr class="pick${r.id === world.player ? ' mine' : ''}" data-pick="${r.id}"><td class="num">${i + 1}</td><td>${nm(r.id)}</td><td class="r num">${r.power.toFixed(1)}</td><td class="r num">${money(c.gdp)}</td><td class="r num">${c.forces.toFixed(0)}</td></tr>`; }).join('')}
     </tbody></table></div>
+    ${marketsBlock()}
+    ${flashpointsBlock()}
     <div><h3 class="lbl">Wars</h3><div class="list" style="gap:8px">${world.wars.map(warCard).join('') || '<span class="sub">No interstate wars. Enjoy it.</span>'}</div></div>
+    ${aiRaceBlock()}
     <div><h3 class="lbl">Blocs</h3><div class="list">${world.alliances.filter((a) => !a.bilateral).map((a) => `<div class="row"><span>${esc(a.name)}</span><span class="sub">${a.defense ? 'defence' : a.econ ? 'economic' : 'forum'} · ${a.members.length} members</span></div>`).join('')}</div></div>
     ${councilBlock()}
     ${world.player ? '' : '<div class="inline"><button class="ghost" data-ui="new">New game</button></div>'}`;
@@ -406,7 +647,7 @@ function renderPanel(force = false) {
   const panel = $('panel');
   const active = document.activeElement;
   // Leave the panel alone while someone is dragging a slider or choosing from a list.
-  if (!force && active && panel.contains(active) && (active.tagName === 'INPUT' || active.tagName === 'SELECT')) return;
+  if (!force && active && panel.contains(active) && (active.tagName === 'INPUT' || active.tagName === 'SELECT' || active.tagName === 'TEXTAREA')) return;
   const key = `${tab}:${selected}`;
   const scroll = key === lastPanelKey ? panel.scrollTop : 0;
   const joinValue = $('joinSel')?.value;
@@ -520,11 +761,14 @@ function showStart() {
     const go = b.dataset.go;
     if (!go) return;
     if (go === 'continue') {
-      try { world = E.load(saved, data.geo); } catch { toast('That save could not be read.'); return; }
+      try { world = E.load(saved, data.geo, data.flows); } catch { toast('That save could not be read.'); return; }
     } else {
       world = E.createWorld(data, { seed: Number($('seedIn').value) || 1, player: go === 'play' ? choice : null });
     }
     selected = world.player;
+    cabinetPlan = null;
+    cabinetNote = '';
+    orderDraft = '';
     tab = world.player ? 'nation' : 'world';
     mode = 'relations';
     renderModes();
@@ -549,13 +793,14 @@ function setSpeed(s) {
 }
 
 function step() {
-  if (!world || councilBusy || !$('modal').hidden) return;
+  if (!world || councilBusy || cabinetBusy || !$('modal').hidden) return;
   const ok = E.tick(world);
   if (world.turn % 6 === 0) autosave();
   render();
   if (!ok || world.pending.length || world.over) return showPending();
   // Language-model governments set their plans each January; the clock holds while they deliberate.
   if (world.council?.on && world.date.m === 1 && Council.available()) runCouncil();
+  else if (world.cabinetAuto && world.mandate && world.player && world.date.m === 1 && Council.available()) briefCabinet(world.mandate, true);
 }
 
 async function runCouncil() {
@@ -584,10 +829,12 @@ async function runCouncil() {
   } else toast(`${res.applied} governments set their strategy for ${world.date.y}.`);
   autosave();
   render(true);
+  if (world.cabinetAuto && world.mandate && world.player && world.date.m === 1) briefCabinet(world.mandate, true);
 }
 
 function renderModes() {
-  $('modes').innerHTML = Object.entries(MODES).map(([k, m]) => `<button data-mode="${k}" aria-pressed="${k === mode}">${m.label}</button>`).join('');
+  $('modes').innerHTML = Object.entries(MODES).map(([k, m]) => `<button data-mode="${k}" aria-pressed="${k === mode}">${m.label}</button>`).join('') +
+    (world?.trade ? `<span class="sep"></span><button data-flows="1" aria-pressed="${flowsOn}" title="Draw real trade flows on the map">Flows</button><select id="flowSel" aria-label="Which goods to show" ${flowsOn ? '' : 'hidden'}>${Object.entries(E.FLOW_GROUPS).map(([k, g]) => `<option value="${k}" ${k === flowGroup ? 'selected' : ''}>${g.label}</option>`).join('')}</select>` : '');
 }
 
 // ---------- events ----------
@@ -599,8 +846,15 @@ function wire() {
   $('modes').addEventListener('click', (ev) => {
     const b = ev.target.closest('button');
     if (!b) return;
-    mode = b.dataset.mode;
+    if (b.dataset.flows) flowsOn = !flowsOn;
+    else mode = b.dataset.mode;
     renderModes();
+    renderMap();
+    renderPanel(true);
+  });
+  $('modes').addEventListener('change', (ev) => {
+    if (ev.target.id !== 'flowSel') return;
+    flowGroup = ev.target.value;
     renderMap();
   });
   $('tabs').addEventListener('click', (ev) => {
@@ -614,6 +868,7 @@ function wire() {
     $('feedToggle').textContent = closed ? 'Show' : 'Hide';
   });
   $('panel').addEventListener('input', (ev) => {
+    if (ev.target.id === 'orderText') { orderDraft = ev.target.value; return; }
     const key = ev.target.dataset.budget;
     if (!key) return;
     const c = me();
@@ -625,6 +880,7 @@ function wire() {
   });
   $('panel').addEventListener('change', (ev) => {
     if (ev.target.dataset.budget) { ev.target.blur(); autosave(); }
+    if (ev.target.id === 'autoCab') { world.cabinetAuto = ev.target.checked; ev.target.blur(); autosave(); }
     if (ev.target.id === 'councilTier') { world.council = { on: !!world.council?.on, tier: ev.target.value }; ev.target.blur(); autosave(); }
   });
   $('panel').addEventListener('click', (ev) => {
@@ -633,6 +889,19 @@ function wire() {
     if (el.dataset.pick) return pick(el.dataset.pick);
     if (el.dataset.news) { newsFilter = el.dataset.news; return renderPanel(true); }
     if (el.dataset.ui === 'new') return showStart();
+    if (el.dataset.ui === 'brief') return briefCabinet($('orderText')?.value ?? orderDraft);
+    if (el.dataset.ui === 'drop') { cabinetPlan = null; return renderPanel(true); }
+    if (el.dataset.ui === 'carry') {
+      const res = E.executePlan(world, cabinetPlan);
+      cabinetPlan = null;
+      orderDraft = '';
+      cabinetNote = `${res.done.length ? `Done: ${res.done.join('; ')}.` : 'Nothing could be carried out.'}${res.failed.length ? ` Not done: ${res.failed.join('; ')}.` : ''}`;
+      toast(res.done.length ? `${res.done.length} step${res.done.length > 1 ? 's' : ''} carried out.` : 'Nothing could be carried out.');
+      autosave();
+      render(true);
+      return showPending();
+    }
+    if (el.dataset.ui === 'flows') { flowsOn = !flowsOn; renderModes(); return render(true); }
     if (el.dataset.ui === 'council') {
       world.council = { on: !world.council?.on, tier: $('councilTier')?.value ?? 'quick' };
       autosave();
@@ -643,7 +912,7 @@ function wire() {
     if (el.dataset.ui === 'convene') return runCouncil();
     const d = el.dataset;
     if (d.act === 'war') return confirmWar(d.target);
-    const action = { type: d.act, target: d.target, sev: d.sev ? Number(d.sev) : undefined, war: d.war ? Number(d.war) : undefined, side: d.side, terms: d.terms, alliance: d.alliance ?? (d.act === 'join' ? $('joinSel')?.value : undefined) };
+    const action = { type: d.act, target: d.target, sev: d.sev ? Number(d.sev) : undefined, war: d.war ? Number(d.war) : undefined, side: d.side, terms: d.terms, commodity: d.commodity, alliance: d.alliance ?? (d.act === 'join' ? $('joinSel')?.value : undefined) };
     const res = E.act(world, world.player, action);
     toast(res.ok ? res.text : res.reason);
     autosave();
@@ -666,7 +935,7 @@ async function start(hot = {}) {
   window.claude?.hot?.snapshot?.(() => ({ save: world ? E.save(world) : null, selected, tab, mode }));
   if (hot.save) {
     try {
-      world = E.load(hot.save, data.geo);
+      world = E.load(hot.save, data.geo, data.flows);
       ({ selected = world.player, tab = 'world', mode = 'relations' } = hot);
       renderModes();
       render(true);

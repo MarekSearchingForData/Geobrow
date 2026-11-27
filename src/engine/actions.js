@@ -7,10 +7,13 @@ import {
   power, recomputeOpinions, alliancesOf, isNeighbor,
 } from './world.js';
 import { declareWar, endWar, joinWar, GOALS, warOdds, nuclearUmbrella } from './wars.js';
+import { COMMODITIES, supplyShare } from './markets.js';
+import { chipLeverage } from './airace.js';
 
 export const COST = {
   improve: 8, denounce: 5, trade: 12, aid: 6, alliance: 25, join: 25, leave: 10, sanction: 10, lift: 3,
   destabilize: 20, arm: 10, war: 30, nuke: 30, peace: 0, budget: 0, release: 5,
+  restrict: 10, unrestrict: 2, chipban: 12, chiplift: 3, aipush: 15,
 };
 
 export const LABEL = {
@@ -18,6 +21,7 @@ export const LABEL = {
   alliance: 'Propose defence pact', join: 'Apply to join', leave: 'Leave', sanction: 'Impose sanctions',
   lift: 'Lift sanctions', destabilize: 'Back the opposition', arm: 'Send weapons', war: 'Declare war',
   nuke: 'Start weapons programme', peace: 'Offer peace', release: 'Release client',
+  restrict: 'Restrict exports', unrestrict: 'Reopen exports', chipban: 'Impose chip controls', chiplift: 'Lift chip controls', aipush: 'National AI programme',
 };
 
 const no = (reason) => ({ ok: false, reason });
@@ -130,6 +134,29 @@ export function check(world, actor, action) {
     case 'release':
       if (T.overlord !== actor) return no('Not your client');
       return yes({ cost });
+    case 'restrict': {
+      const k = action.commodity;
+      if (!COMMODITIES[k] || k === 'oil' || k === 'gas') return no('Choose food, minerals or chips');
+      if (world.restrictions[`${actor}:${k}`]) return no('Already restricted');
+      const share = supplyShare(world, actor, k);
+      if (share < 0.03) return no('You are not a significant supplier');
+      return yes({ cost, share });
+    }
+    case 'unrestrict':
+      if (!world.restrictions[`${actor}:${action.commodity}`]) return no('No restriction in place');
+      return yes({ cost });
+    case 'chipban': {
+      if (allied(world, actor, target)) return no('They are your ally');
+      if ((world.chipControls[`${actor}>${target}`] ?? 0) >= 3) return no('Already at the maximum');
+      if (chipLeverage(world, actor) < 0.03) return no('You do not make enough chips or tools to matter');
+      return yes({ cost, leverage: chipLeverage(world, actor) });
+    }
+    case 'chiplift':
+      if (!world.chipControls[`${actor}>${target}`]) return no('No controls in place');
+      return yes({ cost });
+    case 'aipush':
+      if (A.mods.some((m) => m.key === 'aipush')) return no('A programme is already running');
+      return yes({ cost, money: A.gdp * 0.005 });
     case 'budget':
       return yes({ cost });
     default:
@@ -269,6 +296,38 @@ export function act(world, actor, action) {
       recomputeOpinions(world);
       note('diplo', `${A.name} restores full sovereignty to ${T.name}.`, [actor, target], true);
       return yes({ text: `${T.name} is independent again.` });
+    case 'restrict': {
+      const k = action.commodity;
+      world.restrictions[`${actor}:${k}`] = { since: world.turn };
+      // Buyers who depend on the market resent it; the more of the world's supply, the wider the anger.
+      for (const o of world.ids) if (o !== actor && (k === 'food' ? world.C[o].x.foodVuln > 0.3 : world.C[o].tech > 55)) shiftOpinion(world, actor, o, -clamp(res.share * 40, 2, 12));
+      A.infamy = clamp(A.infamy + res.share * 20, 0, 100);
+      note('econ', `${A.name} restricts exports of ${COMMODITIES[k].label.toLowerCase()}, about ${Math.round(res.share * 100)}% of world supply.`, [actor], true);
+      return yes({ text: `Exports restricted. World ${COMMODITIES[k].label.toLowerCase()} prices will climb.` });
+    }
+    case 'unrestrict':
+      world.restrictions[`${actor}:${action.commodity}`] = undefined;
+      note('econ', `${A.name} lifts its export restrictions on ${COMMODITIES[action.commodity].label.toLowerCase()}.`, [actor], true);
+      return yes({ text: 'Exports reopened.' });
+    case 'chipban': {
+      const cur = world.chipControls[`${actor}>${target}`] ?? 0;
+      world.chipControls[`${actor}>${target}`] = cur + 1;
+      shiftOpinion(world, actor, target, -10);
+      note('econ', `${A.name} ${cur ? 'tightens' : 'imposes'} controls on chip and AI exports to ${T.name}.`, [actor, target], true);
+      return yes({ text: `Chip controls on ${T.name} ${cur ? 'tightened' : 'imposed'}.` });
+    }
+    case 'chiplift':
+      world.chipControls[`${actor}>${target}`] = undefined;
+      shiftOpinion(world, actor, target, 6);
+      note('econ', `${A.name} lifts its chip export controls on ${T.name}.`, [actor, target], true);
+      return yes({ text: `Chip controls on ${T.name} lifted.` });
+    case 'aipush':
+      A.debt += 0.5;
+      A.ai = clamp(A.ai + 1.2, 0, 100);
+      addMod(world, A, { key: 'aipush', growth: 0.2 }, 36);
+      A.chipSelf = clamp((A.chipSelf ?? 0) + 0.04, 0, 0.6);
+      if (isPlayer) note('event', `${A.name} launches a national programme for AI compute, talent and chip-making.`, [actor]);
+      return yes({ text: 'Programme launched: data centres, scholarships and fab subsidies.' });
     case 'budget': {
       const b = action.budget;
       A.budget.mil = clamp(b.mil ?? A.budget.mil, 0.2, 30);

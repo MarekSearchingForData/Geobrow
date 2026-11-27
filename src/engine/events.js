@@ -6,6 +6,8 @@ import {
   recomputeOpinions, sanctionOn, deficitPct, power,
 } from './world.js';
 import { declareWar, warOdds, nuclearUmbrella } from './wars.js';
+import { electionSwing, onCoup, onRevolution, holdsElections } from './politics.js';
+import { crisisFactor } from './flashpoints.js';
 
 const isPlayer = (world, c) => c.id === world.player;
 const rich = (c) => c.gdp / c.pop;
@@ -20,6 +22,7 @@ export const COUNTRY_EVENTS = [
     run(w, c) {
       const old = c.democracy;
       c.democracy = clamp(c.democracy - randRange(w, 5, 25), 2, 98);
+      onCoup(w, c);
       c.stability = clamp(35 + randRange(w, 0, 12), 0, 100);
       c.stabOffset += 6;
       c.budget.mil = clamp(c.budget.mil + 0.8, 0.2, 30);
@@ -30,7 +33,7 @@ export const COUNTRY_EVENTS = [
   },
   {
     id: 'protests',
-    p: (w, c) => (c.stability < 45 ? 0.0012 * (48 - c.stability) : 0.0005),
+    p: (w, c) => (c.stability < 45 ? 0.0012 * (48 - c.stability) : 0.0005) + (c.foodStress ?? 0) * 0.0008, // bread riots
     title: (c) => `Mass protests in ${c.name}`,
     text: (c) => `Hundreds of thousands are on the streets over living costs and the government's record. Stability stands at ${Math.round(c.stability)}.`,
     choices: [
@@ -50,6 +53,7 @@ export const COUNTRY_EVENTS = [
     p: (w, c) => (c.democracy < 40 && c.stability < 30 && !c.overlord ? 0.0025 : 0),
     run(w, c) {
       c.democracy = clamp(c.democracy + randRange(w, 20, 40), 2, 98);
+      onRevolution(w, c);
       c.stability = 40;
       c.stabOffset += 8;
       c.aggression *= 0.6;
@@ -61,7 +65,7 @@ export const COUNTRY_EVENTS = [
   },
   {
     id: 'election',
-    p: (w, c) => (c.democracy > 55 && w.turn - c.lastElection >= 48 ? 1 : 0),
+    p: (w, c) => (holdsElections(c) && w.turn - c.lastElection >= 48 ? 1 : 0),
     run(w, c) {
       c.lastElection = w.turn;
       const incumbentWins = chance(w, clamp(0.25 + c.stability / 130 + (c.growth - 1.5) / 20, 0.1, 0.9));
@@ -74,16 +78,20 @@ export const COUNTRY_EVENTS = [
         }
         return;
       }
-      if (incumbentWins) return;
-      // A change of government shifts budget priorities and can cool or warm old alignments.
-      const turnInward = chance(w, 0.35);
-      c.budget.mil = clamp(c.budget.mil + randRange(w, -0.4, 0.4), 0.2, 30);
-      c.stabOffset += 3;
-      if (turnInward) {
-        const partner = w.ids.filter((o) => o !== c.id && allied(w, c.id, o)).sort((x, y) => w.C[y].gdp - w.C[x].gdp)[0];
-        if (partner) shiftOpinion(w, c.id, partner, -10);
+      // Hybrid regimes tilt the field: the incumbent rarely loses, and when the count is stolen people notice.
+      if (c.pol.family === 'hybrid' && !incumbentWins && chance(w, 0.6)) {
+        addMod(w, c, { key: 'stolen_vote', stability: -7 }, 12);
+        if (major(c)) log(w, 'event', `The government of ${c.name} claims victory in an election observers call rigged. Protests follow.`, [c.id]);
+        return;
       }
-      if (major(c)) log(w, 'event', `Elections in ${c.name} bring the opposition to power${turnInward ? ' on a platform sceptical of foreign commitments' : ''}.`, [c.id]);
+      if (incumbentWins) return;
+      // A change of government: who wins depends on how angry voters are (see politics.js).
+      const winners = electionSwing(w, c);
+      c.stabOffset += 3;
+      c.budget.mil = clamp(c.budget.mil + (c.pol.nationalism - 50) / 100, 0.2, 30);
+      c.norm.social = clamp(c.norm.social - c.pol.econ / 60, 4, 45);
+      recomputeOpinions(w);
+      if (c.gdp > 4e11 || c.pol.populist) log(w, 'event', `Elections in ${c.name} bring ${winners} to power.`, [c.id], major(c) && c.pol.populist);
     },
   },
   {
@@ -219,7 +227,7 @@ export const PAIR_EVENTS = [
         // Rarely, a skirmish is the spark.
         const [x, y] = A.aggression >= B.aggression ? [a, b] : [b, a];
         const odds = warOdds(w, x, y);
-        if (w.C[x].aggression > 0.3 && odds > 0.6 && !nuclearUmbrella(w, y) && chance(w, 0.06 * w.C[x].aggression) && y !== w.player) {
+        if (w.C[x].aggression > 0.3 && odds > 0.6 && !nuclearUmbrella(w, y) && chance(w, 0.06 * w.C[x].aggression * crisisFactor(w, x, y)) && y !== w.player) {
           declareWar(w, x, y, 'reparations');
         }
       }
@@ -304,14 +312,6 @@ export const GLOBAL_EVENTS = [
     },
   },
   {
-    id: 'food_crisis',
-    p: (w) => 1 / 150 + (w.turn > 120 ? 1 / 300 : 0),
-    run(w) {
-      for (const id of w.ids) if (rich(w.C[id]) < 6000) addMod(w, w.C[id], { key: 'food', stability: -6 }, 12);
-      log(w, 'global', 'Failed harvests on three continents send food prices to record highs. Poorer countries are hit hardest.', [], true);
-    },
-  },
-  {
     id: 'boom',
     p: (w) => (w.global.mods.some((m) => m.key === 'boom') ? 0 : 1 / 180),
     run(w) {
@@ -393,6 +393,7 @@ export function stepCivilWars(world) {
       const rebelsWin = chance(world, 0.4);
       if (rebelsWin) {
         c.democracy = clamp(c.democracy + randRange(world, -15, 25), 2, 98);
+        onRevolution(world, c);
         c.stabOffset += 10;
         recomputeOpinions(world);
       } else c.stabOffset += 6;

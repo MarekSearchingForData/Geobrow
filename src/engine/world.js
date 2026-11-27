@@ -1,5 +1,10 @@
 // World construction and the read-only queries the rest of the engine leans on.
 import { clamp, pairKey, haversineKm, dateLabel } from './util.js';
+import { exposure, initMarkets, foodStress } from './markets.js';
+import { initAI, aiForces, aiUnrest } from './airace.js';
+import { initPolitics, affinity, blocWeight } from './politics.js';
+import { initFlashpoints } from './flashpoints.js';
+import { attachFlows, stepFlows, pairTrade, flowFoodStress } from './flows.js';
 
 export const START = { y: 2026, m: 12 };
 
@@ -12,7 +17,7 @@ export function forceTarget(c) {
   const gdppc = c.gdp / c.pop;
   const ppp = clamp((gdppc / 80000) ** -0.25, 1, 2.6);
   const manpower = 1 + 0.15 * Math.log10(c.troops / 1e5 + 1);
-  return (spendBn * ppp) ** 0.65 * (0.6 + c.tech / 125) * manpower;
+  return (spendBn * ppp) ** 0.65 * (0.6 + c.tech / 125) * manpower * (c.ai == null ? 1 : aiForces(c));
 }
 
 export function revenuePct(c, world) {
@@ -42,7 +47,7 @@ function potentialGrowth(c) {
 }
 
 export function createWorld(data, { seed = 1, player = null } = {}) {
-  const { countries, geo, seed: s } = data;
+  const { countries, geo, seed: s, res = null, pol = null } = data;
   const world = {
     version: 1,
     date: { ...START },
@@ -66,6 +71,7 @@ export function createWorld(data, { seed = 1, player = null } = {}) {
     over: null,
   };
   attachGeo(world, geo);
+  attachFlows(world, data.flows);
 
   for (const d of countries) {
     if (!geo.centroids[d.id]) continue; // nothing to draw, nothing to border
@@ -112,6 +118,8 @@ export function createWorld(data, { seed = 1, player = null } = {}) {
     c.forces = forceTarget(c);
     c.inflOffset = 0;
     c.stabOffset = 0;
+    c.x = exposure(d, res); // trade exposure to food, energy and minerals
+    c.unrest = 0; // insurgency or organised violence short of civil war, 0..40
     world.C[d.id] = c;
     world.ids.push(d.id);
   }
@@ -147,6 +155,20 @@ export function createWorld(data, { seed = 1, player = null } = {}) {
     for (const id of [...w.attackers, ...w.defenders]) world.C[id].weariness = Math.min(25, (w.months ?? 0) * 0.4);
     for (const id of w.attackers) world.C[id].infamy = w.infamy ?? 30;
   }
+
+  // Insurgencies from the research file: the worst are civil wars, the rest a standing drag.
+  for (const [id, v] of Object.entries(pol?.insurgencies ?? {})) {
+    if (!known(id) || !Number.isFinite(v?.level)) continue;
+    if (v.level >= 55) world.C[id].civilWar = Math.max(world.C[id].civilWar, clamp(v.level, 0, 95));
+    else world.C[id].unrest = Math.max(world.C[id].civilWar, v.level);
+  }
+  const mine = countries.filter((d) => world.C[d.id]);
+  initPolitics(world, pol, mine);
+  initMarkets(world, res);
+  initAI(world, res, mine);
+  initFlashpoints(world, pol);
+  stepFlows(world); // who is already short of what on day one
+  for (const id of world.ids) world.C[id].forces = forceTarget(world.C[id]);
 
   // Start every country in equilibrium: whatever the formulas say on day one, the offsets
   // absorb the gap to the real-world starting value and then fade over a few years.
@@ -239,9 +261,10 @@ function buildOpinions(world) {
       const B = world.C[b];
       const f = flags[i * n + j];
       const k = a < b ? `${a}|${b}` : `${b}|${a}`;
-      let v = 16 - Math.abs(A.democracy - B.democracy) * 0.4;
-      if (f & F_DEF) v += 50;
-      if (f & F_ECON) v += 22;
+      const bw = blocWeight(A, B);
+      let v = 16 - Math.abs(A.democracy - B.democracy) * 0.4 + affinity(A, B);
+      if (f & F_DEF) v += 50 * bw;
+      if (f & F_ECON) v += 22 * bw;
       if (f & F_FORUM) v += 8;
       if (A.overlord === b || B.overlord === a) v += 60;
       if (A.region === B.region) v += 5;
@@ -293,17 +316,21 @@ export function addMod(world, c, mod, months) {
   c.mods.push({ ...mod, until: world.turn + months });
 }
 
+// Growth lost to sanctions, percentage points a year. Where bilateral trade is known the bite is
+// the trade actually at stake; otherwise it falls back on the sender's weight in the world economy.
 export function sanctionHit(world, c) {
   let hit = 0;
   const total = worldGdp(world);
   for (const from of world.ids) {
     const s = world.sanctions[`${from}>${c.id}`];
     if (!s) continue;
-    // Sanctions bite hardest at first; targets reroute trade over about three years.
+    // Sanctions bite hardest at first; targets reroute trade over about five years.
     const adapt = clamp(1 - (world.turn - s.since) / 60, 0.4, 1);
-    hit += s.sev * 3 * (world.C[from].gdp / total) * c.openness * adapt;
+    const tr = pairTrade(world, from, c.id);
+    if (world.trade) hit += (s.sev / 3) * ((tr * 1e9) / c.gdp0) * 100 * 0.3 * adapt + s.sev * 0.6 * (world.C[from].gdp / total) * adapt; // trade lost, plus finance and technology denied
+    else hit += s.sev * 3 * (world.C[from].gdp / total) * c.openness * adapt;
   }
-  return Math.min(hit, 6);
+  return Math.min(hit, 7);
 }
 
 export function sanctionCost(world, c) {
@@ -311,9 +338,11 @@ export function sanctionCost(world, c) {
   const total = worldGdp(world);
   for (const to of world.ids) {
     const s = world.sanctions[`${c.id}>${to}`];
-    if (s) cost += s.sev * 0.9 * (world.C[to].gdp / total) * c.openness;
+    if (!s) continue;
+    if (world.trade) cost += (s.sev / 3) * ((pairTrade(world, c.id, to) * 1e9) / c.gdp0) * 100 * 0.12;
+    else cost += s.sev * 0.9 * (world.C[to].gdp / total) * c.openness;
   }
-  return Math.min(cost, 2);
+  return Math.min(cost, 2.5);
 }
 
 export function worldGdp(world) {
@@ -353,7 +382,11 @@ export function stabilityTarget(world, c) {
       Math.min(15, Math.max(0, c.inflation - 5) * 0.5) +
       (c.budget.social - c.norm.social) * 2.5 -
       c.weariness -
-      c.civilWar * 0.3 +
+      c.civilWar * 0.3 -
+      c.unrest * 0.15 -
+      foodStress(world, c) -
+      flowFoodStress(c) -
+      aiUnrest(c) +
       modSum(c, 'stability') +
       globalModSum(world, 'stability') +
       c.stabOffset,
@@ -367,6 +400,7 @@ export function inflationTarget(world, c) {
     2 +
       Math.max(0, deficitPct(c, world) - 4) * 0.8 +
       (world.global.oil - 75) * 0.03 +
+      (world.markets.food - 100) * 0.03 * (1 + 2 * c.x.foodVuln) +
       sanctionHit(world, c) * 1.2 +
       warIntensity(world, c) * 6 +
       c.inflOffset,

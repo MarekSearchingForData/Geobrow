@@ -1,6 +1,6 @@
 {
   "note": "Starting conditions for 27 November 2026. Sources and confidence levels are in docs/research-2026-11-27.md. Relation values and aggression scores are editorial judgements, not data.",
-  "global": { "oil": 94, "mods": [{ "key": "hormuz", "growth": -0.5, "stability": -1, "months": 18 }] },
+  "global": { "oil": 92 },
   "alliances": [
     { "id": "NATO", "name": "NATO", "defense": true, "members": ["ALB","BEL","BGR","CAN","HRV","CZE","DNK","EST","FIN","FRA","DEU","GRC","HUN","ISL","ITA","LVA","LTU","LUX","MNE","NLD","MKD","NOR","POL","PRT","ROU","SVK","SVN","ESP","SWE","TUR","GBR","USA"] },
     { "id": "EU", "name": "European Union", "econ": true, "members": ["AUT","BEL","BGR","HRV","CYP","CZE","DNK","EST","FIN","FRA","DEU","GRC","HUN","IRL","ITA","LVA","LTU","LUX","MLT","NLD","POL","PRT","ROU","SVK","SVN","ESP","SWE"] },

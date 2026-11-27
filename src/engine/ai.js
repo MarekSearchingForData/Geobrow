@@ -6,6 +6,8 @@ import {
 } from './world.js';
 import { act, check, allianceScore, COST } from './actions.js';
 import { warOdds, nuclearUmbrella } from './wars.js';
+import { crisisFactor } from './flashpoints.js';
+import { pairTrade } from './flows.js';
 
 function budget(world, c) {
   const b = c.budget;
@@ -39,7 +41,8 @@ function considerWar(world, c) {
     const odds = warOdds(world, a, target);
     // Nuclear deterrence does most of the work of keeping great powers apart.
     const deterred = nuclearUmbrella(world, target) ? 0.08 : 1;
-    const p = 0.02 * c.aggression * clamp((odds - 0.55) * 4, 0, 1) * deterred * (1 + world.global.tension / 100);
+    // Wars grow out of crises: a hot flashpoint and a nationalist government make the leap likelier.
+    const p = 0.02 * c.aggression * (0.7 + c.pol.nationalism / 170) * crisisFactor(world, a, target) * clamp((odds - 0.55) * 4, 0, 1) * deterred * (1 + world.global.tension / 100);
     if (!chance(world, p)) continue;
     c.influence = Math.max(c.influence, COST.war); // a government set on war finds the political capital
     if (check(world, a, { type: 'war', target, goal: goal ?? 'reparations' }).ok) {
@@ -74,6 +77,8 @@ function diplomacy(world, c) {
     const t = weightedPick(world, others, (o) => {
       const op = opinion(world, c.id, o);
       const marked = focus.pressure.includes(o);
+      // Sanctioning a major trading partner is self-harm: governments only do it to a proven aggressor.
+      if (big && world.trade && (pairTrade(world, c.id, o) * 1e9) / c.gdp0 > 0.012 && world.C[o].infamy < 40 && !marked) return 0;
       if (op > (marked ? 0 : -45) || allied(world, c.id, o) || sanctionOn(world, c.id, o) >= 2) return 0;
       return (world.C[o].infamy + 10) * (o === world.player ? 1.5 : 1) * (marked ? 8 : 1);
     });

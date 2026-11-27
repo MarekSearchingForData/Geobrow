@@ -1,0 +1,932 @@
+{
+ "oil": {
+  "production_share": {
+   "USA": 20.9,
+   "SAU": 11.3,
+   "RUS": 10.7,
+   "CAN": 6.1,
+   "IRN": 5.2,
+   "IRQ": 4.4,
+   "CHN": 4.3,
+   "ARE": 4.2,
+   "BRA": 3.9,
+   "KWT": 2.8,
+   "KAZ": 2.1,
+   "NOR": 2.0,
+   "MEX": 1.8,
+   "QAT": 1.8,
+   "NGA": 1.7,
+   "DZA": 1.5,
+   "LBY": 1.4,
+   "ARG": 1.4
+  },
+  "net_export_share": {
+   "SAU": 15.8,
+   "RUS": 14.9,
+   "CAN": 7.9,
+   "IRQ": 7.3,
+   "IRN": 6.7,
+   "ARE": 6.5,
+   "KWT": 4.8,
+   "NOR": 3.9,
+   "KAZ": 3.6,
+   "USA": 3.5,
+   "QAT": 3.0,
+   "BRA": 2.7,
+   "DZA": 2.2,
+   "ARG": 1.7,
+   "VEN": 1.7,
+   "OMN": 1.6,
+   "NGA": 2.7,
+   "LBY": 2.5,
+   "AGO": 2.0,
+   "GUY": 1.5
+  },
+  "year": 2025
+ },
+ "gas": {
+  "export_share": {
+   "USA": 21.0,
+   "QAT": 11.4,
+   "AUS": 9.1,
+   "RUS": 12.6,
+   "MYS": 3.2,
+   "NGA": 1.8,
+   "OMN": 1.3,
+   "IDN": 1.7,
+   "DZA": 4.0,
+   "PNG": 1.0,
+   "TTO": 0.9,
+   "NOR": 10.4,
+   "CAN": 7.9,
+   "TKM": 3.3,
+   "AZE": 2.1,
+   "IRN": 1.3
+  },
+  "lng_export_share": {
+   "USA": 25.4,
+   "QAT": 19.2,
+   "AUS": 18.1,
+   "RUS": 7.4,
+   "MYS": 6.3,
+   "NGA": 3.5,
+   "OMN": 2.6,
+   "IDN": 2.6,
+   "DZA": 2.3,
+   "PNG": 2.0,
+   "TTO": 1.8,
+   "ARE": 1.2,
+   "AGO": 1.2,
+   "BRN": 1.1
+  },
+  "year": 2025
+ },
+ "minerals": {
+  "rare_earths": {
+   "mining": {
+    "CHN": 69.2,
+    "USA": 13.1,
+    "AUS": 7.4,
+    "MMR": 5.6,
+    "THA": 1.2
+   },
+   "refining": {
+    "CHN": 84.3,
+    "USA": 5.6,
+    "MYS": 5.6,
+    "FRA": 1.1,
+    "VNM": 1.1
+   },
+   "year": 2025
+  },
+  "lithium": {
+   "mining": {
+    "AUS": 31.7,
+    "CHN": 21.4,
+    "CHL": 19.3,
+    "ZWE": 9.7,
+    "ARG": 7.9,
+    "BRA": 4.1,
+    "MLI": 3.2,
+    "CAN": 1.9
+   },
+   "refining": {
+    "CHN": 73.7,
+    "CHL": 16.3,
+    "ARG": 5.0,
+    "AUS": 1.9,
+    "DEU": 0.9
+   }
+  },
+  "cobalt": {
+   "mining": {
+    "COD": 74.2,
+    "IDN": 14.2,
+    "RUS": 2.5,
+    "MDG": 1.3,
+    "PHL": 1.2,
+    "AUS": 1.2,
+    "CAN": 1.1
+   },
+   "refining": {
+    "CHN": 75.6,
+    "FIN": 8.4,
+    "JPN": 2.5,
+    "IDN": 2.5,
+    "CAN": 2.5,
+    "NOR": 1.3
+   }
+  },
+  "nickel": {
+   "mining": {
+    "IDN": 66.7,
+    "PHL": 6.9,
+    "RUS": 5.1,
+    "CAN": 3.6,
+    "NCL": 3.6,
+    "CHN": 3.1,
+    "BRA": 1.8,
+    "AUS": 1.2
+   },
+   "refining": {
+    "IDN": 45.1,
+    "CHN": 31.1,
+    "CAN": 3.4,
+    "RUS": 3.3,
+    "JPN": 2.9,
+    "NOR": 2.7,
+    "BRA": 1.7
+   }
+  },
+  "copper": {
+   "mining": {
+    "CHL": 23.0,
+    "COD": 13.9,
+    "PER": 11.7,
+    "CHN": 7.8,
+    "RUS": 5.7,
+    "USA": 4.3,
+    "ZMB": 4.1,
+    "AUS": 3.2,
+    "IDN": 3.1,
+    "KAZ": 3.1,
+    "MEX": 3.0,
+    "CAN": 2.2,
+    "POL": 1.8
+   },
+   "refining": {
+    "CHN": 48.3,
+    "COD": 9.7,
+    "CHL": 5.9,
+    "JPN": 4.8,
+    "RUS": 3.3,
+    "USA": 2.9,
+    "IND": 2.1,
+    "DEU": 2.1,
+    "KOR": 2.1,
+    "POL": 1.9,
+    "KAZ": 1.7,
+    "MEX": 1.7,
+    "AUS": 1.6
+   }
+  },
+  "graphite": {
+   "mining": {
+    "CHN": 77.8,
+    "MDG": 4.4,
+    "TZA": 4.2,
+    "BRA": 3.6,
+    "MOZ": 3.3,
+    "RUS": 1.4
+   },
+   "refining": {
+    "CHN": 94.4,
+    "JPN": 3.0,
+    "IDN": 1.4
+   }
+  },
+  "gallium": {
+   "refining": {
+    "CHN": 99.0,
+    "RUS": 0.7,
+    "JPN": 0.3
+   }
+  }
+ },
+ "food": {
+  "wheat_export_share": {
+   "RUS": 21.2,
+   "CAN": 13.0,
+   "USA": 10.8,
+   "AUS": 10.2,
+   "ARG": 8.4,
+   "UKR": 6.2,
+   "KAZ": 5.2,
+   "TUR": 2.9,
+   "ROU": 4.4,
+   "FRA": 3.4,
+   "POL": 1.9,
+   "DEU": 1.4,
+   "LTU": 1.3
+  },
+  "maize_export_share": {
+   "USA": 42.0,
+   "BRA": 18.4,
+   "ARG": 18.3,
+   "UKR": 10.7,
+   "RUS": 1.9,
+   "PRY": 1.4
+  },
+  "rice_export_share": {
+   "IND": 38.1,
+   "VNM": 13.7,
+   "THA": 11.5,
+   "PAK": 7.8,
+   "KHM": 5.4,
+   "USA": 4.3,
+   "MMR": 3.9,
+   "CHN": 3.6,
+   "BRA": 2.4,
+   "PRY": 1.7,
+   "URY": 1.7
+  },
+  "soybean_export_share": {
+   "BRA": 61.3,
+   "USA": 22.1,
+   "ARG": 4.8,
+   "PRY": 4.4,
+   "CAN": 2.8,
+   "URY": 1.2
+  },
+  "fertilizer_export_share": {
+   "nitrogen": {
+    "RUS": 19.0,
+    "CHN": 12.3,
+    "SAU": 6.4,
+    "QAT": 5.3,
+    "IRN": 4.7,
+    "USA": 4.3,
+    "DZA": 3.8,
+    "NLD": 3.8,
+    "OMN": 3.5,
+    "EGY": 3.5,
+    "NGA": 3.0,
+    "MAR": 3.0,
+    "DEU": 2.4,
+    "BEL": 2.4,
+    "MYS": 2.1
+   },
+   "potash": {
+    "CAN": 38.7,
+    "RUS": 19.6,
+    "BLR": 18.7,
+    "ISR": 5.8,
+    "DEU": 5.5,
+    "JOR": 4.5,
+    "LAO": 4.1
+   },
+   "phosphate": {
+    "MAR": 23.0,
+    "CHN": 20.8,
+    "RUS": 18.7,
+    "SAU": 9.3,
+    "USA": 8.2,
+    "ISR": 2.3,
+    "NOR": 1.8
+   }
+  },
+  "cereal_import_dependency_pct": {
+   "AFG": 47.6,
+   "AGO": 30.2,
+   "ALB": 43.0,
+   "ARE": 99.6,
+   "ARG": 0.3,
+   "ARM": 73.2,
+   "ATG": 100.0,
+   "AUS": 3.2,
+   "AUT": 42.7,
+   "AZE": 35.0,
+   "BEL": 87.2,
+   "BEN": 50.8,
+   "BFA": 24.5,
+   "BGD": 14.4,
+   "BGR": 5.5,
+   "BHS": 98.3,
+   "BIH": 41.0,
+   "BLR": 5.5,
+   "BLZ": 21.1,
+   "BOL": 10.3,
+   "BRA": 7.8,
+   "BRB": 100.0,
+   "BRN": 98.3,
+   "BTN": 76.5,
+   "BWA": 91.9,
+   "CAF": 19.1,
+   "CAN": 12.0,
+   "CHE": 70.0,
+   "CHL": 63.8,
+   "CHN": 9.1,
+   "CIV": 50.7,
+   "CMR": 37.2,
+   "COD": 24.9,
+   "COG": 94.4,
+   "COL": 66.9,
+   "COM": 90.7,
+   "CPV": 100.0,
+   "CRI": 94.6,
+   "CUB": 81.0,
+   "CYP": 94.0,
+   "CZE": 18.0,
+   "DEU": 32.2,
+   "DJI": 100.0,
+   "DMA": 100.0,
+   "DNK": 19.1,
+   "DOM": 69.9,
+   "DZA": 75.2,
+   "ECU": 43.1,
+   "EGY": 44.9,
+   "ESP": 58.2,
+   "EST": 14.8,
+   "ETH": 7.1,
+   "FIN": 15.7,
+   "FJI": 95.4,
+   "FRA": 9.6,
+   "FSM": 100.0,
+   "GAB": 85.8,
+   "GBR": 35.8,
+   "GEO": 69.0,
+   "GHA": 29.5,
+   "GIN": 28.3,
+   "GMB": 89.4,
+   "GNB": 54.5,
+   "GRC": 46.7,
+   "GRD": 100.0,
+   "GTM": 59.5,
+   "GUY": 10.7,
+   "HKG": 100.0,
+   "HND": 71.2,
+   "HRV": 18.8,
+   "HTI": 79.6,
+   "HUN": 15.9,
+   "IDN": 19.9,
+   "IND": 0.3,
+   "IRL": 72.1,
+   "IRN": 33.9,
+   "IRQ": 60.7,
+   "ISL": 95.3,
+   "ISR": 95.8,
+   "ITA": 57.1,
+   "JAM": 99.8,
+   "JOR": 97.9,
+   "JPN": 68.7,
+   "KAZ": 14.8,
+   "KEN": 50.9,
+   "KGZ": 25.3,
+   "KHM": 6.1,
+   "KOR": 78.3,
+   "KWT": 98.2,
+   "LAO": 6.6,
+   "LBN": 88.5,
+   "LBR": 71.2,
+   "LBY": 87.1,
+   "LCA": 100.0,
+   "LKA": 29.2,
+   "LSO": 78.5,
+   "LTU": 11.2,
+   "LUX": 67.7,
+   "LVA": 33.3,
+   "MAC": 100.0,
+   "MAR": 73.8,
+   "MDA": 8.1,
+   "MDG": 16.7,
+   "MDV": 100.0,
+   "MEX": 43.5,
+   "MHL": 100.0,
+   "MKD": 36.2,
+   "MLI": 10.4,
+   "MLT": 100.0,
+   "MMR": 1.4,
+   "MNE": 97.5,
+   "MNG": 50.2,
+   "MOZ": 48.1,
+   "MRT": 65.6,
+   "MUS": 99.7,
+   "MWI": 4.5,
+   "MYS": 81.2,
+   "NAM": 86.9,
+   "NCL": 92.8,
+   "NER": 21.1,
+   "NGA": 15.6,
+   "NIC": 50.4,
+   "NLD": 94.4,
+   "NOR": 77.9,
+   "NPL": 13.2,
+   "NRU": 100.0,
+   "NZL": 49.5,
+   "OMN": 92.3,
+   "PAK": 4.5,
+   "PAN": 66.5,
+   "PER": 52.8,
+   "PHL": 34.1,
+   "PNG": 98.0,
+   "POL": 12.0,
+   "PRK": 17.1,
+   "PRT": 85.7,
+   "PRY": 2.5,
+   "QAT": 99.9,
+   "ROU": 19.2,
+   "RUS": 0.5,
+   "RWA": 41.8,
+   "SAU": 91.2,
+   "SDN": 21.4,
+   "SEN": 50.7,
+   "SLB": 97.0,
+   "SLE": 35.6,
+   "SLV": 60.5,
+   "SRB": 2.7,
+   "STP": 96.2,
+   "SUR": 22.3,
+   "SVK": 25.5,
+   "SVN": 76.6,
+   "SWE": 17.8,
+   "SWZ": 78.1,
+   "SYR": 40.8,
+   "TCD": 11.7,
+   "TGO": 39.8,
+   "THA": 14.3,
+   "TJK": 48.5,
+   "TKM": 19.1,
+   "TLS": 73.2,
+   "TON": 100.0,
+   "TTO": 97.3,
+   "TUN": 75.4,
+   "TUR": 45.3,
+   "TUV": 100.0,
+   "TWN": 78.5,
+   "TZA": 11.1,
+   "UGA": 20.2,
+   "UKR": 0.6,
+   "URY": 19.2,
+   "USA": 4.6,
+   "UZB": 41.6,
+   "VCT": 98.5,
+   "VEN": 47.2,
+   "VNM": 28.4,
+   "VUT": 98.2,
+   "YEM": 91.1,
+   "ZAF": 25.5,
+   "ZMB": 9.4,
+   "ZWE": 48.5
+  },
+  "acute_food_insecurity": {
+   "SDN": 3,
+   "SSD": 3,
+   "SOM": 3,
+   "NGA": 3,
+   "YEM": 3,
+   "PSE": 3,
+   "AFG": 2,
+   "COD": 2,
+   "HTI": 2,
+   "MMR": 2,
+   "MLI": 2,
+   "PAK": 2,
+   "CAF": 2,
+   "TCD": 1,
+   "UGA": 1,
+   "MDG": 1,
+   "MWI": 1,
+   "MOZ": 1,
+   "ZMB": 1,
+   "ZWE": 1,
+   "SWZ": 1,
+   "GTM": 1,
+   "HND": 1,
+   "SLV": 1,
+   "BGD": 1,
+   "SYR": 1,
+   "ETH": 1,
+   "KEN": 1,
+   "NER": 1,
+   "BFA": 1,
+   "CMR": 1,
+   "BDI": 1,
+   "AGO": 1,
+   "NAM": 1,
+   "LSO": 1,
+   "LBN": 1,
+   "UKR": 1,
+   "COL": 1,
+   "DJI": 1,
+   "GIN": 1,
+   "GNB": 1,
+   "SLE": 1,
+   "LBR": 1,
+   "SEN": 1,
+   "TGO": 1,
+   "LKA": 1
+  },
+  "fao_food_price_index": {
+   "value": 133.9,
+   "month": "2026-10"
+  },
+  "year": "2025/26"
+ },
+ "chokepoints": [
+  {
+   "id": "hormuz",
+   "name": "Strait of Hormuz",
+   "oil_share_pct": 20.0,
+   "lng_share_pct": 19.3,
+   "trade_share_pct": 11,
+   "grain_share_pct": 5,
+   "littoral": [
+    "IRN",
+    "OMN",
+    "ARE"
+   ],
+   "status_nov_2026": "disrupted",
+   "flow_vs_normal_pct": 45,
+   "note": "Day 273 of crisis: oil flow ~8-9 mb/d vs 21.4 (EIA 3Q26 43%, Kpler mid-Nov 48%); AIS-visible crossings ~7% of normal; mines, tanker attacks, Iranian permit regime, US blockade of Iranian ports since 14 Jul."
+  },
+  {
+   "id": "bab_el_mandeb",
+   "name": "Bab el-Mandeb",
+   "oil_share_pct": 4.6,
+   "lng_share_pct": 0.7,
+   "trade_share_pct": 10,
+   "grain_share_pct": null,
+   "littoral": [
+    "YEM",
+    "DJI",
+    "ERI"
+   ],
+   "status_nov_2026": "disrupted",
+   "flow_vs_normal_pct": 55,
+   "note": "Houthi blockade of Saudi-linked shipping since 20 Jul 2026; Houthis hold Perim Island; vessel transits ~47% below pre-2023 level (Sep) but oil flow above 2025 (6.3 mb/d 3Q26) as Saudi crude reroutes via Yanbu."
+  },
+  {
+   "id": "suez",
+   "name": "Suez Canal / SUMED",
+   "oil_share_pct": 5.2,
+   "lng_share_pct": 2.7,
+   "trade_share_pct": 10,
+   "grain_share_pct": null,
+   "littoral": [
+    "EGY"
+   ],
+   "status_nov_2026": "disrupted",
+   "flow_vs_normal_pct": 61,
+   "note": "1,228 transits in Sep 2026, +21% y/y but 39% below pre-Houthi-crisis level; over two-thirds of Asia-Europe container capacity still via Cape; oil flow 7.1 mb/d in 3Q26."
+  },
+  {
+   "id": "malacca",
+   "name": "Strait of Malacca",
+   "oil_share_pct": 22.6,
+   "lng_share_pct": 17.1,
+   "trade_share_pct": 21,
+   "grain_share_pct": 23,
+   "littoral": [
+    "IDN",
+    "MYS",
+    "SGP"
+   ],
+   "status_nov_2026": "open",
+   "flow_vs_normal_pct": 80,
+   "note": "Open, vessel counts normal; oil flow 19.4 mb/d in 3Q26 vs 24.1 in 2025 because Gulf cargoes are missing; LNG 5.5 vs 9.6 bcf/d."
+  },
+  {
+   "id": "taiwan_strait",
+   "name": "Taiwan Strait",
+   "oil_share_pct": null,
+   "lng_share_pct": null,
+   "trade_share_pct": 21,
+   "grain_share_pct": null,
+   "littoral": [
+    "CHN",
+    "TWN"
+   ],
+   "status_nov_2026": "open",
+   "flow_vs_normal_pct": 100,
+   "note": "No reported closure or sustained disruption as of Nov 2026 (last major PLA drill found: Justice Mission, Dec 2025); status not confirmed by a Nov 2026 source."
+  },
+  {
+   "id": "turkish_straits",
+   "name": "Turkish Straits (Bosphorus/Dardanelles)",
+   "oil_share_pct": 3.5,
+   "lng_share_pct": 0.8,
+   "trade_share_pct": null,
+   "grain_share_pct": 12,
+   "littoral": [
+    "TUR"
+   ],
+   "status_nov_2026": "open",
+   "flow_vs_normal_pct": 92,
+   "note": "Straits open; oil 3.4 mb/d in 3Q26 vs 3.7. Black Sea grain strained: Russian strikes cut ~1/3 of Ukraine's Odesa-port export capacity from Jul 2026; storms and drone alerts slowing Novorossiysk in Nov."
+  },
+  {
+   "id": "panama",
+   "name": "Panama Canal",
+   "oil_share_pct": 2.5,
+   "lng_share_pct": 0.6,
+   "trade_share_pct": 3,
+   "grain_share_pct": 12,
+   "littoral": [
+    "PAN"
+   ],
+   "status_nov_2026": "disrupted",
+   "flow_vs_normal_pct": 89,
+   "note": "El Nino drought: ACP cut slots to 34 then 32/day in Sep 2026 (normal ~36); further cuts flagged; Nov figure not confirmed. Oil-product flow 3.0 mb/d (above 2025)."
+  },
+  {
+   "id": "danish_straits",
+   "name": "Danish Straits",
+   "oil_share_pct": 4.6,
+   "lng_share_pct": 3.0,
+   "trade_share_pct": null,
+   "grain_share_pct": null,
+   "littoral": [
+    "DNK",
+    "SWE",
+    "DEU"
+   ],
+   "status_nov_2026": "open",
+   "flow_vs_normal_pct": 92,
+   "note": "Open; oil 4.5 mb/d in 3Q26 vs 4.9; Russian Baltic loadings slowed in Nov by storms, Ukrainian drone strikes (Ust-Luga 11 Nov) and pre-departure inspections."
+  },
+  {
+   "id": "cape_of_good_hope",
+   "name": "Cape of Good Hope (diversion route)",
+   "oil_share_pct": 8.9,
+   "lng_share_pct": 11.5,
+   "trade_share_pct": null,
+   "grain_share_pct": null,
+   "littoral": [
+    "ZAF"
+   ],
+   "status_nov_2026": "open",
+   "flow_vs_normal_pct": 92,
+   "note": "Open and still carrying diverted Red Sea traffic; oil 8.7 mb/d in 3Q26 vs 9.5 in 2025 (itself elevated); LNG up to 7.7 bcf/d vs 6.4."
+  }
+ ],
+ "chips": {
+  "advanced_logic_share": {
+   "TWN": 69,
+   "KOR": 18,
+   "USA": 12,
+   "CHN": 1
+  },
+  "all_fab_capacity_share": {
+   "CHN": 30.0,
+   "TWN": 17.2,
+   "KOR": 16.0,
+   "JPN": 13.9,
+   "USA": 9.5
+  },
+  "memory_share": {
+   "KOR": 58.6,
+   "USA": 24.4,
+   "CHN": 10.0,
+   "JPN": 4.6,
+   "TWN": 1.6
+  },
+  "equipment_share": {
+   "USA": 40,
+   "JPN": 25,
+   "NLD": 23,
+   "CHN": 6.5,
+   "KOR": 3
+  },
+  "euv_monopoly": "NLD",
+  "year": 2025
+ },
+ "ai": {
+  "compute_share": {
+   "USA": 72.3,
+   "CHN": 9.5,
+   "EUU": 5.1,
+   "MYS": 2.6
+  },
+  "capability_index": {
+   "USA": 100,
+   "CHN": 54,
+   "SGP": 32,
+   "GBR": 30,
+   "FRA": 28,
+   "DEU": 27,
+   "KOR": 27,
+   "CAN": 26,
+   "ISR": 26,
+   "IND": 24,
+   "JPN": 20,
+   "NLD": 20,
+   "SAU": 20,
+   "CHE": 20,
+   "FIN": 19,
+   "HKG": 19,
+   "AUS": 18,
+   "ESP": 18,
+   "LUX": 17,
+   "ARE": 17,
+   "DNK": 16,
+   "IRL": 16,
+   "ITA": 16,
+   "NOR": 16,
+   "SWE": 16,
+   "TWN": 16,
+   "BEL": 14,
+   "AUT": 13,
+   "PRT": 13,
+   "BRA": 12
+  },
+  "private_investment_share": {
+   "USA": 82.9,
+   "CHN": 3.6,
+   "GBR": 1.7,
+   "FRA": 1.3,
+   "CAN": 1.2,
+   "IND": 1.2,
+   "DEU": 1.1,
+   "ISR": 1.0,
+   "AUS": 0.7,
+   "SAU": 0.6,
+   "SGP": 0.5,
+   "KOR": 0.5,
+   "BEL": 0.3,
+   "JPN": 0.3,
+   "SWE": 0.3
+  },
+  "frontier_lab_countries": [
+   "USA",
+   "CHN",
+   "GBR",
+   "FRA"
+  ],
+  "export_controls": [
+   {
+    "from": "USA",
+    "to": "CHN",
+    "what": "advanced chips",
+    "severity": "HEAVY",
+    "note": "Top-tier AI chips still barred; since 15 Jan 2026 H200-class (TPP<21,000) is case-by-case with 25% revenue share and 50% volume cap; Bessent 20 Nov 2026: limits hold."
+   },
+   {
+    "from": "USA",
+    "to": "CHN",
+    "what": "equipment",
+    "severity": "HEAVY",
+    "note": "Advanced-node fab tool controls in force since Oct 2022, tightened 2023-24; no 2026 relaxation found (not re-verified this session)."
+   },
+   {
+    "from": "NLD",
+    "to": "CHN",
+    "what": "equipment",
+    "severity": "HEAVY",
+    "note": "EUV never licensed to China; advanced DUV immersion under Dutch licensing since Sep 2023 (not re-verified this session)."
+   },
+   {
+    "from": "JPN",
+    "to": "CHN",
+    "what": "equipment",
+    "severity": "MODERATE",
+    "note": "Licensing on 23 classes of advanced chipmaking tools since Jul 2023 (not re-verified this session)."
+   },
+   {
+    "from": "USA",
+    "to": "MYS",
+    "what": "advanced chips",
+    "severity": "MODERATE",
+    "note": "BIS interim final rule 16 Nov 2026: licence needed for advanced AI chips to Singapore, Malaysia, Indonesia, Thailand, Brazil."
+   },
+   {
+    "from": "USA",
+    "to": "SGP",
+    "what": "advanced chips",
+    "severity": "MODERATE",
+    "note": "Same BIS rule, 16 Nov 2026 (anti-diversion)."
+   },
+   {
+    "from": "USA",
+    "to": "IDN",
+    "what": "advanced chips",
+    "severity": "MODERATE",
+    "note": "Same BIS rule, 16 Nov 2026."
+   },
+   {
+    "from": "USA",
+    "to": "THA",
+    "what": "advanced chips",
+    "severity": "MODERATE",
+    "note": "Same BIS rule, 16 Nov 2026."
+   },
+   {
+    "from": "USA",
+    "to": "BRA",
+    "what": "advanced chips",
+    "severity": "MODERATE",
+    "note": "Same BIS rule, 16 Nov 2026."
+   },
+   {
+    "from": "USA",
+    "to": "CHN",
+    "what": "advanced chips",
+    "severity": "MODERATE",
+    "note": "Remote-access control (EAR 744.24), 16 Nov 2026: licence for any data centre worldwide giving China/D:5-headquartered firms >12M TPP (~750 H100e) of compute."
+   },
+   {
+    "from": "USA",
+    "to": "CHN",
+    "what": "models",
+    "severity": "LIGHT",
+    "note": "Model-weight controls of the Jan 2025 AI Diffusion Rule formally rescinded by the Nov 2026 rule; no binding weight export control found."
+   }
+  ],
+  "state_of_play_nov_2026": "The frontier is led by US labs: aggregator trackers list Anthropic's Claude Fable 5.2 (9 Nov 2026), OpenAI's GPT-6.2 Astra (17 Nov) and Google's Gemini 4 Neon (18 Nov) as the top models, with Chinese labs (DeepSeek, Z.AI, Shanghai AI Lab) an estimated 3-9 months behind. The US holds about 72% of world AI compute delivered since 2022 and took 78% of first-half-2026 additions (Epoch AI), China about 10%; 2025 private AI investment was $345bn, 83% of it in the US. The binding bottlenecks are high-bandwidth memory and DRAM (2Q26 DRAM revenue +60% q/q, prices described as parabolic) and grid power for multi-gigawatt sites. Regulation is tightening at the edges: a US rule of 16 Nov 2026 licenses remote access to compute and chips to five transit countries, California and New York frontier-model laws apply from January 2027, a federal FRONTIER Act is pending, and China is discouraging H200 purchases while extending its mineral-control pause only to January 2027."
+ },
+ "current_shocks": [
+  {
+   "what": "Strait of Hormuz severely restricted by US/Israel-Iran war: oil transit ~45% of normal, Brent ~$92 after Dated peak of $136 in early Oct; 2026 world oil demand -2.7 mb/d (IEA)",
+   "since": "2026-02",
+   "affects": "oil",
+   "severity": "HEAVY"
+  },
+  {
+   "what": "Qatar LNG force majeure (Ras Laffan damage, Hormuz): exports ~half of pre-war in Nov, force majeure extended to end-Dec 2026",
+   "since": "2026-03",
+   "affects": "gas",
+   "severity": "HEAVY"
+  },
+  {
+   "what": "US naval blockade of Iranian ports reimposed 14 Jul and tightened 20 Nov 2026",
+   "since": "2026-07",
+   "affects": "oil",
+   "severity": "MODERATE"
+  },
+  {
+   "what": "Houthi blockade of Saudi-linked shipping at Bab el-Mandeb, strikes on Yanbu/Jazan, threats to Jeddah and other Red Sea ports; Suez transits ~39% below pre-crisis",
+   "since": "2026-07",
+   "affects": "shipping",
+   "severity": "MODERATE"
+  },
+  {
+   "what": "Gulf fertilizer exports (about a third of traded urea, half of sulfur) disrupted; urea spiked to $680/t in March, back to ~$425-445/t by Nov",
+   "since": "2026-03",
+   "affects": "food",
+   "severity": "MODERATE"
+  },
+  {
+   "what": "Russian strikes removed about one third of Ukraine's Black Sea grain export capacity; shipowners intermittently halting Odesa calls",
+   "since": "2026-07",
+   "affects": "food",
+   "severity": "MODERATE"
+  },
+  {
+   "what": "Ukrainian drone strikes on Russian oil ports and refineries (Ust-Luga hit 11 Nov) plus storms slow Baltic and Black Sea loadings",
+   "since": "2026-01",
+   "affects": "oil",
+   "severity": "MODERATE"
+  },
+  {
+   "what": "Very strong El Nino: Panama Canal transits capped at 32/day; drought in Southern Africa and Central American Dry Corridor; FAO-WFP hotspots up from 13 to 16",
+   "since": "2026-09",
+   "affects": "food",
+   "severity": "MODERATE"
+  },
+  {
+   "what": "Famine risk in Sudan and South Sudan; food-aid funding for the five worst hotspots down 62% since 2022",
+   "since": "2025-01",
+   "affects": "food",
+   "severity": "HEAVY"
+  },
+  {
+   "what": "AI-driven DRAM/HBM shortage: 2Q26 DRAM revenue +59.5% q/q, device makers supply-constrained",
+   "since": "2026-01",
+   "affects": "chips",
+   "severity": "MODERATE"
+  },
+  {
+   "what": "China's suspension of rare-earth and gallium/germanium/antimony export curbs extended only to Jan 2027; licensing still required",
+   "since": "2025-04",
+   "affects": "minerals",
+   "severity": "MODERATE"
+  },
+  {
+   "what": "DR Congo cobalt export quota (96,600 t for 2026 vs ~230,000 t mined) keeps cobalt near $26/lb",
+   "since": "2025-10",
+   "affects": "minerals",
+   "severity": "MODERATE"
+  },
+  {
+   "what": "Indonesia cut 2026 nickel ore quota to ~290-300 Mt from 379 Mt and signals deeper cuts for 2027",
+   "since": "2026-01",
+   "affects": "minerals",
+   "severity": "LIGHT"
+  },
+  {
+   "what": "US remote-access and transit-country AI chip licensing rule (BIS, 16 Nov 2026)",
+   "since": "2026-11",
+   "affects": "chips",
+   "severity": "LIGHT"
+  }
+ ]
+}

@@ -1,5 +1,6 @@
 // Public surface of the simulation engine.
 import { attachGeo, recomputeOpinions } from './world.js';
+import { attachFlows, stepFlows } from './flows.js';
 import { resolvePending } from './actions.js';
 import { applyEventChoice } from './events.js';
 
@@ -9,6 +10,12 @@ export { act, check, COST, LABEL, allianceScore, peaceAccept } from './actions.j
 export { GOALS, warOdds, sideStrength, nuclearUmbrella, projection } from './wars.js';
 export { clamp, dateLabel, fmtMoney, pairKey } from './util.js';
 export { DESKS, deskRoster, deskPrompt, briefing, applyPlan, applyDeskReply } from './agents.js';
+export { COMMODITIES, supplyShare, foodStress } from './markets.js';
+export { computeAccess, chipLeverage, frontier } from './airace.js';
+export { FAMILIES, describe, grievance, isDemocracy, holdsElections } from './politics.js';
+export { flashpointBetween } from './flashpoints.js';
+export { cabinetPrompt, reviewPlan, executePlan } from './cabinet.js';
+export { FLOW_GROUPS, flowLinks, tradeProfile, routeOf, pairTrade } from './flows.js';
 
 // Answer a queued decision (event choice, call to arms, peace offer).
 export function decide(world, index, option) {
@@ -19,9 +26,10 @@ export function decide(world, index, option) {
 
 export const save = (world) => JSON.stringify(world);
 
-export function load(json, geo) {
+export function load(json, geo, flows = null) {
   const world = JSON.parse(json);
   attachGeo(world, geo);
+  attachFlows(world, flows);
   recomputeOpinions(world);
   return world;
 }

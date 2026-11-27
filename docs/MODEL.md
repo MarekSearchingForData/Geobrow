@@ -69,3 +69,51 @@ AI war decisions need a claim from the seed file, relations below −35, no truc
 - No population structure, sectors or bilateral trade flows; openness and bloc membership stand in for trade.
 - Leaders are not modelled, so the seed's judgement of each state's aggression does that work.
 - Debt can fall faster than is realistic in fast-growing economies.
+
+## Commodity markets and food (`markets.js`)
+
+Five markets: oil, gas, food, critical minerals and chips. Each has world supply shares by country from `data/seed/resources.json`. Every month the model adds up the share of world supply that is off the market:
+
+- producers at war (70% of a defender's output, 20% of an attacker's, scaled by intensity) or in civil war;
+- exporters under sweeping sanctions from more than a third of the world economy (12% of their oil and gas);
+- exporters that have restricted exports (60% of their share);
+- regional harvest failures (10–30% of a region's grain for a year, a little more often as the decades pass);
+- cargo stuck behind a chokepoint. Each chokepoint has a traffic level that falls when a littoral state is at war and recovers afterwards; 55% of blocked cargo is lost, the rest reroutes.
+
+The price index moves toward `100 × (1 + elasticity × share lost)`, with elasticities of 3 (oil), 3.5 (gas), 4 (food and minerals) and 6 (chips). Dear gas feeds into food through fertiliser.
+
+Each country's exposure comes from its World Bank trade structure: net food, fuel and ore exports as a share of GDP. Food vulnerability combines cereal import dependency (FAO where available, otherwise inferred from cereal output per head), undernourishment, income and whether it is already a hunger hotspot. Food stress, in stability points, is `price spike × vulnerability × 34`, worse in a civil war. High stress raises the odds of protests and, with war or acute hunger, famine. Exporters respond to a spike by banning exports, which deepens it.
+
+## AI race (`airace.js`)
+
+Each country has an AI capability score where 100 stands for transformative AI and today's leader sits at 68. Seeds come from a published national AI ranking and compute shares; unranked countries are inferred from general technology.
+
+Monthly progress is `0.1 × investment × compute access × talent × (1 − ai/115) × economy size`, plus slow diffusion to countries far behind the frontier. Compute access falls with chip export controls, weighted by the controlling country's share of chip and tool production, and with chip scarcity; a country cut off slowly builds its own supply chain.
+
+AI adds `0.045 × (ai − starting ai)` points to growth, strengthens armed forces, and unsettles politics through job losses unless social spending rises. The frontier crossing 74, 82, 90 and 97 triggers world events.
+
+## Ideology (`politics.js`)
+
+Each government has a regime family and three leanings: nationalism, economic orientation and the role of religion, seeded from `data/seed/politics.json` for about a hundred countries and inferred from governance scores for the rest. Elections fall on their real scheduled dates where known.
+
+Public anger combines inflation, weak growth, youth unemployment, inequality, food stress, AI job losses, war weariness and refugee inflows. When a government loses an election, the chance that outsiders win rises with anger and with nationalism next door; otherwise the other mainstream bloc takes over and the country drifts back toward the centre. Populists in office erode the democracy score month by month. Coups install juntas; revolutions open a two-year transition that can end in democracy, a hybrid regime or clerical rule.
+
+Ideology feeds back: similar governments like each other a little more, nationalist governments value blocs less, spend more on arms and are likelier to act on a claim.
+
+## Flashpoints (`flashpoints.js`)
+
+Named disputes with a tension level from 0 to 100, seeded from the research file. Tension follows relations between the parties and their nationalism, jumps with incidents (commoner when already hot) and eases with talks. It multiplies the chance that a government acts on a territorial claim, from 0.1× in calm to 2.4× on the brink, so wars grow out of crises. A Taiwan Strait crisis above 85 squeezes the chip market even without a shot fired.
+
+## Trade flows (`flows.js`)
+
+The base is real bilateral trade for 2023 in four groups (fuels, food, ores and metals, electronics and machinery) plus all goods, from the World Bank's WITS database (`npm run flows`). The importer's own report is used where it exists and the exporter's otherwise, which covers economies that do not report. About 1,400 to 1,900 links per group are kept: every link that matters to the world market or to either partner.
+
+Each month every link is tested. It delivers nothing if the two are at war; less if the exporter is at war, in civil war, has restricted exports or lost a harvest; less if either has sanctioned the other since the start (12%, 55% or 85% of normal by severity; older sanctions are already in the 2023 figures); and less for each disrupted chokepoint on its route. Routes are assigned by geography: Gulf cargo through Hormuz (less for Saudi, Emirati and Iraqi crude, which has pipelines), Europe–Asia through Suez and Bab el-Mandeb, East Asia's westward trade through Malacca, Black Sea grain through the Turkish Straits, and so on. Land neighbours trade overland.
+
+What fails to arrive is the importer's shortfall. Importers adapt by up to 70% over a couple of years. Growth falls with shortfall × that import bill's share of GDP, and exporters lose revenue on what they cannot ship. Grain that does not arrive adds to food stress directly.
+
+Sanctions now bite by the trade actually at stake between the two countries, plus a smaller term for finance and technology that scales with the sender's size.
+
+## The player's cabinet (`cabinet.js`)
+
+The player can govern by typing an order. A language model playing the cabinet gets the same briefing the regional desks get, the world situation and the full list of moves with their costs, and returns its reading of the order, an assessment, who will push back, a list of steps, budget changes, what must wait, and the main risk. `reviewPlan()` treats that reply as untrusted: unknown moves and targets are dropped, every step is run through `check()`, steps beyond the available influence are refused, text is length-limited, and budget changes are clamped. Nothing happens until the player approves; `executePlan()` re-checks each step as it acts. With the standing-order option on, the cabinet acts each January on the latest order, and never starts a war or a weapons programme by itself.

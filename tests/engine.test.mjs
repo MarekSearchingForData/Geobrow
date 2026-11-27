@@ -44,7 +44,7 @@ test('twenty years stay finite and bounded', () => {
 
 test('a save resumes exactly where it left off', () => {
   const a = run(createWorld(data, { seed: 5, player: 'BRA' }), 12);
-  const b = load(save(a), data.geo);
+  const b = load(save(a), data.geo, data.flows);
   run(a, 12);
   run(b, 12);
   assert.equal(save(a), save(b));
@@ -102,4 +102,61 @@ test('a language-model plan is applied through the normal rules and bad input is
   assert.ok(w.C.CHN.aggression > w.C.CHN.aggr0);
   assert.ok(w.log.at(-1).text.length < 230);
   for (const id of w.ids) assert.ok(Number.isFinite(w.C[id].budget.social));
+});
+
+test('seeded markets, flows and politics are loaded from research data', () => {
+  const w = createWorld(data, { seed: 1 });
+  assert.ok(w.supply.minerals.CHN > 0.3, 'China dominates critical minerals');
+  assert.ok(w.supply.chips.TWN > 0.2);
+  assert.ok(w.chokepoints.find((c) => c.id === 'hormuz').flow < 0.7, 'Hormuz starts disrupted');
+  assert.equal(w.C.CHN.pol.family, 'one_party');
+  assert.ok(w.C.USA.ai > w.C.CHN.ai && w.C.CHN.ai > w.C.BRA.ai);
+  assert.ok(w.flashpoints.length > 20);
+  assert.ok(w.C.YEM.x.foodVuln > w.C.FRA.x.foodVuln);
+  assert.ok(w.trade.flows.fuels.length > 500);
+});
+
+test('closing a chokepoint cuts off the importers behind it and lifts the oil price', async () => {
+  const { tradeProfile } = await import('../src/engine/index.js');
+  const base = run(createWorld(data, { seed: 9 }), 6);
+  const shut = createWorld(data, { seed: 9 });
+  const hormuz = shut.chokepoints.find((c) => c.id === 'hormuz');
+  for (let i = 0; i < 6; i++) { hormuz.flow = 0.05; shut.pending.length = 0; tick(shut); }
+  assert.ok(shut.global.oil > base.global.oil + 8, `oil ${shut.global.oil.toFixed(0)} vs ${base.global.oil.toFixed(0)}`);
+  assert.ok(shut.C.JPN.short.fuels > base.C.JPN.short.fuels);
+  assert.ok(shut.C.JPN.short.fuels > shut.C.USA.short.fuels, 'Japan is hit harder than the United States');
+  assert.ok(tradeProfile(shut, 'JPN', 'fuels').suppliers.length > 0);
+});
+
+test('an export restriction by a dominant supplier moves the world price', () => {
+  const w = createWorld(data, { seed: 6, player: 'CHN' });
+  w.C.CHN.influence = 100;
+  const before = w.markets.minerals;
+  assert.ok(act(w, 'CHN', { type: 'restrict', commodity: 'minerals' }).ok);
+  assert.equal(check(w, 'FRA', { type: 'restrict', commodity: 'minerals' }).ok, false, 'a minor supplier has no such lever');
+  run(w, 8);
+  assert.ok(w.markets.minerals > before + 25, `minerals ${before.toFixed(0)} -> ${w.markets.minerals.toFixed(0)}`);
+});
+
+test('a cabinet plan is sanitised and checked before anything is carried out', async () => {
+  const { reviewPlan, executePlan, cabinetPrompt } = await import('../src/engine/index.js');
+  const w = createWorld(data, { seed: 2, player: 'FRA' });
+  w.C.FRA.influence = 30;
+  assert.ok(cabinetPrompt(w, 'Secure our energy supply').includes('"id":"FRA"'));
+  const plan = reviewPlan(w, {
+    reading: 'x'.repeat(999), assessment: 42, pushback: [{ from: 'Army', concern: 'Too costly' }, 'junk'],
+    steps: [{ move: { type: 'improve', target: 'NOR' } }, { move: { type: 'war', target: 'DEU' } }, { move: { type: 'alliance', target: 'ZZZ' } }, { move: { type: 'aipush' } }, { move: { type: 'sanction', target: 'PRK', sev: 99 } }],
+    budget: { mil: 50, social: 'a lot' },
+  });
+  assert.equal(plan.reading.length, 240);
+  assert.equal(plan.assessment, '');
+  assert.equal(plan.pushback.length, 1);
+  assert.deepEqual(plan.steps.map((s) => [s.action.type, s.ok]), [['improve', true], ['war', false], ['aipush', true], ['sanction', false]]);
+  assert.match(plan.steps[3].reason, /influence/, 'steps beyond the available influence are refused');
+  assert.equal(plan.budget.mil, 2);
+  const mil = w.C.FRA.budget.mil;
+  const res = executePlan(w, plan);
+  assert.equal(res.done.length, 3);
+  assert.ok(Math.abs(w.C.FRA.budget.mil - (mil + 2)) < 1e-9);
+  assert.ok(!atWar(w, 'FRA', 'DEU'));
 });

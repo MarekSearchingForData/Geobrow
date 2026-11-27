@@ -21,6 +21,25 @@ const INDICATORS = {
   voiceWgi: 'GOV_WGI_VA.EST', // WGI voice and accountability, about -2.5..2.5
   govEffWgi: 'GOV_WGI_GE.EST', // WGI government effectiveness
   rndPct: 'GB.XPD.RSDV.GD.ZS', // R&D spending, % of GDP
+  // Trade structure, used for food, energy, mineral and chip exposure.
+  merchImports: 'TM.VAL.MRCH.CD.WT', // merchandise imports, current US$
+  merchExports: 'TX.VAL.MRCH.CD.WT',
+  foodImpPct: 'TM.VAL.FOOD.ZS.UN', // food, % of merchandise imports
+  foodExpPct: 'TX.VAL.FOOD.ZS.UN',
+  fuelImpPct: 'TM.VAL.FUEL.ZS.UN',
+  oresExpPct: 'TX.VAL.MMTL.ZS.UN', // ores and metals, % of merchandise exports
+  hightechExpPct: 'TX.VAL.TECH.MF.ZS', // high-technology, % of manufactured exports
+  cerealsMt: 'AG.PRD.CREL.MT', // cereal production, tonnes
+  undernourished: 'SN.ITK.DEFC.ZS', // % of population
+  agriPct: 'NV.AGR.TOTL.ZS', // agriculture, % of GDP
+  waterStress: 'ER.H2O.FWST.ZS', // freshwater withdrawal, % of available
+  energyImpPct: 'EG.IMP.CONS.ZS', // net energy imports, % of energy use
+  // Society, used for political pressure.
+  gini: 'SI.POV.GINI',
+  youthUnemp: 'SL.UEM.1524.ZS',
+  urbanPct: 'SP.URB.TOTL.IN.ZS',
+  over65Pct: 'SP.POP.65UP.TO.ZS',
+  internetPct: 'IT.NET.USER.ZS',
 };
 
 async function getJson(url, tries = 4) {

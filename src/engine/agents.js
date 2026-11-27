@@ -8,6 +8,7 @@ import {
 } from './world.js';
 import { act, check } from './actions.js';
 import { warOdds, GOALS } from './wars.js';
+import { describe, grievance } from './politics.js';
 
 export const DESKS = [
   ['North America', 'North America'],
@@ -40,7 +41,11 @@ export function briefing(world, id) {
     id,
     name: c.name,
     rank,
-    regime: c.democracy >= 65 ? 'democracy' : c.democracy >= 40 ? 'hybrid' : 'autocracy',
+    regime: describe(c),
+    public_anger: round(grievance(world, c)),
+    ai_capability: round(c.ai),
+    food_stress: round(c.foodStress ?? 0, 1),
+    flashpoints: world.flashpoints.filter((f) => f.parties.includes(id)).map((f) => ({ name: f.name, tension: Math.round(f.tension), with: f.parties.filter((x) => x !== id) })),
     gdp_bn: round(c.gdp / 1e9),
     growth_pct: round(c.growth, 1),
     stability: round(c.stability),
@@ -70,7 +75,8 @@ export function deskPrompt(world, desk) {
 
 World state
 - Power ranking: ${top}
-- Global tension ${Math.round(world.global.tension)}/100, oil $${Math.round(world.global.oil)}
+- Global tension ${Math.round(world.global.tension)}/100, oil $${Math.round(world.global.oil)}, food price index ${Math.round(world.markets.food)}, critical minerals ${Math.round(world.markets.minerals)}, chips ${Math.round(world.markets.chips)} (100 is normal)
+- AI frontier ${Math.round(world.ai.frontier)}/100 (100 is transformative AI)
 - Recent headlines:
 ${headlines.map((h) => `  - ${h}`).join('\n') || '  - (none)'}
 

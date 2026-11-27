@@ -22,6 +22,10 @@ Controls: click a country to select it, scroll or pinch to zoom, space to pause,
 | Borders, neighbours, distances | Natural Earth 1:50m via `world-atlas` |
 | Alliances, wars, civil wars, sanctions, nuclear arsenals | Researched for 27 Nov 2026; sources and confidence in `docs/research-2026-11-27.md`, encoded in `data/seed/world.json` |
 | Taiwan, North Korea and other gaps in World Bank coverage | Hand-entered estimates in `data/seed/overrides.json` |
+| Bilateral trade in fuels, food, ores and metals, electronics, and all goods | World Bank WITS (UN Comtrade), 2023, importer-reported with mirror data for non-reporters (`npm run flows`) |
+| Oil, gas, grain, fertiliser, critical-mineral and chip supply shares; chokepoint traffic; AI compute and rankings | Energy Institute, USGS, IEA, USDA, FAO, EIA, Epoch AI, Stanford AI Index and others; sources and confidence in `docs/research-resources.md`, data in `data/seed/resources.json` |
+| Each government's regime family, nationalism, economic line, leader and next election; flashpoints; insurgencies | Researched for 27 Nov 2026; `docs/research-politics.md`, data in `data/seed/politics.json`. The numeric leanings are judgement calls |
+| Food import dependence, undernourishment, inequality, youth unemployment | World Bank and FAO |
 | Relation scores, aggression, territorial claims | Editorial judgement, in `data/seed/world.json` |
 | Everything after the first month | The simulation |
 
@@ -34,9 +38,18 @@ One tick is one month. `docs/MODEL.md` has the formulas; in outline:
 - **Economy.** Growth is catch-up potential (poorer, better-governed countries grow faster) plus investment, stability, the global cycle, oil, trade deals, and minus sanctions, war, excess debt and heavy military spending. Budgets are three sliders; deficits accumulate as debt, and debt well above a country's historical norm invites a crisis.
 - **Stability.** Driven by governance, regime legitimacy, growth, inflation, social spending, war weariness and shocks. Low stability brings protests, coups, revolutions and civil war.
 - **Relations.** Each pair of governments has an opinion from shared blocs, regime similarity, history, sanctions, trade, wars and reputation, plus a fading memory of recent acts.
+- **Trade flows.** Real 2023 bilateral trade by commodity group, routed through chokepoints. Wars, sanctions, export bans and closed straits stop specific cargoes, so a closed Hormuz hurts Japan and India far more than the United States. Toggle **Flows** on the map to see them.
+- **Markets and food.** Oil, gas, food, critical minerals and chips move with the share of world supply knocked out. Poor, import-dependent countries face unrest and famine when food spikes; exporters respond with export bans.
+- **AI race.** A capability score per country that needs investment, talent and chips. Chip makers can impose export controls; the frontier crossing set thresholds changes the world economy and the military balance.
+- **Ideology.** Regime family, nationalism and economic line for each government, shifting through elections (on their real dates), coups, revolutions and democratic backsliding, driven by public anger.
+- **Flashpoints.** Thirty-two named disputes with a tension level that produces incidents, talks and, when hot, war.
 - **War.** Strength is spending, technology and manpower, discounted by distance. Allies answer defence pacts, friends send weapons, and the front moves monthly. Nuclear-armed states facing defeat may escalate; AI attackers stop short of that line.
 - **Events.** About thirty event types (coups, debt crises, pandemics, oil shocks, border clashes, elections, breakthroughs) fire from conditions in the simulation. Some ask you to decide.
 - **AI.** Every other government (unless Claude-run, below) sets its budget, courts partners, sanctions rivals, signs pacts and occasionally goes to war over the claims listed in the seed file.
+
+## Governing by order
+
+In the Claude-hosted version you can run your country by telling your cabinet what you want in plain words. It replies with its reading of the order, whether it is feasible, who will push back (ministries, the army, the public, allies, rivals), a step-by-step plan in the game's own moves, and what has to wait. Every step is checked against the rules before you see it, and nothing happens until you approve. You can also let the cabinet act on your standing order each January; it will not start a war or a weapons programme without you. The buttons and sliders remain for direct control.
 
 ## Claude-run governments
 

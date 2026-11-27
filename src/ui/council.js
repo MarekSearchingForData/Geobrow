@@ -21,6 +21,10 @@ const REASONS = {
   sampling_disabled: 'Asking Claude is switched off for this account.',
 };
 
+// A single question to Claude, answered as JSON. Rejects with { code } on failure.
+export const ask = (prompt, tier = 'default', signal) => sample.json(prompt, { modelTier: tier, cache: false, signal });
+export const reasonFor = (err) => REASONS[err?.code] ?? 'The cabinet could not be reached. Try again in a moment.';
+
 // One session: every regional desk is asked for its governments' plans, two desks at a time.
 // Resolves with { applied, failed, stop } where `stop` is a message if sessions should cease.
 export async function convene(world, { perDesk = 5, tier = 'quick', onProgress = () => {}, signal } = {}) {

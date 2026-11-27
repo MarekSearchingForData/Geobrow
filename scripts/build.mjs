@@ -12,7 +12,16 @@ await mkdir(new URL('dist/', root), { recursive: true });
 const [{ countries }, geo, seed] = await Promise.all(['data/countries.json', 'data/geo.json', 'data/seed/world.json'].map(async (p) => JSON.parse(await read(p))));
 // Drop the per-indicator year fields the game does not use.
 const slim = countries.map((c) => Object.fromEntries(Object.entries(c).filter(([k]) => !k.endsWith('Year') && k !== 'overridden' && k !== 'income')));
-await writeFile(new URL('dist/world.json', root), JSON.stringify({ countries: slim, geo, seed }));
+// Research-backed seeds for resources, AI, governments and flashpoints. Only the fields the game reads are shipped.
+const optional = async (p) => { try { return JSON.parse(await read(p)); } catch { return null; } };
+const res = await optional('data/seed/resources.json');
+const pol = await optional('data/seed/politics.json');
+if (pol) for (const f of pol.flashpoints ?? []) { delete f.source; delete f.last_incident; delete f.backers; }
+if (pol) for (const g of Object.values(pol.governments ?? {})) { delete g.note; delete g.confidence; delete g.since; }
+if (pol) for (const v of Object.values(pol.insurgencies ?? {})) { delete v.source; delete v.note; delete v.actors; }
+if (pol) delete pol.ideological_trends;
+const flows = await optional('data/flows.json');
+await writeFile(new URL('dist/world.json', root), JSON.stringify({ countries: slim, geo, seed, res, pol, flows }));
 
 const page = (await read('src/page.html')).replace('/*CSS*/', await read('src/styles.css'));
 // dist/page.html is the body-only form some hosts wrap in their own document shell.
