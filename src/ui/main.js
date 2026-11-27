@@ -8,7 +8,7 @@ import * as Council from './council.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
-const SAVE_KEY = 'meridian.save.v1';
+const SAVE_KEY = 'meridian.save.v2'; // bumped when the world gains fields older saves lack
 const SPEED_MS = [0, 1000, 400, 120];
 const FEATURED = [
   ['USA', 'The incumbent superpower'], ['CHN', 'The challenger'], ['IND', 'The rising giant'], ['RUS', 'At war, under sanctions'],
