@@ -125,3 +125,19 @@ Every act a government carries out is recorded, whether or not it makes the news
 The player sees a country through three things: what it makes public, what allies share, and a spy network there (0 to 100). Without good visibility, another country's military strength and stability are shown as estimates with an error that is fixed for the year. A network costs influence to build, fades slowly, and is sometimes rolled up by counter-intelligence, at a cost in relations. Each month every hidden fact has a chance of reaching the player that grows with the network; a standing assessment arrives about twice a year. Thin networks also pass on rumours that are false and look like any other report. Reports carry a confidence level set by the network's strength.
 
 Each quarter the service files a brief built from the record: what was aimed at the player, what the major powers and neighbours did (weighted by importance), what the sources reported, and a watch list of markets, chokepoints, flashpoints and coming elections. In the Claude-hosted version the player can ask for a prose write-up; the model is given only the brief's facts.
+
+## Nuclear use, escalation and nuclear winter (`doom.js`)
+
+Three rungs: a tactical strike on forces in the field, a limited strike on a few dozen targets, and a full attack with 60% of the arsenal. Damage saturates: with `need = 25 + 7·sqrt(population in millions)` warheads, a full attack destroys `1 − exp(−used/need)` of a country, costing up to 90% of its economy and 45% of its people; past 50% destroyed, the state fails.
+
+Each use invites an answer. A nuclear-armed victim replies with probability 0.6 (tactical), 0.85 (limited) or 0.97 (full; 0.75 if it is already more than 90% destroyed), and half the time, a quarter after tactical use, one rung higher. A victim without weapons may be answered for by a nuclear ally (0.35 after a limited strike, 0.6 after a full one). The first user, and anyone going beyond tactical use, is sanctioned by every substantial economy not allied to it.
+
+In a war, a nuclear power on the losing side has a monthly chance of reaching for its next rung once the front passes 45% against it: `0.012 × (0.4 + 2 × desperation) × nationalism factor`, more than doubled if it is losing on its own soil. AI attackers still stop short of overrunning a nuclear state; the player may push on.
+
+Burning cities put soot in the stratosphere: about 0.045 Tg per warhead on cities, capped per country. World harvests fall by `1 − exp(−soot/60)`: roughly 8% for 5 Tg (a regional war), 54% for 47 Tg and 92% for 150 Tg, in line with Robock, Toon and Xia et al. Soot decays about 1.8% a month. While the loss exceeds 12%, people starve everywhere in proportion to food vulnerability and import dependence. The food market, trade flows and famine events all see the loss as well.
+
+A running toll counts deaths from war, nuclear strikes, famine and disease.
+
+## Scenarios and the crisis lab (`scenarios.js`)
+
+A shock is an event forced from outside the rules: a war (the attacker leaves any pact in the way), a nuclear strike, a closed chokepoint, a lethal pandemic, a financial collapse, a failed world harvest, a coup, a state collapse. Starting scenarios are scripts of shocks on a timetable; the crisis lab fires single shocks on demand and marks the run as a sandbox. After a shock, everything else follows the ordinary rules.

@@ -10,11 +10,12 @@ import { declareWar, endWar, joinWar, GOALS, warOdds, nuclearUmbrella } from './
 import { COMMODITIES, supplyShare } from './markets.js';
 import { chipLeverage } from './airace.js';
 import { recordActivity, network } from './intel.js';
+import { nuclearUse, LEVELS } from './doom.js';
 
 export const COST = {
   improve: 8, denounce: 5, trade: 12, aid: 6, alliance: 25, join: 25, leave: 10, sanction: 10, lift: 3,
   destabilize: 20, arm: 10, war: 30, nuke: 30, peace: 0, budget: 0, release: 5,
-  restrict: 10, unrestrict: 2, chipban: 12, chiplift: 3, aipush: 15, spy: 12,
+  restrict: 10, unrestrict: 2, chipban: 12, chiplift: 3, aipush: 15, spy: 12, strike: 0,
 };
 
 export const LABEL = {
@@ -22,7 +23,7 @@ export const LABEL = {
   alliance: 'Propose defence pact', join: 'Apply to join', leave: 'Leave', sanction: 'Impose sanctions',
   lift: 'Lift sanctions', destabilize: 'Back the opposition', arm: 'Send weapons', war: 'Declare war',
   nuke: 'Start weapons programme', peace: 'Offer peace', release: 'Release client',
-  restrict: 'Restrict exports', unrestrict: 'Reopen exports', chipban: 'Impose chip controls', chiplift: 'Lift chip controls', aipush: 'National AI programme', spy: 'Build spy network',
+  restrict: 'Restrict exports', unrestrict: 'Reopen exports', chipban: 'Impose chip controls', chiplift: 'Lift chip controls', aipush: 'National AI programme', spy: 'Build spy network', strike: 'Nuclear strike',
 };
 
 const no = (reason) => ({ ok: false, reason });
@@ -158,6 +159,13 @@ export function check(world, actor, action) {
     case 'aipush':
       if (A.mods.some((m) => m.key === 'aipush')) return no('A programme is already running');
       return yes({ cost, money: A.gdp * 0.005 });
+    case 'strike': {
+      if (!(A.nukes > 0)) return no('You have no nuclear weapons');
+      if (!LEVELS[action.level ?? 'tactical']) return no('Unknown scale');
+      if (allied(world, actor, target)) return no('They are your ally');
+      const patron = world.ids.find((o) => o !== actor && o !== target && world.C[o].nukes > 0 && allied(world, o, target) && !allied(world, o, actor));
+      return yes({ cost: 0, theirs: T.nukes, patron: patron ?? null, mine: A.nukes });
+    }
     case 'spy':
       if (actor !== world.player) return no('Only your own service reports to you');
       if (network(world, target) >= 95) return no('The network is at full strength');
@@ -334,6 +342,12 @@ export function act(world, actor, action) {
       A.chipSelf = clamp((A.chipSelf ?? 0) + 0.04, 0, 0.6);
       if (isPlayer) note('event', `${A.name} launches a national programme for AI compute, talent and chip-making.`, [actor]);
       return yes({ text: 'Programme launched: data centres, scholarships and fab subsidies.' });
+    case 'strike': {
+      const w = world.wars.find((x) => (x.attackers.includes(actor) && x.defenders.includes(target)) || (x.attackers.includes(target) && x.defenders.includes(actor)));
+      const out = nuclearUse(world, actor, target, action.level ?? 'tactical', { war: w ?? null });
+      const replies = out.fired.filter(([a]) => a !== actor).length;
+      return yes({ text: `${out.fired.length} strike${out.fired.length > 1 ? 's' : ''} exchanged${replies ? `, ${replies} of them against you or in answer to you` : ', none in reply'}.${out.winter > 0.08 ? ` World harvests are expected to fall ${Math.round(out.winter * 100)}%.` : ''}`, exchange: out });
+    }
     case 'spy': {
       const level = Math.min(100, network(world, target) + 30);
       world.intel.net[target] = level;

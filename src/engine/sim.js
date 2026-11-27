@@ -14,6 +14,8 @@ import { stepPolitics } from './politics.js';
 import { stepFlashpoints } from './flashpoints.js';
 import { stepFlows, flowGrowth } from './flows.js';
 import { stepIntel, recordNote } from './intel.js';
+import { stepDoom } from './doom.js';
+import { runScript } from './scenarios.js';
 
 function stepGlobal(world) {
   const g = world.global;
@@ -68,7 +70,9 @@ function stepEconomy(world, c) {
   c.gdp *= 1 + annual / 1200;
 
   const gdppc = c.gdp / c.pop;
-  c.pop *= 1 + clamp(2.6 - 0.75 * Math.log10(gdppc / 300), -0.3, 3) / 1200;
+  // Population follows its real current rate, which drifts down as fertility falls everywhere.
+  c.pop *= 1 + c.popGrowth / 1200;
+  if (world.turn % 12 === 0) c.popGrowth = clamp(c.popGrowth - 0.035, -1.2, 3.5);
   c.tech = clamp(c.tech + (b.invest - 2) * 0.02 * (1 - c.tech / 110), 1, 100);
   // The frontier keeps moving, so potential growth is re-derived as a country gets richer.
   if (world.turn % 12 === 0) {
@@ -145,6 +149,7 @@ export function tick(world) {
     world.date.y += 1;
   }
 
+  runScript(world);
   stepGlobal(world);
   stepMarkets(world);
   stepFlows(world);
@@ -155,6 +160,7 @@ export function tick(world) {
   stepFlashpoints(world);
   stepCivilWars(world);
   resolveWars(world);
+  stepDoom(world);
   if (!world.over) rollEvents(world);
   if (!world.over) rollMarketEvents(world);
   if (!world.over) rollAIEvents(world);

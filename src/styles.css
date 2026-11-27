@@ -141,6 +141,10 @@ button { cursor: pointer; }
 @keyframes drift { to { stroke-dashoffset: -24; } }
 #modes .sep { width: 1px; background: var(--line); margin: 3px 4px; }
 #modes select { font-size: 12px; padding: 2px 4px; }
+#map .c.ruin { fill: var(--ink); }
+#map .nuked { fill: var(--panel); stroke: var(--foe); stroke-width: 3; vector-effect: non-scaling-stroke; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { #map .nuked { animation: pulse 1.8s ease-in-out infinite; } }
+@keyframes pulse { 50% { stroke-opacity: 0.25; } }
 #map .civil { fill: var(--warn); stroke: var(--panel); stroke-width: 1; vector-effect: non-scaling-stroke; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) { #map .front { animation: march 1.2s linear infinite; } }
 @keyframes march { to { stroke-dashoffset: -14; } }

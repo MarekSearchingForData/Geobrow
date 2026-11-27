@@ -8,7 +8,7 @@ import * as Council from './council.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
-const SAVE_KEY = 'meridian.save.v3'; // bumped when the world gains fields older saves lack
+const SAVE_KEY = 'meridian.save.v4'; // bumped when the world gains fields older saves lack
 const SPEED_MS = [0, 1000, 400, 120];
 const FEATURED = [
   ['USA', 'The incumbent superpower'], ['CHN', 'The challenger'], ['IND', 'The rising giant'], ['RUS', 'At war, under sanctions'],
@@ -38,6 +38,8 @@ let cabinetPlan = null;
 let cabinetNote = '';
 let orderDraft = '';
 let briefIndex = 0;
+let scenarioChoice = 'baseline';
+const lab = { shock: 'war', a: 'CHN', b: 'TWN', level: 'limited', chokepoint: 'hormuz' };
 let briefBusy = false;
 let briefProse = {};
 let briefSeen = 0;
@@ -184,12 +186,13 @@ const MODES = {
   conflict: {
     label: 'Conflict',
     style(id) {
+      if ((world.C[id].ruin ?? 0) > 0.15) return ['ruin', 1];
       const wars = E.warsOf(world, id);
       if (wars.length) return ['neg', wars.some((w) => w.attackers[0] === id || w.defenders[0] === id) ? 1 : 0.55];
       if (world.C[id].civilWar) return ['warn', 0.5 + world.C[id].civilWar / 200];
       return ['', 0];
     },
-    tip: (id) => E.warsOf(world, id).map((w) => w.name).join(', ') || (world.C[id].civilWar ? 'Civil war' : 'At peace'),
+    tip: (id) => ((world.C[id].ruin ?? 0) > 0.15 ? `Devastated by nuclear attack (${Math.round(world.C[id].ruin * 100)}% destroyed) ` : '') + (E.warsOf(world, id).map((w) => w.name).join(', ') || (world.C[id].civilWar ? 'Civil war' : 'At peace')),
     legend: () => `<span><i style="background:var(--foe)"></i>At war</span><span><i style="background:var(--warn)"></i>Civil war</span>`,
   },
 };
@@ -226,6 +229,7 @@ function renderMap() {
     if (a && d) marks.push(`<line class="front" x1="${a[0]}" y1="${a[1]}" x2="${d[0]}" y2="${d[1]}"></line><circle class="flash" data-r="4.5" r="4.5" cx="${d[0]}" cy="${d[1]}"><title>${esc(w.name)}</title></circle>`);
   }
   for (const id of world.ids) if (world.C[id].civilWar && centroidXY[id]) marks.push(`<circle class="civil" data-r="3" r="3" cx="${centroidXY[id][0]}" cy="${centroidXY[id][1]}"><title>Civil war in ${nm(id)}</title></circle>`);
+  for (const [id, t] of Object.entries(world.nuclear.struck)) if (centroidXY[id] && world.turn - t < 60) marks.push(`<circle class="nuked" data-r="7" r="7" cx="${centroidXY[id][0]}" cy="${centroidXY[id][1]}"><title>${nm(id)}: struck with nuclear weapons</title></circle>`);
   for (const f of world.flashpoints) {
     if (mode !== 'conflict' || f.tension < 50 || f.tension >= 100) continue; // rings only in the Conflict view
     const pts = f.parties.map((id) => centroidXY[id]).filter(Boolean);
@@ -262,6 +266,9 @@ function renderTop() {
   } else {
     html += stat('Mode', 'Observer') + stat('World GDP', money(E.worldGdp(world))) + stat('Wars', world.wars.length);
   }
+  const dead = world.toll.war + world.toll.nuclear + world.toll.famine + world.toll.disease;
+  if (dead >= 20 || world.nuclear.uses) html += stat('Dead', deaths(dead), 'down', 'Deaths from war, nuclear strikes, famine and disease since 2026');
+  if (world.winterLoss > 0.03) html += stat('Harvests', `−${Math.round(world.winterLoss * 100)}%`, 'down', 'World harvests lost to soot from nuclear fires');
   html += stat('Tension', Math.round(g.tension), g.tension > 60 ? 'down' : '', 'Global tension, 0 to 100') + stat('Oil', `$${Math.round(g.oil)}`, '', 'Brent crude, dollars a barrel');
   $('stats').innerHTML = html;
 }
@@ -457,6 +464,77 @@ function aiRaceBlock() {
   return `<div><div class="row"><h3 class="lbl">AI race</h3><span class="num sub">frontier ${Math.round(world.ai.frontier)} / 100</span></div><div class="list">${top.map((id) => `<button class="link" data-pick="${id}"><span>${nm(id)}</span><span class="num">${Math.round(world.C[id].ai)} <span class="sub">· ${Math.round(E.computeAccess(world, world.C[id]) * 100)}% compute</span></span></button>`).join('')}</div></div>`;
 }
 
+const deaths = (m) => (m >= 1000 ? `${(m / 1000).toFixed(2)}bn` : m >= 1 ? `${m.toFixed(m >= 10 ? 0 : 1)}m` : `${Math.round(m * 1000)}k`);
+
+function tollBlock() {
+  const t = world.toll;
+  const total = t.war + t.nuclear + t.famine + t.disease;
+  const N = world.nuclear;
+  const parts = [['War', t.war], ['Nuclear strikes', t.nuclear], ['Famine', t.famine], ['Disease', t.disease]].filter(([, v]) => v >= 0.05);
+  return `<div><div class="row"><h3 class="lbl">The cost so far</h3><span class="num sub">${deaths(total)} dead since 2026</span></div>
+    ${parts.length ? `<table><tbody>${parts.map(([k, v]) => `<tr><td>${k}</td><td class="r num">${deaths(v)}</td></tr>`).join('')}</tbody></table>` : ''}
+    ${N.uses ? `<div class="sub" style="margin-top:6px;color:var(--foe)">${N.warheads.toLocaleString('en')} nuclear warheads used in ${N.uses} strike${N.uses > 1 ? 's' : ''}.${world.winterLoss > 0.03 ? ` Soot aloft is cutting world harvests by ${Math.round(world.winterLoss * 100)}%.` : ''}</div>` : ''}
+    ${world.script?.length ? `<div class="sub" style="margin-top:6px">Scenario “${esc(E.SCENARIOS.find((s) => s.id === world.scenario)?.name ?? '')}”: ${world.script.length} scripted event${world.script.length > 1 ? 's' : ''} still to come.</div>` : ''}</div>`;
+}
+
+function labBlock() {
+  const def = E.SHOCKS[lab.shock];
+  const byName = [...world.ids].sort((a, b) => world.C[a].name.localeCompare(world.C[b].name));
+  const pickList = (key, list, label) => `<select id="lab_${key}" data-lab="${key}" aria-label="${label}">${list.map(([v, l]) => `<option value="${v}" ${lab[key] === v ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+  const countries = (key, label, filter = () => true) => pickList(key, byName.filter(filter).map((id) => [id, world.C[id].name]), label);
+  const fields = [];
+  if (def.needs.includes('a')) fields.push(countries('a', lab.shock === 'war' ? 'Attacker' : lab.shock === 'nuclear' ? 'Striking country' : 'Country', lab.shock === 'nuclear' ? (id) => world.C[id].nukes > 0 : undefined));
+  if (def.needs.includes('b')) fields.push(`<span class="sub">against</span>${countries('b', 'Target')}`);
+  if (def.needs.includes('level')) fields.push(pickList('level', Object.entries(E.LEVELS), 'Scale'));
+  if (def.needs.includes('chokepoint')) fields.push(pickList('chokepoint', world.chokepoints.map((c) => [c.id, c.name]), 'Chokepoint'));
+  return `<div><h3 class="lbl">Crisis lab</h3>
+    <div class="sub" style="margin-bottom:6px">Force an event the rules would rarely produce, and watch what follows. This overrides deterrence and diplomacy; nothing here can be undone.</div>
+    <div class="inline">${pickList('shock', Object.entries(E.SHOCKS).map(([k, d]) => [k, d.label]), 'Event')}${fields.join('')}<button class="act danger" data-ui="labFire" style="flex-direction:row"><b>Trigger</b></button></div></div>`;
+}
+
+function confirmStrike(target) {
+  const p = world.player;
+  const r = E.check(world, p, { type: 'strike', target, level: 'tactical' });
+  const T = world.C[target];
+  if (!r.ok) return toast(r.reason);
+  const reply = r.theirs > 0 ? `${nm(target)} has about ${r.theirs.toLocaleString('en')} warheads and will almost certainly answer in kind, possibly one step higher.` : r.patron ? `${nm(target)} has no nuclear weapons, but ${nm(r.patron)} guarantees its defence and may answer for it.` : `${nm(target)} cannot answer with nuclear weapons.`;
+  const fullWinter = E.winterLossFor(Math.min(Math.ceil(r.mine * 0.6), 400) * 0.045 + (r.theirs > 0 ? Math.min(Math.ceil(r.theirs * 0.6), 400) * 0.045 : 0));
+  showModal(`<div class="card"><span class="lbl">Nuclear release authority</span><h2>Use nuclear weapons against ${nm(target)}?</h2>
+    <p>You hold ${r.mine.toLocaleString('en')} warheads. ${reply}</p>
+    <p class="sub">Any use breaks a taboo that has held since 1945. Every government not allied to you will cut you off, and it cannot be undone.</p>
+    <div class="options">
+      <button class="act danger" data-level="tactical"><b>Tactical strike</b><small>A few warheads on ${nm(target)}'s forces in the field. Breaks its army, kills tens of thousands, and invites the same in return.</small></button>
+      <button class="act danger" data-level="limited"><b>Limited strike</b><small>Dozens of warheads on cities and bases. Millions dead in ${nm(target)}; the war ends because nothing is left to win.</small></button>
+      <button class="act danger" data-level="full"><b>Full-scale attack</b><small>Most of your arsenal, aimed at ending ${nm(target)} as a country.${T.pop > 5e7 ? ` If it answers in kind, soot from the fires could cut world harvests by around ${Math.round(fullWinter * 100)}% for years.` : ''}</small></button>
+      <button class="ghost" data-level="">Stand down</button>
+    </div></div>`, (b) => {
+    if (b.dataset.level == null) return;
+    closeModal();
+    if (!b.dataset.level) return;
+    const res = E.act(world, p, { type: 'strike', target, level: b.dataset.level });
+    toast(res.ok ? res.text : res.reason);
+    autosave();
+    render(true);
+    showPending();
+  });
+}
+
+function confirmShock() {
+  const def = E.SHOCKS[lab.shock];
+  const params = { a: lab.a, b: lab.b, level: lab.level, chokepoint: lab.chokepoint };
+  const what = lab.shock === 'war' ? `${nm(lab.a)} attacks ${nm(lab.b)}` : lab.shock === 'nuclear' ? `${nm(lab.a)} launches a ${E.LEVELS[lab.level].toLowerCase()} nuclear strike on ${nm(lab.b)}` : lab.shock === 'close' ? `${esc(world.chokepoints.find((c) => c.id === lab.chokepoint)?.name ?? '')} is closed for 18 months` : lab.shock === 'coup' || lab.shock === 'collapse' ? `${def.label} in ${nm(lab.a)}` : def.label;
+  showModal(`<div class="card"><span class="lbl">Crisis lab</span><h2>${what}?</h2><p>This happens now, whatever the rules of deterrence and diplomacy would have allowed. It cannot be undone.</p>
+    <div class="inline"><button class="primary" data-go="yes">Trigger it</button><button class="ghost" data-go="no">Cancel</button></div></div>`, (b) => {
+    if (!b.dataset.go) return;
+    closeModal();
+    if (b.dataset.go !== 'yes') return;
+    toast(E.fireShock(world, lab.shock, params) ? 'Done. Watch the dispatches.' : 'That cannot happen as specified.');
+    autosave();
+    render(true);
+    showPending();
+  });
+}
+
 function countryPanel(id) {
   const c = world.C[id];
   const p = world.player;
@@ -487,6 +565,7 @@ function countryPanel(id) {
       ${c.overlord === p ? actionButton('release', { type: 'release', target: id }) : ''}
       ${E.chipLeverage(world, p) >= 0.03 ? actionButton('chipban', { type: 'chipban', target: id }, { label: world.chipControls[`${p}>${id}`] ? 'Tighten chip controls' : 'Impose chip controls' }) : ''}
       ${world.chipControls[`${p}>${id}`] ? actionButton('chiplift', { type: 'chiplift', target: id }) : ''}
+      ${me().nukes > 0 ? actionButton('strike', { type: 'strike', target: id, level: 'tactical' }, { danger: true, wide: true, extra: (r) => `you hold ${r.mine.toLocaleString('en')} warheads, they hold ${r.theirs.toLocaleString('en')}` }) : ''}
       ${actionButton('war', { type: 'war', target: id }, { danger: true, wide: true, extra: (r) => `${Math.round(r.odds * 100)}% odds of winning${r.nuclear ? ' · nuclear umbrella' : ''}` })}
     </div></div>`;
   }
@@ -623,12 +702,14 @@ function worldPanel() {
     <div><h3 class="lbl">Power ranking</h3><table><thead><tr><th></th><th>State</th><th class="r">Power</th><th class="r">GDP</th><th class="r">Forces</th></tr></thead><tbody>
       ${rank.map((r, i) => { const c = world.C[r.id]; return `<tr class="pick${r.id === world.player ? ' mine' : ''}" data-pick="${r.id}"><td class="num">${i + 1}</td><td>${nm(r.id)}</td><td class="r num">${r.power.toFixed(1)}</td><td class="r num">${money(c.gdp)}</td><td class="r num">${c.forces.toFixed(0)}</td></tr>`; }).join('')}
     </tbody></table></div>
+    ${tollBlock()}
     ${marketsBlock()}
     ${flashpointsBlock()}
     <div><h3 class="lbl">Wars</h3><div class="list" style="gap:8px">${world.wars.map(warCard).join('') || '<span class="sub">No interstate wars. Enjoy it.</span>'}</div></div>
     ${aiRaceBlock()}
     <div><h3 class="lbl">Blocs</h3><div class="list">${world.alliances.filter((a) => !a.bilateral).map((a) => `<div class="row"><span>${esc(a.name)}</span><span class="sub">${a.defense ? 'defence' : a.econ ? 'economic' : 'forum'} · ${a.members.length} members</span></div>`).join('')}</div></div>
     ${councilBlock()}
+    ${labBlock()}
     ${world.player ? '' : '<div class="inline"><button class="ghost" data-ui="new">New game</button></div>'}`;
 }
 
@@ -817,6 +898,7 @@ function showStart() {
     <div><span class="lbl">Choose your country</span><div class="picks" style="margin-top:6px">${FEATURED.filter(([id]) => byId[id]).map(([id, hint]) => `<button class="act" data-c="${id}" aria-pressed="${id === choice}"><b>${esc(byId[id].name)}</b><small>${hint}</small></button>`).join('')}</div></div>
     <div class="inline"><label for="allSel" class="sub">or any of ${all.length}:</label><select id="allSel">${all.map((c) => `<option value="${c.id}" ${c.id === choice ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>
       <label for="seedIn" class="sub" title="The same number replays the same history">World seed</label><input id="seedIn" type="number" min="1" max="999999" value="${$('seedIn')?.value ?? Math.floor(Math.random() * 99999) + 1}" style="width:7em"></div>
+    <div><div class="inline"><label for="scenSel" class="sub">Scenario</label><select id="scenSel">${E.SCENARIOS.map((s) => `<option value="${s.id}" ${s.id === scenarioChoice ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></div><div class="sub" style="margin-top:4px">${esc(E.SCENARIOS.find((s) => s.id === scenarioChoice).text)}</div></div>
     <div class="inline"><button class="primary" data-go="play">Take office in ${esc(byId[choice].name)}</button><button class="ghost" data-go="watch">Just watch the world</button>${saved ? '<button class="ghost" data-go="continue">Continue saved game</button>' : ''}</div></div>`;
   const handler = (b) => {
     if (b.dataset.c) { choice = b.dataset.c; redraw(); return; }
@@ -825,7 +907,7 @@ function showStart() {
     if (go === 'continue') {
       try { world = E.load(saved, data.geo, data.flows); } catch { toast('That save could not be read.'); return; }
     } else {
-      world = E.createWorld(data, { seed: Number($('seedIn').value) || 1, player: go === 'play' ? choice : null });
+      world = E.createWorld(data, { seed: Number($('seedIn').value) || 1, player: go === 'play' ? choice : null, scenario: scenarioChoice });
     }
     selected = world.player;
     cabinetPlan = null;
@@ -844,6 +926,7 @@ function showStart() {
   const redraw = () => {
     showModal(draw(), handler);
     $('allSel').onchange = (ev) => { choice = ev.target.value; redraw(); };
+    $('scenSel').onchange = (ev) => { scenarioChoice = ev.target.value; redraw(); };
   };
   redraw();
 }
@@ -947,6 +1030,7 @@ function wire() {
   });
   $('panel').addEventListener('change', (ev) => {
     if (ev.target.dataset.budget) { ev.target.blur(); autosave(); }
+    if (ev.target.dataset.lab) { lab[ev.target.dataset.lab] = ev.target.value; ev.target.blur(); return renderPanel(true); }
     if (ev.target.id === 'autoCab') { world.cabinetAuto = ev.target.checked; ev.target.blur(); autosave(); }
     if (ev.target.id === 'councilTier') { world.council = { on: !!world.council?.on, tier: ev.target.value }; ev.target.blur(); autosave(); }
   });
@@ -956,6 +1040,7 @@ function wire() {
     if (el.dataset.pick) return pick(el.dataset.pick);
     if (el.dataset.news) { newsFilter = el.dataset.news; return renderPanel(true); }
     if (el.dataset.ui === 'new') return showStart();
+    if (el.dataset.ui === 'labFire') return confirmShock();
     if (el.dataset.ui === 'briefPrev') { briefIndex++; return renderPanel(true); }
     if (el.dataset.ui === 'briefNext') { briefIndex--; return renderPanel(true); }
     if (el.dataset.ui === 'briefWrite') return writeBrief();
@@ -982,6 +1067,7 @@ function wire() {
     if (el.dataset.ui === 'convene') return runCouncil();
     const d = el.dataset;
     if (d.act === 'war') return confirmWar(d.target);
+    if (d.act === 'strike') return confirmStrike(d.target);
     const action = { type: d.act, target: d.target, sev: d.sev ? Number(d.sev) : undefined, war: d.war ? Number(d.war) : undefined, side: d.side, terms: d.terms, commodity: d.commodity, alliance: d.alliance ?? (d.act === 'join' ? $('joinSel')?.value : undefined) };
     const res = E.act(world, world.player, action);
     toast(res.ok ? res.text : res.reason);

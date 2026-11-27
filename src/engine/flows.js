@@ -92,7 +92,8 @@ function exporterOutput(world, id, group) {
   const key = group === 'ores' ? 'minerals' : group === 'electronics' ? 'chips' : group;
   if (world.restrictions[`${id}:${key}`]) d += 0.6;
   if (group === 'food') for (const h of world.harvest) if (h.ids.includes(id)) d += h.loss;
-  return 1 - clamp(d, 0, 0.95);
+  if (group === 'food') d += world.winterLoss ?? 0;
+  return 1 - clamp(d, 0, 0.97);
 }
 
 // Fraction of one link's normal volume that is delivered this month.

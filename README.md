@@ -48,6 +48,12 @@ One tick is one month. `docs/MODEL.md` has the formulas; in outline:
 - **Events.** About thirty event types (coups, debt crises, pandemics, oil shocks, border clashes, elections, breakthroughs) fire from conditions in the simulation. Some ask you to decide.
 - **AI.** Every other government (unless Claude-run, below) sets its budget, courts partners, sanctions rivals, signs pacts and occasionally goes to war over the claims listed in the seed file.
 
+## Worst cases
+
+The start screen offers scenarios that force a crisis in the first year or so: an invasion of Taiwan, Russia attacking NATO, a closed Hormuz and a wider Gulf war, an India–Pakistan nuclear war, a second Korean war, a financial collapse with a failed harvest and a pandemic, and a full US–Russia nuclear exchange. The **Crisis lab** at the bottom of the World tab triggers any single shock mid-game.
+
+If you hold nuclear weapons you can use them, at three scales, from a country's panel. Expect an answer in kind, worldwide isolation, and after anything larger than battlefield use, years of failed harvests. A nuclear power losing a war may climb the same ladder against you. The World tab keeps a count of the dead.
+
 ## Governing by order
 
 In the Claude-hosted version you can run your country by telling your cabinet what you want in plain words. It replies with its reading of the order, whether it is feasible, who will push back (ministries, the army, the public, allies, rivals), a step-by-step plan in the game's own moves, and what has to wait. Every step is checked against the rules before you see it, and nothing happens until you approve. You can also let the cabinet act on your standing order each January; it will not start a war or a weapons programme without you. The buttons and sliders remain for direct control.

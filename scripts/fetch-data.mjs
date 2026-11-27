@@ -10,6 +10,7 @@ const iso = require('i18n-iso-countries');
 const INDICATORS = {
   gdp: 'NY.GDP.MKTP.CD', // current US$
   pop: 'SP.POP.TOTL',
+  popGrowth: 'SP.POP.GROW', // annual %
   growth: 'NY.GDP.MKTP.KD.ZG', // annual %
   milPct: 'MS.MIL.XPND.GD.ZS', // military spending, % of GDP
   troops: 'MS.MIL.TOTL.P1', // armed forces personnel

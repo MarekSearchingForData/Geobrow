@@ -212,3 +212,40 @@ test('notes and overrides written in the vault survive a rebuild and reach the g
   assert.ok(opinion(w, 'BRA', 'ARG') < opinion(createWorld({ ...data, vault: null }, { seed: 1 }), 'BRA', 'ARG'));
   assert.match(briefing(w, 'BRA').analyst_notes, /soy lobby/);
 });
+
+test('a full nuclear exchange wrecks both countries and starves the world', async () => {
+  const { winterLossFor } = await import('../src/engine/index.js');
+  assert.ok(winterLossFor(5) < 0.12 && winterLossFor(150) > 0.85, 'soot to harvest loss matches the published range');
+  const w = createWorld(data, { seed: 3, scenario: 'armageddon' });
+  const pop0 = w.ids.reduce((s, id) => s + w.C[id].pop, 0);
+  const usa0 = w.C.USA.gdp;
+  run(w, 8);
+  assert.ok(w.nuclear.warheads > 3000);
+  assert.ok(w.C.USA.gdp < usa0 * 0.3 && w.C.RUS.ruin > 0.5);
+  assert.ok(w.winterLoss > 0.5, `harvest loss ${w.winterLoss.toFixed(2)}`);
+  assert.ok(w.markets.food > 150, `food index ${w.markets.food.toFixed(0)}`);
+  run(w, 60);
+  const pop = w.ids.reduce((s, id) => s + w.C[id].pop, 0);
+  assert.ok(pop < pop0 * 0.9, 'world population falls');
+  assert.ok(w.toll.famine > w.toll.nuclear, 'famine kills more than the blasts');
+  assert.ok(w.C.BRA.gdp > 0 && Number.isFinite(w.C.BRA.stability));
+});
+
+test('a player strike needs warheads, draws an answer, and shocks can be forced', async () => {
+  const { fireShock } = await import('../src/engine/index.js');
+  const w = createWorld(data, { seed: 8, player: 'FRA' });
+  assert.equal(check(w, 'DEU', { type: 'strike', target: 'RUS' }).ok, false, 'no warheads, no strike');
+  assert.equal(check(w, 'FRA', { type: 'strike', target: 'DEU' }).ok, false, 'not on an ally');
+  const mine = w.C.FRA.nukes;
+  const res = act(w, 'FRA', { type: 'strike', target: 'PRK', level: 'tactical' });
+  assert.ok(res.ok && w.C.FRA.nukes < mine);
+  assert.equal(w.global.tension, 100);
+  assert.equal(w.C.FRA.infamy, 100);
+  assert.ok(w.sanctions['CHN>FRA']?.sev === 3, 'first use brings sanctions from the uninvolved');
+  assert.ok(fireShock(w, 'war', { a: 'PRK', b: 'KOR' }) && atWar(w, 'PRK', 'KOR'));
+  assert.ok(fireShock(w, 'close', { chokepoint: 'malacca' }));
+  tick(w);
+  assert.ok(w.chokepoints.find((c) => c.id === 'malacca').flow <= 0.06);
+  assert.equal(fireShock(w, 'nuclear', { a: 'DEU', b: 'RUS', level: 'full' }), false);
+  assert.ok(w.sandbox);
+});

@@ -122,7 +122,8 @@ export function supplyLost(world) {
       if (k === 'oil' || k === 'gas') d += embargoed(world, id);
       if (world.restrictions[`${id}:${k}`]) d += 0.6;
       if (k === 'food') for (const h of world.harvest) if (h.ids.includes(id)) d += h.loss;
-      lost[k] += share * clamp(d, 0, 0.95);
+      if (k === 'food') d += world.winterLoss ?? 0; // soot from burning cities dims the sun everywhere
+      lost[k] += share * clamp(d, 0, 0.97);
     }
   }
   // Cargo that cannot pass a chokepoint is partly rerouted; the rest is lost to the market.
@@ -151,6 +152,7 @@ export function stepMarkets(world) {
     const threat = cp.littoral.reduce((v, id) => Math.max(v, conflictLevel(world, id)), 0);
     const target = 1 - 0.65 * threat;
     cp.flow = clamp(cp.flow + (target - cp.flow) * 0.06, 0.05, 1);
+    if ((cp.blockedUntil ?? 0) > world.turn) cp.flow = 0.05; // shut outright (scenarios and the crisis lab)
   }
 
   const lost = supplyLost(world);
@@ -228,10 +230,11 @@ export function rollMarketEvents(world) {
 
     // Famine: a price spike or harvest failure on top of war and an already hungry population.
     if (stress > 9 && (c.civilWar > 30 || c.x.acute >= 2) && !c.mods.some((m) => m.key === 'famine') && chance(world, 0.04)) {
+      world.toll.famine += (c.pop / 1e6) * 0.005;
       c.pop *= 0.995;
       addMod(world, c, { key: 'famine', stability: -8, growth: -2 }, 18);
       for (const n of neighborsOf(world, id)) if (world.C[n]) addMod(world, world.C[n], { key: `refugees_${id}`, stability: -2 }, 18);
-      log(world, 'event', `Famine is declared in parts of ${c.name}. Aid agencies warn of mass deaths and a wave of refugees.`, [id], true);
+      log(world, 'event', `Famine is declared in parts of ${c.name}. Aid agencies warn of mass deaths and a wave of refugees.`, [id], c.pop > 2.5e7 || id === world.player);
     }
 
     // Exporters ban sales abroad to protect their own consumers, which makes the world shortage worse.

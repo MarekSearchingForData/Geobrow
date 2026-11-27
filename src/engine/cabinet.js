@@ -9,7 +9,7 @@ import { GOALS } from './wars.js';
 import { COMMODITIES } from './markets.js';
 import { briefing } from './agents.js';
 
-const TARGETED = ['improve', 'aid', 'trade', 'alliance', 'denounce', 'sanction', 'lift', 'destabilize', 'war', 'chipban', 'chiplift', 'release', 'spy'];
+const TARGETED = ['improve', 'aid', 'trade', 'alliance', 'denounce', 'sanction', 'lift', 'destabilize', 'war', 'chipban', 'chiplift', 'release', 'spy', 'strike'];
 const text = (v, n) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, n) : '');
 
 export function cabinetPrompt(world, directive, mandate = '') {
@@ -38,6 +38,7 @@ Moves you can order, with their cost in influence (you have ${Math.floor(c.influ
 - {"type":"arm","target":ISO of a country leading one side of a war} ${COST.arm} · {"type":"war","target":ISO,"goal":"reparations"|"regime"|"subjugate"} ${COST.war} · {"type":"peace","target":ISO of the enemy leader,"terms":"white"|"demand"|"concede"}
 - {"type":"restrict","commodity":"food"|"minerals"|"chips"} ${COST.restrict} (only if you are a major supplier) · {"type":"unrestrict","commodity":...} · {"type":"chipban","target":ISO} ${COST.chipban} (only with real chip or tool production) · {"type":"chiplift","target":ISO}
 - {"type":"spy","target":ISO} ${COST.spy} (build or reinforce a spy network there; reports follow over months) · {"type":"aipush"} ${COST.aipush} plus 0.5% of GDP · {"type":"nuke"} ${COST.nuke} (secret weapons programme, about four years)
+- {"type":"strike","target":ISO,"level":"tactical"|"limited"|"full"} (nuclear weapons, only if you have them; expect retaliation in kind, worldwide isolation and, beyond tactical use, years of failed harvests. Spell out those consequences in pushback before ever proposing it)
 - budget: change military, social or investment spending by up to 2 points of GDP each
 
 Reply with JSON only:
@@ -50,6 +51,7 @@ function describeMove(world, a) {
   switch (a.type) {
     case 'sanction': return `${['', 'Targeted', 'Broad', 'Sweeping'][a.sev]} sanctions on ${T}`;
     case 'war': return `Declare war on ${T} (${GOALS[a.goal].toLowerCase()})`;
+    case 'strike': return `${{ tactical: 'Tactical', limited: 'Limited', full: 'Full-scale' }[a.level]} nuclear strike on ${T}`;
     case 'peace': return `${{ white: 'Offer a ceasefire to', demand: 'Demand reparations from', concede: 'Concede to' }[a.terms]} ${T}`;
     case 'join': return `Apply to join ${world.alliances.find((x) => x.id === a.alliance)?.name ?? a.alliance}`;
     case 'leave': return `Leave ${world.alliances.find((x) => x.id === a.alliance)?.name ?? a.alliance}`;
@@ -72,6 +74,7 @@ function normalise(world, m) {
     const a = { type: m.type, target: m.target };
     if (m.type === 'sanction') a.sev = clamp(Math.round(Number(m.sev) || sanctionOn(world, id, m.target) + 1), 1, 3);
     if (m.type === 'war') a.goal = GOALS[m.goal] ? m.goal : 'reparations';
+    if (m.type === 'strike') a.level = ['tactical', 'limited', 'full'].includes(m.level) ? m.level : 'tactical';
     return a;
   }
   if (m.type === 'arm' && known(m.target)) {
@@ -104,7 +107,7 @@ export function reviewPlan(world, reply) {
     if (ok && cost > budgetLeft) { ok = false; reason = `Needs ${cost} influence; only ${Math.floor(budgetLeft)} left after the steps above`; }
     if (ok && action.type === 'peace' && !res.accept) reason = 'They are likely to refuse';
     if (ok) budgetLeft -= cost;
-    steps.push({ action, label: describeMove(world, action), why: text(s.why, 120), ok, reason, cost, grave: action.type === 'war' || action.type === 'nuke' });
+    steps.push({ action, label: describeMove(world, action), why: text(s.why, 120), ok, reason, cost, grave: action.type === 'war' || action.type === 'nuke' || action.type === 'strike' });
   }
   const b = r.budget && typeof r.budget === 'object' ? r.budget : {};
   const d = (k) => (Number.isFinite(Number(b[k])) ? Math.round(clamp(Number(b[k]), -2, 2) * 10) / 10 : 0);

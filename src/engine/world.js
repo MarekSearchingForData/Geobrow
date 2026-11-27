@@ -6,6 +6,8 @@ import { initPolitics, affinity, blocWeight } from './politics.js';
 import { initFlashpoints } from './flashpoints.js';
 import { attachFlows, stepFlows, pairTrade, flowFoodStress } from './flows.js';
 import { initIntel } from './intel.js';
+import { initDoom } from './doom.js';
+import { applyScenario } from './scenarios.js';
 
 export const START = { y: 2026, m: 12 };
 
@@ -47,7 +49,7 @@ function potentialGrowth(c) {
   return 0.5 * clamp(c.dataGrowth, -2, 7) + 0.5 * conv;
 }
 
-export function createWorld(data, { seed = 1, player = null } = {}) {
+export function createWorld(data, { seed = 1, player = null, scenario = 'baseline' } = {}) {
   const { countries, geo, seed: s, res = null, pol = null } = data;
   const world = {
     version: 1,
@@ -73,6 +75,7 @@ export function createWorld(data, { seed = 1, player = null } = {}) {
   };
   attachGeo(world, geo);
   attachFlows(world, data.flows);
+  initDoom(world);
 
   for (const d of countries) {
     if (!geo.centroids[d.id]) continue; // nothing to draw, nothing to border
@@ -83,6 +86,7 @@ export function createWorld(data, { seed = 1, player = null } = {}) {
       name: d.name,
       region: d.region,
       pop: d.pop,
+      popGrowth: clamp(d.popGrowth ?? 1, -1.5, 3.5), // real current rate, % a year
       gdp: d.gdp,
       gdp0: d.gdp,
       dataGrowth: d.growth ?? 2,
@@ -183,6 +187,7 @@ export function createWorld(data, { seed = 1, player = null } = {}) {
   initFlashpoints(world, pol);
   stepFlows(world); // who is already short of what on day one
   initIntel(world);
+  applyScenario(world, scenario);
   for (const id of world.ids) world.C[id].forces = forceTarget(world.C[id]);
 
   // Start every country in equilibrium: whatever the formulas say on day one, the offsets
