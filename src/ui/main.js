@@ -8,7 +8,7 @@ import * as Council from './council.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
-const SAVE_KEY = 'meridian.save.v2'; // bumped when the world gains fields older saves lack
+const SAVE_KEY = 'meridian.save.v3'; // bumped when the world gains fields older saves lack
 const SPEED_MS = [0, 1000, 400, 120];
 const FEATURED = [
   ['USA', 'The incumbent superpower'], ['CHN', 'The challenger'], ['IND', 'The rising giant'], ['RUS', 'At war, under sanctions'],
@@ -37,6 +37,10 @@ let cabinetBusy = false;
 let cabinetPlan = null;
 let cabinetNote = '';
 let orderDraft = '';
+let briefIndex = 0;
+let briefBusy = false;
+let briefProse = {};
+let briefSeen = 0;
 let flowGroup = 'fuels';
 let flowLayer;
 let mapSize = [960, 500];
@@ -223,7 +227,7 @@ function renderMap() {
   }
   for (const id of world.ids) if (world.C[id].civilWar && centroidXY[id]) marks.push(`<circle class="civil" data-r="3" r="3" cx="${centroidXY[id][0]}" cy="${centroidXY[id][1]}"><title>Civil war in ${nm(id)}</title></circle>`);
   for (const f of world.flashpoints) {
-    if (f.tension < 55 || f.tension >= 100) continue;
+    if (mode !== 'conflict' || f.tension < 50 || f.tension >= 100) continue; // rings only in the Conflict view
     const pts = f.parties.map((id) => centroidXY[id]).filter(Boolean);
     if (pts.length < 2) continue;
     const x = pts.reduce((s, p) => s + p[0], 0) / pts.length;
@@ -233,7 +237,7 @@ function renderMap() {
   }
   markerLayer.html(marks.join(''));
   flowLayer.html(flowArcs());
-  $('legend').innerHTML = m.legend() + (flowsOn ? `<span class="sub">Arrows: ${E.FLOW_GROUPS[flowGroup].label.toLowerCase()}, 2023 trade${selected ? ` of ${nm(selected)}` : ', largest links'} · red = disrupted</span>` : '');
+  $('legend').innerHTML = m.legend() + `<span class="key"><i class="dot war"></i>War<i class="dot civ"></i>Civil war${mode === 'conflict' ? '<i class="dot ring"></i>Flashpoint' : ''}</span>` + (flowsOn ? `<span class="sub">Arrows: ${E.FLOW_GROUPS[flowGroup].label.toLowerCase()}, 2023 trade${selected ? ` of ${nm(selected)}` : ', largest links'} · red = disrupted</span>` : '');
 }
 
 // ---------- top bar ----------
@@ -280,10 +284,19 @@ function sparkline(values) {
 
 function statGrid(c) {
   const rank = E.ranking(world).findIndex((r) => r.id === c.id) + 1;
+  // Other governments' sensitive numbers are your analysts' estimates, better with allies and spies.
+  const foreign = world.player && c.id !== world.player;
+  const est = (v, salt, digits) => {
+    if (!foreign) return [v.toFixed(digits), ''];
+    const e = E.estimate(world, c.id, v, salt);
+    return e.exact ? [v.toFixed(digits), ''] : [`~${e.value.toFixed(digits)}`, `Estimate, give or take ${e.band}%. A spy network narrows it.`];
+  };
+  const [forces, fTip] = est(c.forces, 1, 1);
+  const [stab, sTip] = est(c.stability, 2, 0);
   return `<div class="grid">
     ${stat('GDP', money(c.gdp))}${stat('Growth', pct(c.growth), c.growth >= 0 ? 'up' : 'down')}${stat('People', people(c.pop))}
-    ${stat('Stability', Math.round(c.stability), c.stability < 35 ? 'down' : '')}${stat('Debt', `${Math.round(c.debt)}%`)}${stat('Inflation', `${c.inflation.toFixed(1)}%`)}
-    ${stat('Forces', c.forces.toFixed(1))}${stat('Warheads', c.nukes ? c.nukes.toLocaleString('en') : 'None')}${stat('Tech', Math.round(c.tech))}
+    ${stat('Stability', stab, c.stability < 35 ? 'down' : '', sTip)}${stat('Debt', `${Math.round(c.debt)}%`)}${stat('Inflation', `${c.inflation.toFixed(1)}%`)}
+    ${stat('Forces', forces, '', fTip)}${stat('Warheads', c.nukes ? c.nukes.toLocaleString('en') : 'None')}${stat('Tech', Math.round(c.tech))}
     ${stat('Power rank', `#${rank}`)}${stat('Military', `${c.budget.mil.toFixed(1)}%`, '', 'Share of GDP')}${stat('Per head', money(c.gdp / c.pop))}
   </div>`;
 }
@@ -470,6 +483,7 @@ function countryPanel(id) {
       ${E.sanctionOn(world, p, id) ? actionButton('lift', { type: 'lift', target: id }) : ''}
       ${actionButton('sanction', { type: 'sanction', target: id, sev: Math.min(3, E.sanctionOn(world, p, id) + 1) }, { label: E.sanctionOn(world, p, id) ? 'Tighten sanctions' : 'Impose sanctions' })}
       ${actionButton('destabilize', { type: 'destabilize', target: id }, { extra: (r) => `${Math.round(r.odds * 100)}% odds`, danger: true })}
+      ${actionButton('spy', { type: 'spy', target: id }, { label: E.network(world, id) > 1 ? 'Reinforce spy network' : 'Build spy network', extra: (r) => `network ${Math.round(r.level)} of 100` })}
       ${c.overlord === p ? actionButton('release', { type: 'release', target: id }) : ''}
       ${E.chipLeverage(world, p) >= 0.03 ? actionButton('chipban', { type: 'chipban', target: id }, { label: world.chipControls[`${p}>${id}`] ? 'Tighten chip controls' : 'Impose chip controls' }) : ''}
       ${world.chipControls[`${p}>${id}`] ? actionButton('chiplift', { type: 'chiplift', target: id }) : ''}
@@ -477,7 +491,7 @@ function countryPanel(id) {
     </div></div>`;
   }
 
-  html += governmentBlock(id) + resourceBlock(id) + tradeBlock(id);
+  html += activityBlock(id) + governmentBlock(id) + resourceBlock(id) + tradeBlock(id);
   const wars = E.warsOf(world, id);
   if (wars.length) html += `<div><h3 class="lbl">Wars</h3><div class="list" style="gap:8px">${wars.map(warCard).join('')}</div></div>`;
 
@@ -630,6 +644,52 @@ function councilBlock() {
     ${councilNote ? `<div class="sub" style="margin-top:6px">${esc(councilNote)}</div>` : ''}</div>`;
 }
 
+function briefPanel() {
+  const briefs = world.intel.briefs;
+  const nets = Object.keys(world.intel.net).filter((id) => world.intel.net[id] > 1).sort((a, b) => world.intel.net[b] - world.intel.net[a]);
+  const netBlock = `<div><h3 class="lbl">Spy networks</h3>${nets.length ? `<div class="list" style="gap:7px">${nets.map((id) => `<div><div class="row"><button class="link" data-pick="${id}" style="width:auto;padding:0"><span>${nm(id)}</span></button><span class="num sub">${Math.round(world.intel.net[id])} · ${E.confidence(world.intel.net[id]).toLowerCase()} confidence</span></div><div class="meter"><i style="width:${world.intel.net[id]}%"></i></div></div>`).join('')}</div>` : '<div class="sub">None. Select a country and choose Build spy network. Networks take months to produce, fade if neglected, and are sometimes caught.</div>'}
+    <div class="sub" style="margin-top:6px">Without a network you see only what a country makes public. Allies share more; closed regimes hide the most. A thin network also passes on rumours that turn out to be false.</div></div>`;
+  if (!briefs.length) return `<div><h2>Intelligence brief</h2><div class="sub">Your service files its first brief at the end of the quarter. Press play.</div></div>${netBlock}`;
+  briefIndex = E.clamp(briefIndex, 0, briefs.length - 1);
+  const b = briefs[briefs.length - 1 - briefIndex];
+  const prose = briefProse[b.t];
+  return `<div><h2>Intelligence brief</h2><div class="row"><span class="sub">${esc(b.date)} · for the head of government of ${nm(world.player)}</span>
+      <span class="inline"><button class="ghost" data-ui="briefPrev" ${briefIndex >= briefs.length - 1 ? 'disabled' : ''} style="padding:2px 8px" aria-label="Earlier brief">‹</button><button class="ghost" data-ui="briefNext" ${briefIndex <= 0 ? 'disabled' : ''} style="padding:2px 8px" aria-label="Later brief">›</button></span></div></div>
+    ${prose ? `<div class="plan"><p style="white-space:pre-wrap">${esc(prose)}</p></div>` : ''}
+    ${b.sections.map((s) => `<div><h3 class="lbl">${esc(s.title)}</h3>${s.items.length ? `<ul class="brief">${s.items.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : `<div class="sub">${esc(s.empty)}</div>`}</div>`).join('')}
+    ${Council.available() && !prose ? `<div class="inline"><button class="ghost" data-ui="briefWrite" ${briefBusy ? 'disabled' : ''}>${briefBusy ? 'Writing…' : 'Have Claude write this up'}</button><span class="sub">Prose version from these facts only.</span></div>` : ''}
+    ${netBlock}`;
+}
+
+async function writeBrief() {
+  const briefs = world.intel.briefs;
+  const b = briefs[briefs.length - 1 - briefIndex];
+  if (!b || briefBusy) return;
+  briefBusy = true;
+  renderPanel(true);
+  const forWorld = world;
+  try {
+    const textOut = await Council.write(E.briefPrompt(world, b));
+    if (world === forWorld) briefProse[b.t] = String(textOut).slice(0, 2400);
+  } catch (err) {
+    toast(Council.reasonFor(err));
+  } finally {
+    briefBusy = false;
+    if (world === forWorld) renderPanel(true);
+  }
+}
+
+function activityBlock(id) {
+  const acts = E.recentActivity(world, id, 6);
+  const reps = world.player ? E.reportsOn(world, id, 4) : [];
+  const k = world.player ? E.knowledge(world, id) : 100;
+  const net = world.player ? E.network(world, id) : 0;
+  const ago = (t) => { const m = world.turn - t; return m <= 0 ? 'this month' : m === 1 ? 'last month' : m < 12 ? `${m} months ago` : `${Math.floor(m / 12)}y ago`; };
+  return `<div><div class="row"><h3 class="lbl">What they are doing</h3>${world.player && id !== world.player ? `<span class="sub num" title="How much of this country you can see: public sources, allies' sharing, and your spy network">visibility ${Math.round(k)}${net > 1 ? ` · network ${Math.round(net)}` : ''}</span>` : ''}</div>
+    ${acts.length ? `<ul class="brief">${acts.map(([t, text]) => `<li>${esc(text[0].toUpperCase() + text.slice(1))} <span class="sub">· ${ago(t)}</span></li>`).join('')}</ul>` : '<div class="sub">No public moves on record yet.</div>'}
+    ${reps.length ? `<div style="margin-top:6px"><span class="lbl">From our sources</span><ul class="brief">${reps.map((r) => `<li>${esc(r.text)} <span class="chip">${r.conf} confidence</span> <span class="sub">· ${ago(r.t)}</span></li>`).join('')}</ul></div>` : ''}</div>`;
+}
+
 function newsPanel() {
   const filters = [['major', 'Headlines'], ['mine', 'About you'], ['all', 'Everything']].filter(([k]) => k !== 'mine' || world.player);
   const items = world.log.filter((l) => (newsFilter === 'all' ? true : newsFilter === 'mine' ? l.ids.includes(world.player) : l.major)).slice(-150).reverse();
@@ -638,7 +698,8 @@ function newsPanel() {
 }
 
 function renderTabs() {
-  const tabs = [['nation', world.player ? 'Your state' : null], ['country', selected ? 'Selected' : null], ['world', 'World'], ['news', 'News']].filter(([, l]) => l);
+  const fresh = world.player && world.intel.briefs.length && world.intel.briefs.at(-1).t > briefSeen && tab !== 'brief';
+  const tabs = [['nation', world.player ? 'State' : null], ['country', selected ? 'Country' : null], ['brief', world.player ? `Brief${fresh ? ' •' : ''}` : null], ['world', 'World'], ['news', 'News']].filter(([, l]) => l);
   if (!tabs.some(([k]) => k === tab)) tab = tabs[0][0];
   $('tabs').innerHTML = tabs.map(([k, l]) => `<button role="tab" data-tab="${k}" aria-selected="${k === tab}">${l}</button>`).join('');
 }
@@ -651,7 +712,8 @@ function renderPanel(force = false) {
   const key = `${tab}:${selected}`;
   const scroll = key === lastPanelKey ? panel.scrollTop : 0;
   const joinValue = $('joinSel')?.value;
-  panel.innerHTML = tab === 'nation' ? nationPanel() : tab === 'country' ? countryPanel(selected) : tab === 'news' ? newsPanel() : worldPanel();
+  if (tab === 'brief' && world.intel.briefs.length) briefSeen = world.intel.briefs.at(-1).t;
+  panel.innerHTML = tab === 'nation' ? nationPanel() : tab === 'country' ? countryPanel(selected) : tab === 'brief' ? briefPanel() : tab === 'news' ? newsPanel() : worldPanel();
   if (joinValue && $('joinSel')) $('joinSel').value = joinValue;
   panel.scrollTop = scroll;
   lastPanelKey = key;
@@ -769,6 +831,9 @@ function showStart() {
     cabinetPlan = null;
     cabinetNote = '';
     orderDraft = '';
+    briefIndex = 0;
+    briefProse = {};
+    briefSeen = 0;
     tab = world.player ? 'nation' : 'world';
     mode = 'relations';
     renderModes();
@@ -794,7 +859,9 @@ function setSpeed(s) {
 
 function step() {
   if (!world || councilBusy || cabinetBusy || !$('modal').hidden) return;
+  const had = world.intel.briefs.length ? world.intel.briefs.at(-1).t : 0;
   const ok = E.tick(world);
+  if (world.player && world.intel.briefs.length && world.intel.briefs.at(-1).t > had) { briefIndex = 0; if (tab !== 'brief') toast('A new intelligence brief is ready.'); }
   if (world.turn % 6 === 0) autosave();
   render();
   if (!ok || world.pending.length || world.over) return showPending();
@@ -889,6 +956,9 @@ function wire() {
     if (el.dataset.pick) return pick(el.dataset.pick);
     if (el.dataset.news) { newsFilter = el.dataset.news; return renderPanel(true); }
     if (el.dataset.ui === 'new') return showStart();
+    if (el.dataset.ui === 'briefPrev') { briefIndex++; return renderPanel(true); }
+    if (el.dataset.ui === 'briefNext') { briefIndex--; return renderPanel(true); }
+    if (el.dataset.ui === 'briefWrite') return writeBrief();
     if (el.dataset.ui === 'brief') return briefCabinet($('orderText')?.value ?? orderDraft);
     if (el.dataset.ui === 'drop') { cabinetPlan = null; return renderPanel(true); }
     if (el.dataset.ui === 'carry') {

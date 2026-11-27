@@ -5,6 +5,7 @@ import { initAI, aiForces, aiUnrest } from './airace.js';
 import { initPolitics, affinity, blocWeight } from './politics.js';
 import { initFlashpoints } from './flashpoints.js';
 import { attachFlows, stepFlows, pairTrade, flowFoodStress } from './flows.js';
+import { initIntel } from './intel.js';
 
 export const START = { y: 2026, m: 12 };
 
@@ -168,6 +169,7 @@ export function createWorld(data, { seed = 1, player = null } = {}) {
   initAI(world, res, mine);
   initFlashpoints(world, pol);
   stepFlows(world); // who is already short of what on day one
+  initIntel(world);
   for (const id of world.ids) world.C[id].forces = forceTarget(world.C[id]);
 
   // Start every country in equilibrium: whatever the formulas say on day one, the offsets

@@ -9,7 +9,7 @@ import { GOALS } from './wars.js';
 import { COMMODITIES } from './markets.js';
 import { briefing } from './agents.js';
 
-const TARGETED = ['improve', 'aid', 'trade', 'alliance', 'denounce', 'sanction', 'lift', 'destabilize', 'war', 'chipban', 'chiplift', 'release'];
+const TARGETED = ['improve', 'aid', 'trade', 'alliance', 'denounce', 'sanction', 'lift', 'destabilize', 'war', 'chipban', 'chiplift', 'release', 'spy'];
 const text = (v, n) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, n) : '');
 
 export function cabinetPrompt(world, directive, mandate = '') {
@@ -28,6 +28,7 @@ ${JSON.stringify(briefing(world, id))}
 The world: tension ${Math.round(world.global.tension)}/100; oil $${Math.round(world.global.oil)}; food index ${Math.round(world.markets.food)}, minerals ${Math.round(world.markets.minerals)}, chips ${Math.round(world.markets.chips)} (100 is normal); AI frontier ${Math.round(world.ai.frontier)}/100.
 Wars: ${wars}
 Hottest flashpoints (tension): ${hot}
+Recent secret intelligence: ${(world.intel?.reports ?? []).slice(-5).map((r) => `${r.text} (${r.conf.toLowerCase()} confidence)`).join(' ') || 'none'}
 Blocs: ${blocs}
 
 Moves you can order, with their cost in influence (you have ${Math.floor(c.influence)}, and earn a few points a month):
@@ -36,7 +37,7 @@ Moves you can order, with their cost in influence (you have ${Math.floor(c.influ
 - {"type":"join","alliance":BLOC_ID} ${COST.join} · {"type":"leave","alliance":BLOC_ID} ${COST.leave}
 - {"type":"arm","target":ISO of a country leading one side of a war} ${COST.arm} · {"type":"war","target":ISO,"goal":"reparations"|"regime"|"subjugate"} ${COST.war} · {"type":"peace","target":ISO of the enemy leader,"terms":"white"|"demand"|"concede"}
 - {"type":"restrict","commodity":"food"|"minerals"|"chips"} ${COST.restrict} (only if you are a major supplier) · {"type":"unrestrict","commodity":...} · {"type":"chipban","target":ISO} ${COST.chipban} (only with real chip or tool production) · {"type":"chiplift","target":ISO}
-- {"type":"aipush"} ${COST.aipush} plus 0.5% of GDP · {"type":"nuke"} ${COST.nuke} (secret weapons programme, about four years)
+- {"type":"spy","target":ISO} ${COST.spy} (build or reinforce a spy network there; reports follow over months) · {"type":"aipush"} ${COST.aipush} plus 0.5% of GDP · {"type":"nuke"} ${COST.nuke} (secret weapons programme, about four years)
 - budget: change military, social or investment spending by up to 2 points of GDP each
 
 Reply with JSON only:

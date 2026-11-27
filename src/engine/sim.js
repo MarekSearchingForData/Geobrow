@@ -13,6 +13,7 @@ import { stepAI, aiGrowth, rollAIEvents } from './airace.js';
 import { stepPolitics } from './politics.js';
 import { stepFlashpoints } from './flashpoints.js';
 import { stepFlows, flowGrowth } from './flows.js';
+import { stepIntel, recordNote } from './intel.js';
 
 function stepGlobal(world) {
   const g = world.global;
@@ -158,10 +159,18 @@ export function tick(world) {
   if (!world.over) rollMarketEvents(world);
   if (!world.over) rollAIEvents(world);
   if (!world.over) runAI(world);
+  if (!world.over) stepIntel(world);
   decayMemory(world);
   recomputeOpinions(world);
   recordPlayer(world);
   if (world.date.m === 1) {
+    // Budgets are public: a big shift in arms spending is news.
+    for (const id of world.ids) {
+      const c = world.C[id];
+      const was = c.milLast ?? c.budget.mil;
+      if (Math.abs(c.budget.mil - was) >= 0.4) recordNote(world, id, `${c.budget.mil > was ? 'raised' : 'cut'} military spending from ${was.toFixed(1)}% to ${c.budget.mil.toFixed(1)}% of GDP`);
+      c.milLast = c.budget.mil;
+    }
     snapshotYear(world);
     const top = world.history.years.at(-1).top;
     log(world, 'global', `${world.date.y} opens. Leading powers: ${top.slice(0, 3).map(([id]) => world.C[id].name).join(', ')}. World tension ${Math.round(world.global.tension)}.`, [], false);

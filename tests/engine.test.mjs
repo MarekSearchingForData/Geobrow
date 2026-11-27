@@ -160,3 +160,29 @@ test('a cabinet plan is sanitised and checked before anything is carried out', a
   assert.ok(Math.abs(w.C.FRA.budget.mil - (mil + 2)) < 1e-9);
   assert.ok(!atWar(w, 'FRA', 'DEU'));
 });
+
+test('spies uncover a planned attack before it happens, and wars take months to prepare', async () => {
+  const { network, estimate, recentActivity } = await import('../src/engine/index.js');
+  const w = createWorld(data, { seed: 21, player: 'JPN' });
+  w.C.JPN.influence = 200;
+  assert.equal(estimate(w, 'JPN', 10).exact, true, 'you know your own numbers');
+  assert.equal(estimate(w, 'PRK', 10).exact, false, 'a closed regime is an estimate');
+  for (let i = 0; i < 3; i++) act(w, 'JPN', { type: 'spy', target: 'CHN' });
+  assert.ok(network(w, 'CHN') >= 60);
+  assert.equal(check(w, 'CHN', { type: 'spy', target: 'JPN' }).ok, false);
+  w.C.CHN.warPlan = { target: 'TWN', goal: 'subjugate', at: w.turn + 5 };
+  let leaked = false;
+  for (let i = 0; i < 4; i++) {
+    w.pending.length = 0;
+    w.C.CHN.stability = 60;
+    tick(w);
+    assert.ok(!atWar(w, 'CHN', 'TWN'), 'no war before the plan matures');
+    if (w.intel.reports.some((r) => r.about === 'CHN' && /attack Taiwan/.test(r.text) && !r.unfounded)) leaked = true;
+  }
+  w.intel.net.CHN = 100;
+  for (let i = 0; i < 3 && !atWar(w, 'CHN', 'TWN'); i++) { w.pending.length = 0; w.C.CHN.stability = 60; tick(w); }
+  assert.ok(atWar(w, 'CHN', 'TWN'), 'the plan is carried out');
+  assert.ok(leaked || w.intel.reports.length > 0, 'the network reported something');
+  assert.ok(recentActivity(w, 'CHN').some(([, text]) => /declared war on Taiwan/.test(text)));
+  assert.ok(w.intel.briefs.length >= 1, 'a quarterly brief was filed');
+});

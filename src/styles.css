@@ -162,6 +162,13 @@ button { cursor: pointer; }
 #feed li.k-war span { border-left: 2px solid var(--foe); padding-left: 6px; }
 #feed li.k-global span { border-left: 2px solid var(--seq-hi); padding-left: 6px; }
 #feed li.k-voice span, .news li.k-voice { font-style: italic; font-weight: 400; }
+#feed li.k-intel span { border-left: 2px solid var(--camp-3); padding-left: 6px; }
+ul.brief { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+#legend .key { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); }
+#legend .key .dot { width: 9px; height: 9px; border-radius: 50%; margin: 0 2px 0 8px; }
+#legend .key .dot.war { background: var(--foe); }
+#legend .key .dot.civ { background: var(--warn); width: 7px; height: 7px; }
+#legend .key .dot.ring { background: none; border: 2px solid var(--warn); }
 textarea { width: 100%; background: var(--raised); border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; font: inherit; color: inherit; resize: vertical; }
 .plan { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 4px; background: var(--raised); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
 .plan p { margin: 0; }

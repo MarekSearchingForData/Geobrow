@@ -15,6 +15,7 @@ export { computeAccess, chipLeverage, frontier } from './airace.js';
 export { FAMILIES, describe, grievance, isDemocracy, holdsElections } from './politics.js';
 export { flashpointBetween } from './flashpoints.js';
 export { cabinetPrompt, reviewPlan, executePlan } from './cabinet.js';
+export { network, knowledge, openness, estimate, confidence, recentActivity, reportsOn, briefPrompt, composeBrief } from './intel.js';
 export { FLOW_GROUPS, flowLinks, tradeProfile, routeOf, pairTrade } from './flows.js';
 
 // Answer a queued decision (event choice, call to arms, peace offer).

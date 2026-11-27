@@ -55,7 +55,7 @@ export function stepFlashpoints(world) {
       const jump = 4 + Math.abs(randNorm(world)) * 6;
       f.offset += jump;
       shiftOpinion(world, a, b, -4);
-      world.global.tension = clamp(world.global.tension + jump / 6, 0, 100);
+      world.global.tension = clamp(world.global.tension + jump / 25, 0, 100); // one local incident barely moves the world
       const involved = a === world.player || b === world.player;
       if (f.tension > 55 || involved) log(world, 'war', incidentText(world, f, a, b), [a, b], f.tension + jump > 80 || involved);
     } else if (f.tension > 45 && chance(world, 0.006)) {

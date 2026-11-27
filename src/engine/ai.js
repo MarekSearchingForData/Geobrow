@@ -8,6 +8,7 @@ import { act, check, allianceScore, COST } from './actions.js';
 import { warOdds, nuclearUmbrella } from './wars.js';
 import { crisisFactor } from './flashpoints.js';
 import { pairTrade } from './flows.js';
+import { recordNote } from './intel.js';
 
 function budget(world, c) {
   const b = c.budget;
@@ -31,6 +32,18 @@ function budget(world, c) {
 }
 
 function considerWar(world, c) {
+  // A decision for war takes months to carry out: mobilisation, positioning, pretext. The plan can
+  // leak to a spy network, and it is called off if the moment passes.
+  if (c.warPlan) {
+    const { target, goal, at } = c.warPlan;
+    const off = c.overlord || warsOf(world, c.id).length || c.stability < 35 || atWar(world, c.id, target) || allied(world, c.id, target) || opinion(world, c.id, target) > -25;
+    if (off) { c.warPlan = null; return false; }
+    if (world.turn < at) return true;
+    c.warPlan = null;
+    c.influence = Math.max(c.influence, COST.war); // a government set on war finds the political capital
+    if (check(world, c.id, { type: 'war', target, goal }).ok) act(world, c.id, { type: 'war', target, goal });
+    return true;
+  }
   if (c.overlord || warsOf(world, c.id).length || c.stability < 40 || c.weariness > 8) return false;
   for (const [a, target, goal] of world.claims) {
     if (a !== c.id) continue;
@@ -44,11 +57,14 @@ function considerWar(world, c) {
     // Wars grow out of crises: a hot flashpoint and a nationalist government make the leap likelier.
     const p = 0.02 * c.aggression * (0.7 + c.pol.nationalism / 170) * crisisFactor(world, a, target) * clamp((odds - 0.55) * 4, 0, 1) * deterred * (1 + world.global.tension / 100);
     if (!chance(world, p)) continue;
-    c.influence = Math.max(c.influence, COST.war); // a government set on war finds the political capital
-    if (check(world, a, { type: 'war', target, goal: goal ?? 'reparations' }).ok) {
-      act(world, a, { type: 'war', target, goal: goal ?? 'reparations' });
-      return true;
+    if (!check(world, a, { type: 'war', target, goal: goal ?? 'reparations' }).reason?.startsWith('Needs') && !check(world, a, { type: 'war', target, goal: goal ?? 'reparations' }).ok) continue;
+    c.warPlan = { target, goal: goal ?? 'reparations', at: world.turn + 2 + Math.floor(rand(world) * 4) };
+    // Half the time the build-up is too big to hide.
+    if (chance(world, 0.5)) {
+      recordNote(world, a, `is massing troops and equipment near ${T.name}`);
+      if (target === world.player || T.gdp > 5e11 || c.gdp > 1e12) log(world, 'war', `Satellite images show ${c.name} massing troops and equipment near ${T.name}.`, [a, target], true);
     }
+    return true;
   }
   return false;
 }

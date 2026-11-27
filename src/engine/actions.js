@@ -9,11 +9,12 @@ import {
 import { declareWar, endWar, joinWar, GOALS, warOdds, nuclearUmbrella } from './wars.js';
 import { COMMODITIES, supplyShare } from './markets.js';
 import { chipLeverage } from './airace.js';
+import { recordActivity, network } from './intel.js';
 
 export const COST = {
   improve: 8, denounce: 5, trade: 12, aid: 6, alliance: 25, join: 25, leave: 10, sanction: 10, lift: 3,
   destabilize: 20, arm: 10, war: 30, nuke: 30, peace: 0, budget: 0, release: 5,
-  restrict: 10, unrestrict: 2, chipban: 12, chiplift: 3, aipush: 15,
+  restrict: 10, unrestrict: 2, chipban: 12, chiplift: 3, aipush: 15, spy: 12,
 };
 
 export const LABEL = {
@@ -21,7 +22,7 @@ export const LABEL = {
   alliance: 'Propose defence pact', join: 'Apply to join', leave: 'Leave', sanction: 'Impose sanctions',
   lift: 'Lift sanctions', destabilize: 'Back the opposition', arm: 'Send weapons', war: 'Declare war',
   nuke: 'Start weapons programme', peace: 'Offer peace', release: 'Release client',
-  restrict: 'Restrict exports', unrestrict: 'Reopen exports', chipban: 'Impose chip controls', chiplift: 'Lift chip controls', aipush: 'National AI programme',
+  restrict: 'Restrict exports', unrestrict: 'Reopen exports', chipban: 'Impose chip controls', chiplift: 'Lift chip controls', aipush: 'National AI programme', spy: 'Build spy network',
 };
 
 const no = (reason) => ({ ok: false, reason });
@@ -157,6 +158,10 @@ export function check(world, actor, action) {
     case 'aipush':
       if (A.mods.some((m) => m.key === 'aipush')) return no('A programme is already running');
       return yes({ cost, money: A.gdp * 0.005 });
+    case 'spy':
+      if (actor !== world.player) return no('Only your own service reports to you');
+      if (network(world, target) >= 95) return no('The network is at full strength');
+      return yes({ cost, level: network(world, target) });
     case 'budget':
       return yes({ cost });
     default:
@@ -184,6 +189,7 @@ export function act(world, actor, action) {
   const involvesPlayer = isPlayer || target === world.player;
   const big = (c) => c && c.gdp > 1.5e12;
   const note = (kind, text, ids, major = false) => log(world, kind, text, ids, major || involvesPlayer);
+  recordActivity(world, actor, action);
 
   switch (type) {
     case 'improve': {
@@ -328,6 +334,18 @@ export function act(world, actor, action) {
       A.chipSelf = clamp((A.chipSelf ?? 0) + 0.04, 0, 0.6);
       if (isPlayer) note('event', `${A.name} launches a national programme for AI compute, talent and chip-making.`, [actor]);
       return yes({ text: 'Programme launched: data centres, scholarships and fab subsidies.' });
+    case 'spy': {
+      const level = Math.min(100, network(world, target) + 30);
+      world.intel.net[target] = level;
+      // Recruiting is the riskiest moment.
+      if (chance(world, 0.06 + (100 - T.democracy) / 1000)) {
+        world.intel.net[target] = Math.max(0, level - 20);
+        shiftOpinion(world, actor, target, -8);
+        note('diplo', `${T.name} catches one of your recruiters and lodges a protest.`, [actor, target]);
+        return yes({ text: `A recruiter was caught. The network in ${T.name} is weaker than planned.` });
+      }
+      return yes({ text: `Network in ${T.name} now at ${Math.round(level)}. Reports will follow as sources produce.` });
+    }
     case 'budget': {
       const b = action.budget;
       A.budget.mil = clamp(b.mil ?? A.budget.mil, 0.2, 30);
