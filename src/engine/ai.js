@@ -54,13 +54,15 @@ function diplomacy(world, c) {
   const others = world.ids.filter((o) => o !== c.id);
   const big = c.gdp > 1e12;
   const roll = rand(world);
+  // A yearly plan from a language-model government (see agents.js) steers whom to court and whom to isolate.
+  const focus = c.focus && c.focus.until > world.turn ? c.focus : { court: [], pressure: [] };
 
   if (roll < 0.3) {
     // Court a useful partner: someone lukewarm-to-friendly, weighted toward neighbours and big economies.
     const t = weightedPick(world, others, (o) => {
       const op = opinion(world, c.id, o);
       if (op < -10 || op > 70 || atWar(world, c.id, o)) return 0;
-      return (isNeighbor(world, c.id, o) ? 3 : 1) * Math.sqrt(world.C[o].gdp / 1e11);
+      return (isNeighbor(world, c.id, o) ? 3 : 1) * Math.sqrt(world.C[o].gdp / 1e11) * (focus.court.includes(o) ? 8 : 1);
     });
     if (t) act(world, c.id, { type: 'improve', target: t });
   } else if (roll < 0.36) {
@@ -71,8 +73,9 @@ function diplomacy(world, c) {
     // Punish aggressors and rivals.
     const t = weightedPick(world, others, (o) => {
       const op = opinion(world, c.id, o);
-      if (op > -45 || allied(world, c.id, o) || sanctionOn(world, c.id, o) >= 2) return 0;
-      return (world.C[o].infamy + 10) * (o === world.player ? 1.5 : 1);
+      const marked = focus.pressure.includes(o);
+      if (op > (marked ? 0 : -45) || allied(world, c.id, o) || sanctionOn(world, c.id, o) >= 2) return 0;
+      return (world.C[o].infamy + 10) * (o === world.player ? 1.5 : 1) * (marked ? 8 : 1);
     });
     if (t && big) act(world, c.id, { type: 'sanction', target: t, sev: world.C[t].infamy > 50 ? 3 : 2 });
     else if (t) act(world, c.id, { type: 'denounce', target: t });

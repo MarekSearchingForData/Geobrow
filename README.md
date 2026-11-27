@@ -36,7 +36,15 @@ One tick is one month. `docs/MODEL.md` has the formulas; in outline:
 - **Relations.** Each pair of governments has an opinion from shared blocs, regime similarity, history, sanctions, trade, wars and reputation, plus a fading memory of recent acts.
 - **War.** Strength is spending, technology and manpower, discounted by distance. Allies answer defence pacts, friends send weapons, and the front moves monthly. Nuclear-armed states facing defeat may escalate; AI attackers stop short of that line.
 - **Events.** About thirty event types (coups, debt crises, pandemics, oil shocks, border clashes, elections, breakthroughs) fire from conditions in the simulation. Some ask you to decide.
-- **AI.** Every other government sets its budget, courts partners, sanctions rivals, signs pacts and occasionally goes to war over the claims listed in the seed file.
+- **AI.** Every other government (unless Claude-run, below) sets its budget, courts partners, sanctions rivals, signs pacts and occasionally goes to war over the claims listed in the seed file.
+
+## Claude-run governments
+
+Optionally, a language model sets the yearly strategy of the leading governments. Each January the game sends one request per region (seven desks, up to five governments each) with a briefing on those countries: their figures, friends, rivals, wars, claims and the year's headlines. The reply gives each government a public stance, a posture, whom to court or isolate, small budget changes and a few moves. The built-in AI then carries the plan out month by month.
+
+The reply is treated as untrusted input (`src/engine/agents.js`): only governments on that desk are accepted, every move goes through the same `check()` the player faces, numbers are clamped, and a war the general staff expects to lose is refused. Runs with this switched on are not reproducible from the seed.
+
+It is driven from the browser through the "ask Claude" capability of Claude artifacts (`src/ui/council.js`), so it works when the game is opened as an artifact and uses the viewer's own Claude usage. A self-hosted copy has no such capability and falls back to the built-in AI; `deskPrompt()` and `applyDeskReply()` are plain functions, so a small server with an API key could drive them instead.
 
 You lose office through election defeat (democracies), coup, revolution, civil war or conquest. There is no win screen; the power ranking is the scoreboard.
 

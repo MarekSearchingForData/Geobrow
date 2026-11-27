@@ -147,6 +147,9 @@ button { cursor: pointer; }
 #feed li.major { font-weight: 600; }
 #feed li.k-war span { border-left: 2px solid var(--foe); padding-left: 6px; }
 #feed li.k-global span { border-left: 2px solid var(--seq-hi); padding-left: 6px; }
+#feed li.k-voice span, .news li.k-voice { font-style: italic; font-weight: 400; }
+#council { right: 10px; top: 10px; padding: 8px 12px; font-size: 12.5px; width: min(280px, calc(100% - 20px)); display: flex; flex-direction: column; gap: 5px; }
+#council .meter > i { background: var(--accent); }
 #feed.closed ol { display: none; }
 #tip { pointer-events: none; padding: 5px 9px; font-size: 12px; white-space: nowrap; z-index: 5; }
 

@@ -76,3 +76,30 @@ test('attacking a treaty ally calls the player to arms', () => {
   decide(w, i, 0);
   assert.ok(atWar(w, 'POL', 'RUS'));
 });
+
+test('a language-model plan is applied through the normal rules and bad input is ignored', async () => {
+  const { applyDeskReply, deskRoster, deskPrompt } = await import('../src/engine/index.js');
+  const w = createWorld(data, { seed: 4, player: 'FRA' });
+  const desks = deskRoster(w);
+  assert.ok(desks.every((d) => !d.ids.includes('FRA')), 'the player is never on a desk');
+  const desk = desks.find((d) => d.ids.includes('CHN'));
+  assert.ok(deskPrompt(w, desk).includes('"id":"CHN"'));
+  w.C.CHN.influence = 100;
+  const before = opinion(w, 'CHN', 'BRA');
+  const mil = w.C.CHN.budget.mil;
+  const n = applyDeskReply(w, desk, {
+    plans: [
+      { id: 'CHN', stance: '  We seek   partners, not blocs. <b>x</b> '.padEnd(400, '!'), posture: 'hawkish', budget: { mil: 9, social: 'x' }, court: ['BRA', 'NOPE', 42], pressure: ['JPN'],
+        moves: [{ type: 'improve', target: 'BRA' }, { type: 'war', target: 'USA' }, { type: 'nuke_everyone', target: 'USA' }, { type: 'aid', target: 'ZZZ' }] },
+      { id: 'USA', posture: 'hawkish', moves: [{ type: 'war', target: 'CHN' }] },
+      'garbage',
+    ],
+  });
+  assert.equal(n, 1, 'only governments on this desk are accepted');
+  assert.ok(opinion(w, 'CHN', 'BRA') > before);
+  assert.ok(Math.abs(w.C.CHN.budget.mil - (mil + 1)) < 1e-9, 'budget changes are clamped to one point');
+  assert.deepEqual(w.C.CHN.focus.court, ['BRA']);
+  assert.ok(w.C.CHN.aggression > w.C.CHN.aggr0);
+  assert.ok(w.log.at(-1).text.length < 230);
+  for (const id of w.ids) assert.ok(Number.isFinite(w.C[id].budget.social));
+});

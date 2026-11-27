@@ -8,6 +8,7 @@ export { tick } from './sim.js';
 export { act, check, COST, LABEL, allianceScore, peaceAccept } from './actions.js';
 export { GOALS, warOdds, sideStrength, nuclearUmbrella, projection } from './wars.js';
 export { clamp, dateLabel, fmtMoney, pairKey } from './util.js';
+export { DESKS, deskRoster, deskPrompt, briefing, applyPlan, applyDeskReply } from './agents.js';
 
 // Answer a queued decision (event choice, call to arms, peace offer).
 export function decide(world, index, option) {

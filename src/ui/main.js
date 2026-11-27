@@ -4,6 +4,7 @@ import { select } from 'd3-selection';
 import { zoom } from 'd3-zoom';
 import { feature } from 'topojson-client';
 import * as E from '../engine/index.js';
+import * as Council from './council.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
@@ -30,6 +31,8 @@ let centroidXY = {};
 let projection;
 let markerLayer;
 let lastPanelKey = '';
+let councilBusy = false;
+let councilNote = '';
 
 // ---------- formatting ----------
 const money = E.fmtMoney;
@@ -370,14 +373,27 @@ function worldPanel() {
     </tbody></table></div>
     <div><h3 class="lbl">Wars</h3><div class="list" style="gap:8px">${world.wars.map(warCard).join('') || '<span class="sub">No interstate wars. Enjoy it.</span>'}</div></div>
     <div><h3 class="lbl">Blocs</h3><div class="list">${world.alliances.filter((a) => !a.bilateral).map((a) => `<div class="row"><span>${esc(a.name)}</span><span class="sub">${a.defense ? 'defence' : a.econ ? 'economic' : 'forum'} · ${a.members.length} members</span></div>`).join('')}</div></div>
+    ${councilBlock()}
     ${world.player ? '' : '<div class="inline"><button class="ghost" data-ui="new">New game</button></div>'}`;
+}
+
+function councilBlock() {
+  if (!Council.available()) return '<div><h3 class="lbl">Claude-run governments</h3><div class="sub">Not available in this copy of the game. When it is opened as a Claude artifact, Claude can set the yearly strategy of the leading governments in each region; here they all use the built-in AI.</div></div>';
+  const cfg = world.council ?? { on: false, tier: 'quick' };
+  const n = E.deskRoster(world).reduce((s, d) => s + d.ids.length, 0);
+  return `<div><h3 class="lbl">Claude-run governments</h3>
+    <div class="sub" style="margin-bottom:6px">Each January Claude sets the strategy of the ${n} leading governments, in ${E.DESKS.length} regional requests: a public stance, a posture, whom to court or isolate, and a few moves. The built-in AI carries the plans out. This uses your Claude usage, and the clock pauses while they deliberate.</div>
+    <div class="inline"><button class="${cfg.on ? 'primary' : 'ghost'}" data-ui="council">${cfg.on ? 'On: turn off' : 'Turn on'}</button>
+      <select id="councilTier" aria-label="How hard Claude thinks"><option value="quick" ${cfg.tier !== 'default' ? 'selected' : ''}>Quick (seconds)</option><option value="default" ${cfg.tier === 'default' ? 'selected' : ''}>Deliberate (up to a minute a desk)</option></select>
+      ${cfg.on ? `<button class="ghost" data-ui="convene" ${councilBusy ? 'disabled' : ''}>Convene now</button>` : ''}</div>
+    ${councilNote ? `<div class="sub" style="margin-top:6px">${esc(councilNote)}</div>` : ''}</div>`;
 }
 
 function newsPanel() {
   const filters = [['major', 'Headlines'], ['mine', 'About you'], ['all', 'Everything']].filter(([k]) => k !== 'mine' || world.player);
   const items = world.log.filter((l) => (newsFilter === 'all' ? true : newsFilter === 'mine' ? l.ids.includes(world.player) : l.major)).slice(-150).reverse();
   return `<div class="inline">${filters.map(([k, label]) => `<button class="ghost" data-news="${k}" aria-pressed="${k === newsFilter}" style="${k === newsFilter ? 'border-color:var(--accent);color:var(--accent)' : ''}">${label}</button>`).join('')}</div>
-    <ol class="news">${items.map((l) => `<li class="${l.major ? 'major' : ''}"><time>${l.date}</time>${esc(l.text)}</li>`).join('') || '<li class="sub">Nothing yet. Press play.</li>'}</ol>`;
+    <ol class="news">${items.map((l) => `<li class="k-${l.kind}${l.major ? ' major' : ''}"><time>${l.date}</time>${esc(l.text)}</li>`).join('') || '<li class="sub">Nothing yet. Press play.</li>'}</ol>`;
 }
 
 function renderTabs() {
@@ -533,11 +549,41 @@ function setSpeed(s) {
 }
 
 function step() {
-  if (!world || !$('modal').hidden) return;
+  if (!world || councilBusy || !$('modal').hidden) return;
   const ok = E.tick(world);
   if (world.turn % 6 === 0) autosave();
   render();
-  if (!ok || world.pending.length || world.over) showPending();
+  if (!ok || world.pending.length || world.over) return showPending();
+  // Language-model governments set their plans each January; the clock holds while they deliberate.
+  if (world.council?.on && world.date.m === 1 && Council.available()) runCouncil();
+}
+
+async function runCouncil() {
+  if (councilBusy || !world || world.over) return;
+  councilBusy = true;
+  const box = $('council');
+  const show = (done, total, label) => {
+    box.hidden = false;
+    box.innerHTML = `<span class="lbl">Governments deliberating</span><div class="meter"><i style="width:${(done / total) * 100}%"></i></div><span class="sub">${done} of ${total} regional desks${label ? ` · ${esc(label)} in` : ''}</span>`;
+  };
+  show(0, E.DESKS.length, '');
+  const forWorld = world;
+  let res = { applied: 0, failed: 0, total: 0, stop: null };
+  try {
+    res = await Council.convene(world, { tier: world.council.tier ?? 'quick', onProgress: show });
+  } catch {
+    res.failed = 1;
+  }
+  box.hidden = true;
+  councilBusy = false;
+  if (world !== forWorld) return; // a new game started while the desks were out
+  councilNote = `${E.dateLabel(world.date)}: ${res.applied} of ${res.total} governments set a plan${res.failed ? `, ${res.failed} desk${res.failed > 1 ? 's' : ''} failed` : ''}.`;
+  if (res.stop) {
+    world.council.on = false;
+    toast(res.stop);
+  } else toast(`${res.applied} governments set their strategy for ${world.date.y}.`);
+  autosave();
+  render(true);
 }
 
 function renderModes() {
@@ -577,13 +623,24 @@ function wire() {
     $('bv_def').textContent = `${def.toFixed(1)}%`;
     $('bv_def').style.color = `var(--${def > 4 ? 'foe' : 'ink'})`;
   });
-  $('panel').addEventListener('change', (ev) => { if (ev.target.dataset.budget) { ev.target.blur(); autosave(); } });
+  $('panel').addEventListener('change', (ev) => {
+    if (ev.target.dataset.budget) { ev.target.blur(); autosave(); }
+    if (ev.target.id === 'councilTier') { world.council = { on: !!world.council?.on, tier: ev.target.value }; ev.target.blur(); autosave(); }
+  });
   $('panel').addEventListener('click', (ev) => {
     const el = ev.target.closest('[data-pick],[data-act],[data-news],[data-ui]');
     if (!el || el.disabled) return;
     if (el.dataset.pick) return pick(el.dataset.pick);
     if (el.dataset.news) { newsFilter = el.dataset.news; return renderPanel(true); }
     if (el.dataset.ui === 'new') return showStart();
+    if (el.dataset.ui === 'council') {
+      world.council = { on: !world.council?.on, tier: $('councilTier')?.value ?? 'quick' };
+      autosave();
+      render(true);
+      if (world.council.on) runCouncil();
+      return;
+    }
+    if (el.dataset.ui === 'convene') return runCouncil();
     const d = el.dataset;
     if (d.act === 'war') return confirmWar(d.target);
     const action = { type: d.act, target: d.target, sev: d.sev ? Number(d.sev) : undefined, war: d.war ? Number(d.war) : undefined, side: d.side, terms: d.terms, alliance: d.alliance ?? (d.act === 'join' ? $('joinSel')?.value : undefined) };
@@ -605,6 +662,7 @@ async function start(hot = {}) {
   drawMap();
   renderModes();
   wire();
+  Council.init().then(() => world && renderPanel());
   window.claude?.hot?.snapshot?.(() => ({ save: world ? E.save(world) : null, selected, tab, mode }));
   if (hot.save) {
     try {
