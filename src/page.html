@@ -11,15 +11,15 @@
     <div id="popover" class="overlay" hidden></div>
   </section>
   <header id="top">
-    <div class="brand">Meridian</div>
+    <div class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><ellipse cx="12" cy="12" rx="4.2" ry="10"></ellipse><path d="M2 12h20M4.2 6.5h15.6M4.2 17.5h15.6"></path></svg><span>Meridian</span></div>
     <div class="clock">
       <div class="when"><span id="date">1 Dec 2026</span><div id="monthbar" role="progressbar" aria-label="Progress through the month" aria-valuemin="0" aria-valuemax="100"><i></i></div></div>
       <div class="speed" role="group" aria-label="Game speed">
-        <button id="sp0" data-speed="0" aria-pressed="true" title="Pause (space)">❚❚</button>
-        <button id="sp1" data-speed="1" aria-pressed="false" title="One day a second (1)">▶</button>
-        <button id="sp2" data-speed="2" aria-pressed="false" title="One week a second (2)">▶▶</button>
-        <button id="sp3" data-speed="3" aria-pressed="false" title="One month a second (3)">▶▶▶</button>
-        <button id="spSkip" data-skip="1" title="Jump to the start of next month (N)">⏭</button>
+        <button id="sp0" data-speed="0" aria-pressed="true" title="Pause (space)" aria-label="Pause"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3" width="3.2" height="10" rx="0.8"></rect><rect x="9.3" y="3" width="3.2" height="10" rx="0.8"></rect></svg></button>
+        <button id="sp1" data-speed="1" aria-pressed="false" title="One day a second (1)" aria-label="One day a second"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 2.8v10.4L13 8z"></path></svg></button>
+        <button id="sp2" data-speed="2" aria-pressed="false" title="One week a second (2)" aria-label="One week a second"><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2.5 3v10l7-5zM10.5 3v10l7-5z"></path></svg></button>
+        <button id="sp3" data-speed="3" aria-pressed="false" title="One month a second (3)" aria-label="One month a second"><svg viewBox="0 0 26 16" aria-hidden="true"><path d="M1.5 3v10l7-5zM9.5 3v10l7-5zM17.5 3v10l7-5z"></path></svg></button>
+        <button id="spSkip" data-skip="1" title="Jump to the start of next month (N)" aria-label="Next month"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3v10l7.5-5z"></path><rect x="11" y="3" width="2.4" height="10" rx="0.8"></rect></svg></button>
       </div>
     </div>
     <nav id="sections" aria-label="Sections"></nav>

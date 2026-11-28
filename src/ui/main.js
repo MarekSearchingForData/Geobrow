@@ -1,5 +1,5 @@
 // Browser front end: map, panels, clock. All game rules live in src/engine.
-import { geoNaturalEarth1, geoPath } from 'd3-geo';
+import { geoNaturalEarth1, geoPath, geoGraticule10 } from 'd3-geo';
 import { select } from 'd3-selection';
 import { zoom } from 'd3-zoom';
 import { feature } from 'topojson-client';
@@ -96,11 +96,15 @@ function drawMap() {
   const feats = feature(data.geo.topo, data.geo.topo.objects.countries).features;
   // The map fills the screen. Leave room for the top bar, the layer rail and the ticker;
   // the country drawer slides over the map's right edge.
-  const extent = wide ? [[156, 70], [W - 14, H - 58]] : [[4, 196], [W - 4, Math.max(300, H * 0.47)]];
+  const extent = wide ? [[156, 70], [W - 14, H - 58]] : [[4, 256], [W - 4, Math.max(400, H * 0.52)]];
   projection = geoNaturalEarth1().fitExtent(extent, { type: 'FeatureCollection', features: feats });
   const path = geoPath(projection);
+  svg.append('defs').html('<radialGradient id="oceanGrad" cx="50%" cy="42%" r="75%"><stop offset="0" style="stop-color:var(--ocean-a)"></stop><stop offset="1" style="stop-color:var(--ocean-b)"></stop></radialGradient>');
   const root = svg.append('g');
-  paths = root.append('g').selectAll('path').data(feats).join('path')
+  // The globe itself: an ocean with a faint graticule, so the land sits on something.
+  root.append('path').datum({ type: 'Sphere' }).attr('class', 'sphere').attr('d', path);
+  root.append('path').datum(geoGraticule10()).attr('class', 'grat').attr('d', path);
+  paths = root.append('g').attr('class', 'land').selectAll('path').data(feats).join('path')
     .attr('d', path)
     .attr('class', 'c nodata')
     .on('click', (ev, f) => onCountryClick(f.properties.id))
@@ -1311,9 +1315,9 @@ function showStart() {
   let choice = 'FRA';
   const all = [...data.countries].filter((c) => data.geo.centroids[c.id]).sort((a, b) => a.name.localeCompare(b.name));
   const byId = Object.fromEntries(data.countries.map((c) => [c.id, c]));
-  const draw = () => `<div class="card wide"><div><h1>Meridian</h1><p class="sub">The world as it stands in late 2026, then whatever you make of it.</p></div>
+  const draw = () => `<div class="card wide start"><div class="lockup"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><ellipse cx="12" cy="12" rx="4.2" ry="10"></ellipse><path d="M2 12h20M4.2 6.5h15.6M4.2 17.5h15.6"></path></svg><div><h1>Meridian</h1><p class="sub">The world as it stands in late 2026, then whatever you make of it.</p></div></div>
     <p>Every country starts from real figures: World Bank GDP, population, military spending and governance scores, today's alliances, sanctions and wars. From there the simulation runs month by month. Other governments pursue their own interests. Pick a state and try to leave it stronger than you found it.</p>
-    <div><span class="lbl">Choose your country</span><div class="picks" style="margin-top:6px">${FEATURED.filter(([id]) => byId[id]).map(([id, hint]) => `<button class="act" data-c="${id}" aria-pressed="${id === choice}"><b>${esc(byId[id].name)}</b><small>${hint}</small></button>`).join('')}</div></div>
+    <div><span class="lbl">Choose your country</span><div class="picks" style="margin-top:6px">${FEATURED.filter(([id]) => byId[id]).map(([id, hint]) => `<button class="act" data-c="${id}" aria-pressed="${id === choice}"><b>${esc(byId[id].name)}</b><small>${hint}</small><span class="pickstat num">${money(byId[id].gdp)} · ${people(byId[id].pop)}</span></button>`).join('')}</div></div>
     <div class="inline"><label for="allSel" class="sub">or any of ${all.length}:</label><select id="allSel">${all.map((c) => `<option value="${c.id}" ${c.id === choice ? 'selected' : ''}>${esc(c.name)}</option>`).join('')}</select>
       <label for="seedIn" class="sub" title="The same number replays the same history">World seed</label><input id="seedIn" type="number" min="1" max="999999" value="${$('seedIn')?.value ?? Math.floor(Math.random() * 99999) + 1}" style="width:7em"></div>
     <div><div class="inline"><label for="scenSel" class="sub">Scenario</label><select id="scenSel">${E.SCENARIOS.map((s) => `<option value="${s.id}" ${s.id === scenarioChoice ? 'selected' : ''}>${esc(s.name)}</option>`).join('')}</select></div><div class="sub" style="margin-top:4px">${esc(E.SCENARIOS.find((s) => s.id === scenarioChoice).text)}</div></div>
@@ -1435,9 +1439,9 @@ async function runCouncil() {
 }
 
 function renderModes() {
-  $('modes').innerHTML = Object.entries(MODES).map(([k, m]) => `<button data-mode="${k}" aria-pressed="${k === mode}">${m.label}</button>`).join('');
-  $('overlays').innerHTML = `<button data-forces="1" aria-pressed="${forcesOn}" title="Armies, fleets and straits. Click one of your own to give it orders.">Forces</button>` +
-    (world?.trade ? `<button data-flows="1" aria-pressed="${flowsOn}" title="Real trade flows; red means disrupted">Trade flows</button>${flowsOn ? `<select id="flowSel" aria-label="Which goods to show">${Object.entries(E.FLOW_GROUPS).map(([k, g]) => `<option value="${k}" ${k === flowGroup ? 'selected' : ''}>${g.label}</option>`).join('')}</select>` : ''}` : '');
+  $('modes').innerHTML = Object.entries(MODES).map(([k, m]) => `<button data-mode="${k}" aria-pressed="${k === mode}"><i class="sw sw-${k}"></i>${m.label}</button>`).join('');
+  $('overlays').innerHTML = `<button data-forces="1" aria-pressed="${forcesOn}" title="Armies, fleets and straits. Click one of your own to give it orders."><i class="sw sw-forces"></i>Forces</button>` +
+    (world?.trade ? `<button data-flows="1" aria-pressed="${flowsOn}" title="Real trade flows; red means disrupted"><i class="sw sw-flows"></i>Trade flows</button>${flowsOn ? `<select id="flowSel" aria-label="Which goods to show">${Object.entries(E.FLOW_GROUPS).map(([k, g]) => `<option value="${k}" ${k === flowGroup ? 'selected' : ''}>${g.label}</option>`).join('')}</select>` : ''}` : '');
 }
 
 // ---------- events ----------
@@ -1500,7 +1504,8 @@ function wire() {
     autosave();
     render(true);
   });
-  new ResizeObserver(() => $('app').style.setProperty('--top', `${$('top').offsetHeight}px`)).observe($('top'));
+  // The top bar floats; everything below it hangs from its bottom edge.
+  new ResizeObserver(() => $('app').style.setProperty('--top', `${Math.round($('top').getBoundingClientRect().bottom)}px`)).observe($('top'));
   $('panel').addEventListener('input', (ev) => {
     if (ev.target.id === 'orderText') { orderDraft = ev.target.value; return; }
     const key = ev.target.dataset.budget;
