@@ -22,6 +22,7 @@ overrides:
 | Military | strength 0.8, 1.6% of GDP |
 | AI capability | 20 of 100, compute access 94% |
 | Nationalism / economic line | 50 / 0 |
+| Religion | 68% Christian, mostly Orthodox; largest minority muslim 24%; role in the state 10; sectarian tension 11 |
 | Food | imports 94% of its cereals; vulnerability 0.18 |
 | Energy | net fuel trade 0% of GDP; produces -10% of what it uses |
 
@@ -30,8 +31,8 @@ overrides:
 **Flashpoints:** [[Aegean - Cyprus]] (25)
 
 ### Relations
-- Closest: [[Poland]] 45, [[Greece]] 42, [[Slovakia]] 42, [[Romania]] 41, [[Hungary]] 39
-- Worst: [[Turkey]] -72, [[Russia]] -63, [[Iran]] -35, [[China]] -7, [[Saudi Arabia]] -6
+- Closest: [[Greece]] 50, [[Poland]] 48, [[Romania]] 48, [[Slovakia]] 46, [[Hungary]] 42
+- Worst: [[Turkey]] -73, [[Russia]] -55, [[Iran]] -37, [[China]] -8, [[Saudi Arabia]] -7
 - Sanctions imposed on: [[Russia]], [[Iran]], [[Belarus]], [[Myanmar]], [[North Korea]]
 
 ### Trade (2023)

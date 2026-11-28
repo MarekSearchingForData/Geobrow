@@ -22,6 +22,7 @@ overrides:
 | Military | strength 0.4, 1.9% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 72 / -25 |
+| Religion | 94% Muslim, mostly Sunni; largest minority christian 6%; role in the state 5; sectarian tension 5 |
 | Food | imports 46% of its cereals; vulnerability 0.19 |
 | Energy | net fuel trade 0% of GDP |
 
@@ -30,8 +31,8 @@ overrides:
 **Neighbours:** [[Serbia]], [[Montenegro]], [[North Macedonia]], [[Albania]]
 
 ### Relations
-- Closest: [[Ukraine]] 24, [[Hungary]] 22, [[Mexico]] 21, [[Colombia]] 20, [[Slovakia]] 19
-- Worst: [[Russia]] -13, [[China]] 1, [[Saudi Arabia]] 1, [[Iran]] 1, [[New Zealand]] 1
+- Closest: [[Malaysia]] 25, [[Ukraine]] 24, [[Hungary]] 22, [[Mexico]] 21, [[Indonesia]] 21
+- Worst: [[Russia]] -13, [[Iran]] -1, [[China]] 1, [[New Zealand]] 1, [[Australia]] 2
 <!-- /generated -->
 
 ## Notes

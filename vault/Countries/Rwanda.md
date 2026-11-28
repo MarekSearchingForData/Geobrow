@@ -22,6 +22,7 @@ overrides:
 | Military | strength 0.5, 1.3% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 65 / 30 |
+| Religion | 97% Christian, mostly Catholic; role in the state 10; sectarian tension 1 |
 | Food | imports 42% of its cereals; vulnerability 0.52 |
 | Energy | net fuel trade -4.7% of GDP; produces 88% of what it uses |
 
@@ -30,8 +31,8 @@ overrides:
 **Neighbours:** [[Uganda]], [[Tanzania]], [[DR Congo]], [[Burundi]]
 
 ### Relations
-- Closest: [[Nigeria]] 19, [[Kazakhstan]] 17, [[Bangladesh]] 15, [[Morocco]] 15, [[Iraq]] 14
-- Worst: [[Norway]] -7, [[Russia]] -7, [[Ireland]] -7, [[Denmark]] -6, [[Germany]] -6
+- Closest: [[Nigeria]] 19, [[Philippines]] 18, [[Peru]] 18, [[Kazakhstan]] 17, [[Colombia]] 17
+- Worst: [[New Zealand]] -5, [[Norway]] -4, [[Russia]] -4, [[Denmark]] -3, [[Finland]] -2
 
 ### Trade (2023)
 - **Fuels:** imports $770m (from [[United Arab Emirates]] 40%, [[Saudi Arabia]] 16%, [[India]] 11%); exports $0m (to [[Uganda]] Infinity%, [[DR Congo]] NaN%, [[Iceland]] NaN%)

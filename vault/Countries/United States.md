@@ -22,6 +22,7 @@ overrides:
 | Military | strength 131.8, 3.1% of GDP, 5042 warheads |
 | AI capability | 68 of 100, compute access 94% |
 | Nationalism / economic line | 80 / 30 |
+| Religion | 64% Christian, mostly Protestant; role in the state 30; sectarian tension 8 |
 | Food | imports 5% of its cereals; vulnerability 0.03 |
 | Energy | net fuel trade 0.5% of GDP; produces 110% of what it uses |
 
@@ -38,8 +39,8 @@ overrides:
 **Neighbours:** [[Mexico]], [[Canada]]
 
 ### Relations
-- Closest: [[Japan]] 57, [[Hungary]] 55, [[Slovakia]] 55, [[Italy]] 55, [[Czechia]] 54
-- Worst: [[Iran]] -100, [[Russia]] -91, [[China]] -51, [[Brazil]] -15, [[Qatar]] -8
+- Closest: [[Hungary]] 59, [[Slovakia]] 58, [[Australia]] 58, [[Italy]] 58, [[Japan]] 56
+- Worst: [[Iran]] -100, [[Russia]] -88, [[China]] -51, [[Brazil]] -11, [[Qatar]] -10
 - Sanctions imposed on: [[China]], [[Russia]], [[Canada]], [[Brazil]], [[Iran]], [[Cuba]], [[Venezuela]], [[Belarus]], [[Myanmar]], [[North Korea]]
 - Under sanctions from: [[China]]
 

@@ -22,6 +22,7 @@ overrides:
 | Military | strength 10.9, 1.1% of GDP |
 | AI capability | 35 of 100, compute access 76% |
 | Nationalism / economic line | 45 / -30 |
+| Religion | 81% Christian, mostly Catholic; largest minority folk and traditional 5%; role in the state 15; sectarian tension 6 |
 | Food | imports 8% of its cereals; vulnerability 0.08 |
 | Energy | net fuel trade 1% of GDP; produces 111% of what it uses |
 
@@ -36,8 +37,8 @@ overrides:
 **Neighbours:** [[Venezuela]], [[Uruguay]], [[Suriname]], [[Peru]], [[Paraguay]], [[Guyana]], [[France]], [[Colombia]], [[Bolivia]], [[Argentina]]
 
 ### Relations
-- Closest: [[Argentina]] 46, [[South Africa]] 26, [[Peru]] 20, [[Colombia]] 20, [[Mexico]] 19
-- Worst: [[United States]] -15, [[Russia]] -15, [[Saudi Arabia]] -3, [[Pakistan]] -1, [[Vietnam]] 1
+- Closest: [[Argentina]] 53, [[South Africa]] 29, [[Peru]] 28, [[Colombia]] 28, [[Mexico]] 25
+- Worst: [[United States]] -11, [[Russia]] -11, [[Saudi Arabia]] -4, [[Pakistan]] -2, [[Turkey]] 1
 - Under sanctions from: [[United States]]
 - Chip controls from: [[United States]]
 

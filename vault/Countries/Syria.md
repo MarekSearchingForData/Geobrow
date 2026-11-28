@@ -22,6 +22,7 @@ overrides:
 | Military | strength 1, 4% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 55 / 30 |
+| Religion | 94% Muslim, mostly Sunni; largest minority shia 17%; role in the state 60; sectarian tension 32 |
 | Food | imports 41% of its cereals; vulnerability 0.78 |
 | Energy | net fuel trade 0.7% of GDP; produces 58% of what it uses |
 
@@ -34,8 +35,8 @@ overrides:
 **Neighbours:** [[Turkey]], [[Lebanon]], [[Jordan]], [[Israel]], [[Iraq]]
 
 ### Relations
-- Closest: [[Turkey]] 27, [[Taiwan]] 16, [[Italy]] 15, [[Chile]] 15, [[Japan]] 14
-- Worst: [[Russia]] -37, [[Iran]] -33, [[Israel]] -31, [[China]] -8, [[Vietnam]] -3
+- Closest: [[Turkey]] 40, [[Morocco]] 19, [[Malaysia]] 18, [[Indonesia]] 17, [[Kuwait]] 16
+- Worst: [[Iran]] -41, [[Russia]] -38, [[Israel]] -33, [[China]] -9, [[Vietnam]] -4
 
 ### Trade (2023)
 - **Fuels:** imports $200m (from [[Turkey]] 90%, [[Lebanon]] 1%); exports $0m (to [[Ghana]] NaN%, [[Latvia]] NaN%, [[Lebanon]] NaN%)

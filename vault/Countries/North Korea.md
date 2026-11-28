@@ -22,6 +22,7 @@ overrides:
 | Military | strength 4.8, 24% of GDP, 60 warheads |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 95 / -85 |
+| Religion | 73% unaffiliated; role in the state 0; sectarian tension 7 |
 | Food | imports 17% of its cereals; vulnerability 0.55 |
 | Energy | net fuel trade 0.1% of GDP; produces 95% of what it uses |
 
@@ -32,8 +33,8 @@ overrides:
 **Neighbours:** [[South Korea]], [[Russia]], [[China]]
 
 ### Relations
-- Closest: [[China]] 53, [[Russia]] 43, [[Vietnam]] 15, [[Iran]] 11, [[Saudi Arabia]] 10
-- Worst: [[South Korea]] -99, [[United States]] -80, [[Japan]] -79, [[Australia]] -55, [[Ireland]] -48
+- Closest: [[China]] 55, [[Russia]] 42, [[Vietnam]] 17, [[Iran]] 10, [[Saudi Arabia]] 9
+- Worst: [[South Korea]] -97, [[United States]] -81, [[Japan]] -77, [[Australia]] -55, [[Ireland]] -48
 - Under sanctions from: [[United States]], [[Germany]], [[Japan]], [[France]], [[Italy]], [[Spain]], [[South Korea]], [[Australia]], [[Netherlands]], [[Poland]], [[Belgium]], [[Ireland]] and 7 more
 
 ### Trade (2023)

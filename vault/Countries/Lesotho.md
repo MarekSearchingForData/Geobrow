@@ -22,14 +22,15 @@ overrides:
 | Military | strength 0.1, 1.6% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 54 / 0 |
+| Religion | 97% Christian, mostly Protestant; role in the state 10; sectarian tension 1 |
 | Food | imports 79% of its cereals; vulnerability 0.58 |
 | Energy | net fuel trade -11.2% of GDP |
 
 **Neighbours:** [[South Africa]]
 
 ### Relations
-- Closest: [[South Africa]] 20, [[Peru]] 18, [[Colombia]] 18, [[Hungary]] 18, [[Malaysia]] 18
-- Worst: [[Russia]] -19, [[China]] -1, [[Iran]] -1, [[Norway]] 0, [[Saudi Arabia]] 1
+- Closest: [[South Africa]] 26, [[Peru]] 22, [[Colombia]] 22, [[Hungary]] 21, [[Argentina]] 20
+- Worst: [[Russia]] -16, [[Iran]] -2, [[China]] -1, [[Saudi Arabia]] -1, [[Egypt]] 1
 
 ### Trade (2023)
 - **Fuels:** imports $290m (from [[South Africa]] 95%); exports $0m (to [[South Africa]] NaN%)

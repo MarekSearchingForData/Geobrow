@@ -22,6 +22,7 @@ overrides:
 | Military | strength 0.7, 3.7% of GDP |
 | AI capability | 19 of 100, compute access 94% |
 | Nationalism / economic line | 40 / -10 |
+| Religion | 82% Muslim, mostly Sunni; largest minority christian 7%; role in the state 80; sectarian tension 22 |
 | Food | imports 98% of its cereals; vulnerability 0.19 |
 | Energy | net fuel trade 26.1% of GDP; produces 304% of what it uses |
 
@@ -32,8 +33,8 @@ overrides:
 **Neighbours:** [[Malaysia]]
 
 ### Relations
-- Closest: [[Vietnam]] 38, [[Singapore]] 37, [[Philippines]] 37, [[Malaysia]] 36, [[Thailand]] 35
-- Worst: [[Russia]] -12, [[Norway]] -7, [[Ireland]] -6, [[United States]] -6, [[Denmark]] -6
+- Closest: [[Malaysia]] 49, [[Indonesia]] 46, [[Vietnam]] 37, [[Singapore]] 36, [[Philippines]] 34
+- Worst: [[Russia]] -14, [[Norway]] -8, [[United States]] -8, [[Ireland]] -7, [[Denmark]] -7
 
 ### Trade (2023)
 - **Fuels:** imports $4.8bn (from [[Malaysia]] 27%, [[United Arab Emirates]] 17%, [[Australia]] 10%); exports $8.8bn (to [[Australia]] 26%, [[Japan]] 21%, [[Singapore]] 20%)

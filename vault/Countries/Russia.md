@@ -22,6 +22,7 @@ overrides:
 | Military | strength 38.8, 7.5% of GDP, 5420 warheads |
 | AI capability | 19 of 100, compute access 94% |
 | Nationalism / economic line | 90 / -30 |
+| Religion | 70% Christian, mostly Orthodox; largest minority muslim 8%; role in the state 40; sectarian tension 12 |
 | Food | imports 1% of its cereals; vulnerability 0.04 |
 | Energy | net fuel trade 7% of GDP; produces 171% of what it uses |
 
@@ -38,8 +39,8 @@ overrides:
 **Neighbours:** [[Ukraine]], [[Poland]], [[Norway]], [[North Korea]], [[Mongolia]], [[Lithuania]], [[Latvia]], [[Kazakhstan]], [[Georgia]], [[Finland]], [[Estonia]], [[China]], [[Belarus]], [[Azerbaijan]]
 
 ### Relations
-- Closest: [[Kazakhstan]] 73, [[China]] 46, [[Iran]] 37, [[India]] 22, [[Egypt]] 4
-- Worst: [[Ukraine]] -100, [[United States]] -91, [[Finland]] -85, [[Poland]] -84, [[Australia]] -74
+- Closest: [[Kazakhstan]] 72, [[China]] 45, [[Iran]] 34, [[India]] 21, [[Egypt]] 3
+- Worst: [[Ukraine]] -93, [[United States]] -88, [[Finland]] -81, [[Poland]] -80, [[Australia]] -70
 - Under sanctions from: [[United States]], [[Germany]], [[Japan]], [[United Kingdom]], [[France]], [[Italy]], [[Canada]], [[Spain]], [[Australia]], [[Netherlands]], [[Switzerland]], [[Poland]] and 10 more
 
 ### Trade (2023)

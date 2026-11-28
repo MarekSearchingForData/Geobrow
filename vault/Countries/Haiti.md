@@ -22,6 +22,7 @@ overrides:
 | Military | strength 0.3, 0.3% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 40 / 0 |
+| Religion | 89% Christian, mostly Catholic; role in the state 20; sectarian tension 14 |
 | Food | imports 80% of its cereals; vulnerability 0.94 |
 | Energy | net fuel trade -1.5% of GDP |
 
@@ -32,8 +33,8 @@ overrides:
 **Neighbours:** [[Dominican Republic]]
 
 ### Relations
-- Closest: [[Qatar]] 15, [[Vietnam]] 14, [[United Arab Emirates]] 13, [[Kuwait]] 13, [[Kazakhstan]] 13
-- Worst: [[Russia]] -10, [[Norway]] -9, [[Ireland]] -8, [[United States]] -8, [[Denmark]] -8
+- Closest: [[Mexico]] 19, [[Peru]] 19, [[Colombia]] 17, [[Philippines]] 16, [[Brazil]] 15
+- Worst: [[New Zealand]] -7, [[Russia]] -6, [[Norway]] -6, [[Israel]] -6, [[Czechia]] -5
 
 ### Trade (2023)
 - **Fuels:** imports $550m (from [[United States]] 91%, [[Jamaica]] 6%, [[Dominican Republic]] 1%); exports $0m (to [[Canada]] NaN%, [[Iceland]] NaN%)

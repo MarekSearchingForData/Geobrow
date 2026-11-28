@@ -22,6 +22,7 @@ overrides:
 | Military | strength 1, 0.7% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 45 / -10 |
+| Religion | 88% Christian, mostly Catholic; role in the state 5; sectarian tension 4 |
 | Food | imports 47% of its cereals; vulnerability 0.28 |
 | Energy | net fuel trade 8.3% of GDP; produces 201% of what it uses |
 
@@ -32,8 +33,8 @@ overrides:
 **Neighbours:** [[Guyana]], [[Colombia]], [[Brazil]]
 
 ### Relations
-- Closest: [[Saudi Arabia]] 14, [[Egypt]] 14, [[China]] 13, [[Qatar]] 12, [[Iran]] 12
-- Worst: [[Norway]] -14, [[Ireland]] -13, [[Denmark]] -13, [[Germany]] -12, [[Finland]] -12
+- Closest: [[Mexico]] 15, [[Peru]] 14, [[Saudi Arabia]] 13, [[Egypt]] 13, [[China]] 13
+- Worst: [[New Zealand]] -11, [[Norway]] -11, [[Denmark]] -10, [[Israel]] -9, [[Czechia]] -9
 - Under sanctions from: [[United States]]
 
 ### Trade (2023)

@@ -22,14 +22,15 @@ overrides:
 | Military | strength 0.4, 0.9% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 54 / 0 |
+| Religion | 51% Buddhist; role in the state 10; sectarian tension 4 |
 | Food | imports 50% of its cereals; vulnerability 0.2 |
 | Energy | net fuel trade 27.8% of GDP; produces 598% of what it uses |
 
 **Neighbours:** [[Russia]], [[China]]
 
 ### Relations
-- Closest: [[Malaysia]] 22, [[Philippines]] 21, [[Argentina]] 18, [[Brazil]] 18, [[Indonesia]] 17
-- Worst: [[Russia]] -20, [[Iran]] -2, [[Saudi Arabia]] -1, [[Egypt]] 0, [[Pakistan]] 1
+- Closest: [[Malaysia]] 21, [[Philippines]] 21, [[Singapore]] 20, [[Thailand]] 19, [[Argentina]] 18
+- Worst: [[Russia]] -21, [[Iran]] -4, [[Saudi Arabia]] -2, [[Egypt]] 0, [[Pakistan]] 0
 
 ### Trade (2023)
 - **Fuels:** imports $1.9bn (from [[Russia]] 86%, [[China]] 9%); exports $8.9bn (to [[China]] 100%)

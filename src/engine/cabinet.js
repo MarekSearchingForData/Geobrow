@@ -39,6 +39,7 @@ Moves you can order, with their cost in influence (you have ${Math.floor(c.influ
 - {"type":"restrict","commodity":"food"|"minerals"|"chips"} ${COST.restrict} (only if you are a major supplier) · {"type":"unrestrict","commodity":...} · {"type":"chipban","target":ISO} ${COST.chipban} (only with real chip or tool production) · {"type":"chiplift","target":ISO}
 - {"type":"spy","target":ISO} ${COST.spy} (build or reinforce a spy network there; reports follow over months) · {"type":"aipush"} ${COST.aipush} plus 0.5% of GDP · {"type":"nuke"} ${COST.nuke} (secret weapons programme, about four years)
 - {"type":"deploy","kind":"army"|"fleet","to":ISO or "cp:"+chokepoint id,"mission":"defend"|"escort"|"blockade"} ${COST.deploy} (station a formation with an ally to deter attack, send it to a war front, or put a fleet on a strait to escort shipping or blockade it; chokepoint ids: ${world.chokepoints.map((c) => c.id).join(', ')})
+- {"type":"faith","stance":"appeal"|"secular"|"favour"} ${COST.faith} (appeal to co-religionists abroad; curb religion's role in the state; or privilege the majority faith, which steadies a uniform country and divides a mixed one)
 - {"type":"strike","target":ISO,"level":"tactical"|"limited"|"full"} (nuclear weapons, only if you have them; expect retaliation in kind, worldwide isolation and, beyond tactical use, years of failed harvests. Spell out those consequences in pushback before ever proposing it)
 - budget: change military, social or investment spending by up to 2 points of GDP each
 
@@ -60,6 +61,7 @@ function describeMove(world, a) {
     case 'unrestrict': return `Reopen ${COMMODITIES[a.commodity]?.label.toLowerCase()} exports`;
     case 'arm': return `Send weapons to ${T}`;
     case 'aipush': return 'Launch a national AI programme';
+    case 'faith': return { appeal: 'Appeal to co-religionists abroad', secular: 'Curb the role of religion in the state', favour: 'Favour the majority faith' }[a.stance];
     case 'deploy': return `Send ${a.kind === 'fleet' ? 'a fleet' : 'an army'} to ${a.to.startsWith('cp:') ? (world.chokepoints.find((c) => `cp:${c.id}` === a.to)?.name ?? a.to) : nameOf(world, a.to)}${a.mission === 'blockade' ? ' (blockade)' : a.mission === 'escort' ? ' (escort)' : ''}`;
     case 'nuke': return 'Start a nuclear weapons programme';
     default: return `${LABEL[a.type]}${T ? `: ${T}` : ''}`;
@@ -90,6 +92,7 @@ function normalise(world, m) {
   if ((m.type === 'join' || m.type === 'leave') && world.alliances.some((x) => x.id === m.alliance)) return { type: m.type, alliance: m.alliance };
   if ((m.type === 'restrict' || m.type === 'unrestrict') && COMMODITIES[m.commodity]) return { type: m.type, commodity: m.commodity };
   if (m.type === 'aipush' || m.type === 'nuke') return { type: m.type };
+  if (m.type === 'faith' && ['appeal', 'secular', 'favour'].includes(m.stance)) return { type: 'faith', stance: m.stance };
   if (m.type === 'deploy' && typeof m.to === 'string') return { type: 'deploy', kind: m.kind === 'fleet' ? 'fleet' : 'army', to: m.to, mission: ['defend', 'escort', 'blockade', 'patrol'].includes(m.mission) ? m.mission : undefined };
   return null;
 }

@@ -139,6 +139,7 @@ export async function buildVault(dir = new URL('../vault/', import.meta.url), da
       `| Military | strength ${num(c.forces, 1)}, ${num(c.budget.mil, 1)}% of GDP${c.nukes ? `, ${c.nukes} warheads` : ''} |`,
       `| AI capability | ${num(c.ai)} of 100, compute access ${pct(E.computeAccess(w, c))} |`,
       `| Nationalism / economic line | ${num(c.pol.nationalism)} / ${num(c.pol.econ)} |`,
+      `| Religion | ${E.describeFaith(c)}${c.faith.minority ? `; largest minority ${(E.BRANCHES[c.faith.minority] ?? E.FAITHS[c.faith.minority]).toLowerCase()} ${pct(c.faith.minorityShare)}` : ''}; role in the state ${num(c.pol.religious)}; sectarian tension ${num(E.sectarianTension(c))} |`,
       `| Food | imports ${pct(c.x.cerealDep)} of its cereals; vulnerability ${num(c.x.foodVuln, 2)} |`,
       `| Energy | net fuel trade ${num(c.x.energy, 1)}% of GDP${c.x.energySelf != null ? `; produces ${num(c.x.energySelf)}% of what it uses` : ''} |`,
       '',

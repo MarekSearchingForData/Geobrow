@@ -11,12 +11,13 @@ import { COMMODITIES, supplyShare } from './markets.js';
 import { chipLeverage } from './airace.js';
 import { recordActivity, network } from './intel.js';
 import { nuclearUse, LEVELS } from './doom.js';
+import { setFaithPolicy } from './religion.js';
 import { canStation, orderMove, unitName, placeName, travelMonths, isCp, MISSIONS } from './military.js';
 
 export const COST = {
   improve: 8, denounce: 5, trade: 12, aid: 6, alliance: 25, join: 25, leave: 10, sanction: 10, lift: 3,
   destabilize: 20, arm: 10, war: 30, nuke: 30, peace: 0, budget: 0, release: 5,
-  restrict: 10, unrestrict: 2, chipban: 12, chiplift: 3, aipush: 15, spy: 12, strike: 0, deploy: 3, recall: 0, mission: 0,
+  restrict: 10, unrestrict: 2, chipban: 12, chiplift: 3, aipush: 15, spy: 12, strike: 0, deploy: 3, recall: 0, mission: 0, faith: 10,
 };
 
 export const LABEL = {
@@ -24,7 +25,7 @@ export const LABEL = {
   alliance: 'Propose defence pact', join: 'Apply to join', leave: 'Leave', sanction: 'Impose sanctions',
   lift: 'Lift sanctions', destabilize: 'Back the opposition', arm: 'Send weapons', war: 'Declare war',
   nuke: 'Start weapons programme', peace: 'Offer peace', release: 'Release client',
-  restrict: 'Restrict exports', unrestrict: 'Reopen exports', chipban: 'Impose chip controls', chiplift: 'Lift chip controls', aipush: 'National AI programme', spy: 'Build spy network', strike: 'Nuclear strike', deploy: 'Deploy forces', recall: 'Recall', mission: 'Change orders',
+  restrict: 'Restrict exports', unrestrict: 'Reopen exports', chipban: 'Impose chip controls', chiplift: 'Lift chip controls', aipush: 'National AI programme', spy: 'Build spy network', strike: 'Nuclear strike', deploy: 'Deploy forces', recall: 'Recall', mission: 'Change orders', faith: 'Religious policy',
 };
 
 const no = (reason) => ({ ok: false, reason });
@@ -160,6 +161,12 @@ export function check(world, actor, action) {
     case 'aipush':
       if (A.mods.some((m) => m.key === 'aipush')) return no('A programme is already running');
       return yes({ cost, money: A.gdp * 0.005 });
+    case 'faith':
+      if (!['appeal', 'secular', 'favour'].includes(action.stance)) return no('Unknown policy');
+      if (action.stance !== 'secular' && A.faith.major === 'unaffiliated') return no('Most of your people follow no religion');
+      if (action.stance === 'secular' && A.pol.religious < 4) return no('The state is already secular');
+      if (A.mods.some((m) => m.key === 'faith_policy')) return no('You changed course on religion too recently');
+      return yes({ cost });
     case 'deploy': {
       const kind = action.kind === 'fleet' ? 'fleet' : 'army';
       const to = action.to;
@@ -364,6 +371,13 @@ export function act(world, actor, action) {
       A.chipSelf = clamp((A.chipSelf ?? 0) + 0.04, 0, 0.6);
       if (isPlayer) note('event', `${A.name} launches a national programme for AI compute, talent and chip-making.`, [actor]);
       return yes({ text: 'Programme launched: data centres, scholarships and fab subsidies.' });
+    case 'faith': {
+      const text = setFaithPolicy(world, actor, action.stance);
+      if (!A.mods.some((m) => m.key === 'faith_policy')) addMod(world, A, { key: 'faith_policy', stability: 0 }, 18);
+      recomputeOpinions(world);
+      if (isPlayer) note('event', `${A.name} ${action.stance === 'appeal' ? 'appeals to its co-religionists abroad' : action.stance === 'secular' ? 'curbs the role of religion in the state' : 'gives the majority faith a privileged place in the state'}.`, [actor]);
+      return yes({ text });
+    }
     case 'deploy': {
       const u = res.unit;
       orderMove(world, u, action.to, action.mission);

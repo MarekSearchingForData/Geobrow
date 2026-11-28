@@ -22,6 +22,7 @@ overrides:
 | Military | strength 0.2, 2.3% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 55 / -10 |
+| Religion | 91% Christian, mostly Protestant; largest minority muslim 6%; role in the state 20; sectarian tension 12 |
 | Food | imports 19% of its cereals; vulnerability 0.76 |
 | Energy | net fuel trade -4.9% of GDP |
 
@@ -30,8 +31,8 @@ overrides:
 **Neighbours:** [[South Sudan]], [[Sudan]], [[DR Congo]], [[Congo-Brazzaville]], [[Chad]], [[Cameroon]]
 
 ### Relations
-- Closest: [[Kazakhstan]] 17, [[Egypt]] 16, [[Nigeria]] 16, [[Vietnam]] 16, [[Qatar]] 15
-- Worst: [[Norway]] -11, [[Ireland]] -10, [[Denmark]] -10, [[Germany]] -9, [[Finland]] -8
+- Closest: [[Kazakhstan]] 17, [[Egypt]] 16, [[Vietnam]] 15, [[Nigeria]] 15, [[Qatar]] 14
+- Worst: [[New Zealand]] -9, [[Ireland]] -7, [[Israel]] -5, [[Germany]] -5, [[Czechia]] -4
 <!-- /generated -->
 
 ## Notes

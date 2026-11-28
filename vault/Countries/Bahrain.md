@@ -22,6 +22,7 @@ overrides:
 | Military | strength 1.3, 3.1% of GDP |
 | AI capability | 19 of 100, compute access 94% |
 | Nationalism / economic line | 50 / 25 |
+| Religion | 74% Muslim, mostly Shia; largest minority sunni 22%; role in the state 45; sectarian tension 32 |
 | Food | imports 46% of its cereals; vulnerability 0.1 |
 | Energy | net fuel trade -0.9% of GDP; produces 148% of what it uses |
 
@@ -32,8 +33,8 @@ overrides:
 **Depends on:** [[Strait of Hormuz]] ($2.7bn of imports), [[Suez Canal - SUMED]] ($526m of imports), [[Bab el-Mandeb]] ($526m of imports)
 
 ### Relations
-- Closest: [[Qatar]] 95, [[United Arab Emirates]] 93, [[Kuwait]] 92, [[Saudi Arabia]] 87, [[Egypt]] 19
-- Worst: [[Iran]] -28, [[Norway]] -12, [[Ireland]] -11, [[Denmark]] -11, [[Germany]] -10
+- Closest: [[United Arab Emirates]] 93, [[Qatar]] 93, [[Kuwait]] 91, [[Saudi Arabia]] 82, [[Iraq]] 27
+- Worst: [[Iran]] -14, [[Norway]] -12, [[Ireland]] -11, [[Denmark]] -11, [[Germany]] -11
 
 ### Trade (2023)
 - **Fuels:** imports $530m (from [[China]] 26%, [[Kuwait]] 24%, [[Spain]] 16%); exports $8.3bn (to [[South Africa]] 17%, [[United Arab Emirates]] 14%, [[DR Congo]] 10%)

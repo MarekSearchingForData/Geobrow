@@ -22,12 +22,13 @@ overrides:
 | Military | strength 0.1, 1.5% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 61 / 0 |
+| Religion | 98% Muslim, mostly Sunni; role in the state 10; sectarian tension 1 |
 | Food | imports 91% of its cereals; vulnerability 0.58 |
 | Energy | net fuel trade -2.1% of GDP |
 
 ### Relations
-- Closest: [[Kazakhstan]] 18, [[Nigeria]] 17, [[United Arab Emirates]] 15, [[Egypt]] 15, [[Algeria]] 15
-- Worst: [[Norway]] -10, [[Ireland]] -9, [[Denmark]] -9, [[Germany]] -8, [[Finland]] -7
+- Closest: [[Nigeria]] 25, [[Kazakhstan]] 24, [[Turkey]] 24, [[United Arab Emirates]] 23, [[Egypt]] 23
+- Worst: [[Norway]] -10, [[Ireland]] -9, [[Denmark]] -9, [[Germany]] -8, [[Finland]] -8
 <!-- /generated -->
 
 ## Notes

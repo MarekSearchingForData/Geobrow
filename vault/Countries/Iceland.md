@@ -22,6 +22,7 @@ overrides:
 | Military | strength 0.3, 0.3% of GDP |
 | AI capability | 29 of 100, compute access 94% |
 | Nationalism / economic line | 47 / 0 |
+| Religion | 75% Christian, mostly Protestant; role in the state 10; sectarian tension 3 |
 | Food | imports 95% of its cereals; vulnerability 0.18 |
 | Energy | net fuel trade -2.3% of GDP; produces 80% of what it uses |
 
@@ -30,8 +31,8 @@ overrides:
 **Depends on:** [[Suez Canal - SUMED]] ($659m of imports), [[Bab el-Mandeb]] ($659m of imports)
 
 ### Relations
-- Closest: [[Belgium]] 76, [[United Kingdom]] 75, [[Sweden]] 75, [[Portugal]] 75, [[Finland]] 74
-- Worst: [[Russia]] -25, [[China]] -11, [[Iran]] -11, [[Saudi Arabia]] -10, [[Egypt]] -9
+- Closest: [[United Kingdom]] 81, [[Sweden]] 80, [[Finland]] 80, [[Belgium]] 79, [[Denmark]] 79
+- Worst: [[Russia]] -21, [[Iran]] -13, [[China]] -11, [[Saudi Arabia]] -11, [[Egypt]] -10
 
 ### Trade (2023)
 - **Fuels:** imports $1.3bn (from [[Norway]] 44%, [[Kuwait]] 19%, [[United States]] 11%); exports $10m (to [[DR Congo]] 110%, [[Germany]] 10%)

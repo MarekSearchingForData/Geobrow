@@ -22,6 +22,7 @@ overrides:
 | Military | strength 4.1, 1% of GDP |
 | AI capability | 18 of 100, compute access 76% |
 | Nationalism / economic line | 65 / 10 |
+| Religion | 94% Buddhist; largest minority muslim 5%; role in the state 25; sectarian tension 5 |
 | Food | imports 14% of its cereals; vulnerability 0.14 |
 | Energy | net fuel trade -6.1% of GDP; produces 43% of what it uses |
 
@@ -34,8 +35,8 @@ overrides:
 **Neighbours:** [[Malaysia]], [[Laos]], [[Cambodia]], [[Myanmar]]
 
 ### Relations
-- Closest: [[Indonesia]] 42, [[Singapore]] 40, [[Philippines]] 38, [[Malaysia]] 36, [[Vietnam]] 34
-- Worst: [[Russia]] -13, [[Norway]] -6, [[Ireland]] -5, [[Denmark]] -4, [[Germany]] -4
+- Closest: [[Singapore]] 44, [[Indonesia]] 41, [[Philippines]] 37, [[Malaysia]] 35, [[Vietnam]] 34
+- Worst: [[Russia]] -14, [[Norway]] -6, [[Ireland]] -5, [[Denmark]] -5, [[Germany]] -4
 - Chip controls from: [[United States]]
 
 ### Trade (2023)

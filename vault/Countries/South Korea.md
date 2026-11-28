@@ -22,6 +22,7 @@ overrides:
 | Military | strength 19.7, 2.6% of GDP |
 | AI capability | 44 of 100, compute access 94% |
 | Nationalism / economic line | 40 / -20 |
+| Religion | 48% unaffiliated; role in the state 5; sectarian tension 6 |
 | Food | imports 78% of its cereals; vulnerability 0.15 |
 | Energy | net fuel trade -5% of GDP; produces 17% of what it uses |
 
@@ -36,8 +37,8 @@ overrides:
 **Neighbours:** [[North Korea]]
 
 ### Relations
-- Closest: [[United States]] 48, [[Japan]] 33, [[Taiwan]] 25, [[Australia]] 22, [[Greece]] 21
-- Worst: [[Russia]] -27, [[China]] -13, [[Iran]] -8, [[Saudi Arabia]] -7, [[Egypt]] -6
+- Closest: [[United States]] 48, [[Japan]] 35, [[Taiwan]] 25, [[New Zealand]] 23, [[Australia]] 22
+- Worst: [[Russia]] -27, [[China]] -11, [[Iran]] -9, [[Saudi Arabia]] -8, [[Egypt]] -7
 - Sanctions imposed on: [[North Korea]]
 
 ### Trade (2023)

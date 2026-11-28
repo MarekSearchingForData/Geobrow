@@ -22,6 +22,7 @@ overrides:
 | Military | strength 30.5, 2.3% of GDP, 190 warheads |
 | AI capability | 42 of 100, compute access 94% |
 | Nationalism / economic line | 75 / 15 |
+| Religion | 79% Hindu; largest minority muslim 15%; role in the state 55; sectarian tension 30 |
 | Food | imports 0% of its cereals; vulnerability 0.2 |
 | Energy | net fuel trade -3.9% of GDP; produces 64% of what it uses |
 
@@ -38,8 +39,8 @@ overrides:
 **Neighbours:** [[Pakistan]], [[Nepal]], [[China]], [[Myanmar]], [[Bhutan]], [[Bangladesh]]
 
 ### Relations
-- Closest: [[United States]] 37, [[Japan]] 33, [[Indonesia]] 27, [[Russia]] 22, [[France]] 22
-- Worst: [[Pakistan]] -60, [[China]] -21, [[Norway]] -3, [[Ireland]] -2, [[Denmark]] -2
+- Closest: [[United States]] 36, [[Japan]] 32, [[Indonesia]] 25, [[France]] 21, [[Russia]] 21
+- Worst: [[Pakistan]] -63, [[China]] -22, [[Norway]] -4, [[Ireland]] -3, [[Denmark]] -3
 
 ### Trade (2023)
 - **Fuels:** imports $221bn (from [[Russia]] 27%, [[Iraq]] 13%, [[Saudi Arabia]] 12%); exports $51.0bn (to [[United States]] 10%, [[Nepal]] 6%, [[Nigeria]] 5%)

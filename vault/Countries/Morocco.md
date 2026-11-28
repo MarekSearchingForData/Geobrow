@@ -22,6 +22,7 @@ overrides:
 | Military | strength 4.3, 3.5% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 55 / 30 |
+| Religion | 100% Muslim, mostly Sunni; role in the state 50; sectarian tension 0 |
 | Food | imports 74% of its cereals; vulnerability 0.34 |
 | Energy | net fuel trade -4.8% of GDP; produces 6% of what it uses |
 
@@ -32,8 +33,8 @@ overrides:
 **Neighbours:** [[Algeria]]
 
 ### Relations
-- Closest: [[Iraq]] 24, [[Nigeria]] 19, [[Kuwait]] 18, [[United Arab Emirates]] 18, [[Thailand]] 18
-- Worst: [[Algeria]] -39, [[Russia]] -13, [[Norway]] -6, [[Ireland]] -5, [[Denmark]] -5
+- Closest: [[Nigeria]] 30, [[Pakistan]] 30, [[Kuwait]] 30, [[United Arab Emirates]] 28, [[Qatar]] 27
+- Worst: [[Algeria]] -29, [[Russia]] -14, [[Norway]] -7, [[Ireland]] -6, [[Denmark]] -6
 
 ### Trade (2023)
 - **Fuels:** imports $11.9bn (from [[United States]] 24%, [[Spain]] 22%, [[Saudi Arabia]] 13%); exports $310m (to [[Ghana]] 18%, [[Slovenia]] 14%, [[Spain]] 12%)

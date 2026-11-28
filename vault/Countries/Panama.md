@@ -22,14 +22,15 @@ overrides:
 | Military | strength 0.4, 0.3% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 45 / 45 |
+| Religion | 91% Christian, mostly Catholic; role in the state 15; sectarian tension 2 |
 | Food | imports 67% of its cereals; vulnerability 0.18 |
 | Energy | net fuel trade -5.4% of GDP; produces -104% of what it uses |
 
 **Neighbours:** [[Costa Rica]], [[Colombia]]
 
 ### Relations
-- Closest: [[Brazil]] 25, [[Argentina]] 24, [[Peru]] 20, [[Colombia]] 20, [[Mexico]] 19
-- Worst: [[Russia]] -23, [[China]] -4, [[Iran]] -4, [[Saudi Arabia]] -3, [[Egypt]] -3
+- Closest: [[Brazil]] 32, [[Argentina]] 31, [[Peru]] 28, [[Colombia]] 28, [[Mexico]] 25
+- Worst: [[Russia]] -19, [[Iran]] -6, [[China]] -5, [[Saudi Arabia]] -5, [[Egypt]] -3
 
 ### Trade (2023)
 - **Fuels:** imports $420m (from [[United States]] 50%, [[Ecuador]] 24%, [[Colombia]] 17%); exports $330m (to [[Costa Rica]] 18%, [[Dominican Republic]] 16%, [[South Africa]] 12%)

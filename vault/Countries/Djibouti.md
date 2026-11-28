@@ -22,6 +22,7 @@ overrides:
 | Military | strength 0.3, 2.6% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 63 / 0 |
+| Religion | 98% Muslim, mostly Sunni; role in the state 10; sectarian tension 1 |
 | Food | imports 100% of its cereals; vulnerability 0.64 |
 | Energy | net fuel trade -9.4% of GDP |
 
@@ -30,7 +31,7 @@ overrides:
 **Neighbours:** [[Ethiopia]], [[Eritrea]]
 
 ### Relations
-- Closest: [[Egypt]] 22, [[Qatar]] 19, [[Algeria]] 19, [[United Arab Emirates]] 18, [[Saudi Arabia]] 18
+- Closest: [[Egypt]] 30, [[Qatar]] 29, [[Saudi Arabia]] 28, [[Algeria]] 26, [[United Arab Emirates]] 26
 - Worst: [[Norway]] -12, [[Ireland]] -11, [[Denmark]] -11, [[Germany]] -10, [[Finland]] -10
 
 ### Trade (2023)

@@ -22,14 +22,15 @@ overrides:
 | Military | strength 0.2, 1.6% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 50 / 0 |
+| Religion | 93% Christian, mostly Protestant; role in the state 30; sectarian tension 0 |
 | Food | imports 78% of its cereals; vulnerability 0.57 |
 | Energy | net fuel trade -5.9% of GDP; produces 83% of what it uses |
 
 **Neighbours:** [[South Africa]], [[Mozambique]]
 
 ### Relations
-- Closest: [[Qatar]] 18, [[Saudi Arabia]] 17, [[United Arab Emirates]] 17, [[Kuwait]] 15, [[Nigeria]] 15
-- Worst: [[Norway]] -12, [[Ireland]] -11, [[Denmark]] -11, [[Germany]] -10, [[Finland]] -10
+- Closest: [[Qatar]] 17, [[United Arab Emirates]] 16, [[Saudi Arabia]] 15, [[Kuwait]] 14, [[Nigeria]] 14
+- Worst: [[New Zealand]] -10, [[Ireland]] -7, [[Israel]] -7, [[Czechia]] -7, [[Japan]] -7
 
 ### Trade (2023)
 - **Fuels:** imports $380m (from [[South Africa]] 83%); exports $380m (to [[DR Congo]] 78%, [[South Africa]] 19%)

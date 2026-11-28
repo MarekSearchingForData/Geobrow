@@ -5,6 +5,7 @@
 import { clamp, chance, randRange, randNorm } from './util.js';
 import { neighborsOf, log, recomputeOpinions } from './world.js';
 import { aiUnrest } from './airace.js';
+import { onNationalistWin, clericalState } from './religion.js';
 
 export const FAMILIES = {
   liberal_democracy: 'Liberal democracy',
@@ -110,6 +111,7 @@ export function electionSwing(world, c) {
     }
     p.nationalism = clamp(Math.max(p.nationalism, 55) + randRange(world, 10, 24), 0, 100);
     p.econ = clamp(p.econ + randRange(world, -10, 25), -100, 100);
+    onNationalistWin(world, c);
     return 'a nationalist-populist party on a platform of borders, tariffs and sovereignty';
   }
   // Ordinary alternation: the other mainstream bloc takes over and the country drifts back toward the centre.
@@ -128,7 +130,7 @@ export function onCoup(world, c) {
 }
 
 export function onRevolution(world, c) {
-  const islamist = c.pol.religious > 45 && chance(world, 0.35);
+  const islamist = c.pol.religious > 45 && c.faith?.major !== 'unaffiliated' && chance(world, 0.35);
   c.pol.family = 'transitional';
   c.pol.populist = false;
   c.pol.leader = null;
@@ -149,7 +151,7 @@ export function stepPolitics(world) {
         p.family = 'theocracy';
         p.religious = Math.max(p.religious, 85);
         c.democracy = Math.min(c.democracy, 25);
-        log(world, 'event', `Clerical parties take control of the transition in ${c.name} and declare an Islamic state.`, [id], true);
+        log(world, 'event', `Clerical parties take control of the transition in ${c.name} and declare ${clericalState(c)}.`, [id], true);
       } else {
         p.family = familyFromScore(c.democracy);
         if (c.gdp > 2e11) log(world, 'event', `${c.name} holds its first vote under a new constitution.`, [id]);

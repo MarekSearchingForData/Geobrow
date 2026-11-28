@@ -22,14 +22,15 @@ overrides:
 | Military | strength 0.8, 2% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 60 / 10 |
+| Religion | 87% Muslim, mostly Sunni; largest minority christian 12%; role in the state 25; sectarian tension 9 |
 | Food | imports 28% of its cereals; vulnerability 0.42 |
 | Energy | net fuel trade -3.8% of GDP |
 
 **Neighbours:** [[Sierra Leone]], [[Senegal]], [[Mali]], [[Liberia]], [[Guinea-Bissau]], [[Ivory Coast]]
 
 ### Relations
-- Closest: [[Kazakhstan]] 17, [[Nigeria]] 16, [[Egypt]] 16, [[Vietnam]] 15, [[United Arab Emirates]] 15
-- Worst: [[Norway]] -10, [[Ireland]] -9, [[Denmark]] -9, [[Germany]] -9, [[Finland]] -8
+- Closest: [[Nigeria]] 25, [[Egypt]] 25, [[Kazakhstan]] 25, [[Turkey]] 24, [[Qatar]] 24
+- Worst: [[Norway]] -11, [[Ireland]] -10, [[Denmark]] -9, [[Germany]] -9, [[Finland]] -8
 
 ### Trade (2023)
 - **Fuels:** imports $810m (from [[Netherlands]] 42%, [[Belgium]] 34%, [[United States]] 9%); exports $130m (to [[Spain]] 62%, [[India]] 35%)

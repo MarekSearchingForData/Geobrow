@@ -1,0 +1,3346 @@
+{
+ "source": "Pew Research Center, 'How the Global Religious Landscape Changed From 2010 to 2020' (June 2025) country estimates for 2020, read from Pew's Religious Composition by Country data page; folk/other split from Pew 2010 ratios; branches from Pew 2011 (Christian) and Pew 2009 (Sunni/Shia) scaled to 2020 totals",
+ "countries": {
+  "USA": {
+   "christian": 64.0,
+   "muslim": 1.2,
+   "hindu": 0.9,
+   "buddhist": 1.3,
+   "jewish": 1.7,
+   "folk": 0.3,
+   "other": 0.9,
+   "unaffiliated": 29.7,
+   "branches": {
+    "catholic": 19.3,
+    "protestant": 41.5
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "CHN": {
+   "christian": 1.8,
+   "muslim": 1.8,
+   "hindu": 0.0,
+   "buddhist": 3.7,
+   "jewish": 0.0,
+   "folk": 2.9,
+   "other": 0.1,
+   "unaffiliated": 89.6,
+   "branches": {},
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "DEU": {
+   "christian": 56.2,
+   "muslim": 6.5,
+   "hindu": 0.2,
+   "buddhist": 0.3,
+   "jewish": 0.1,
+   "folk": 0.3,
+   "other": 0.1,
+   "unaffiliated": 36.1,
+   "branches": {
+    "catholic": 26.9,
+    "protestant": 27.6,
+    "sunni": 5.7
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "JPN": {
+   "christian": 2.2,
+   "muslim": 0.2,
+   "hindu": 0.0,
+   "buddhist": 37.2,
+   "jewish": 0.0,
+   "folk": 0.2,
+   "other": 2.7,
+   "unaffiliated": 57.5,
+   "branches": {},
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "GBR": {
+   "christian": 49.4,
+   "muslim": 6.4,
+   "hindu": 1.7,
+   "buddhist": 0.5,
+   "jewish": 0.4,
+   "folk": 0.2,
+   "other": 1.3,
+   "unaffiliated": 40.2,
+   "branches": {
+    "catholic": 11.0,
+    "protestant": 37.1,
+    "sunni": 5.6
+   },
+   "state_religion": "Church of England (Anglican; established in England only)",
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "IND": {
+   "christian": 2.2,
+   "muslim": 15.2,
+   "hindu": 79.4,
+   "buddhist": 0.7,
+   "jewish": 0.0,
+   "folk": 0.5,
+   "other": 2.1,
+   "unaffiliated": 0.0,
+   "branches": {
+    "sunni": 13.3
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "FRA": {
+   "christian": 46.5,
+   "muslim": 9.1,
+   "hindu": 0.1,
+   "buddhist": 0.7,
+   "jewish": 0.7,
+   "folk": 0.0,
+   "other": 0.3,
+   "unaffiliated": 42.6,
+   "branches": {
+    "catholic": 44.5,
+    "sunni": 9.1
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "RUS": {
+   "christian": 69.9,
+   "muslim": 8.2,
+   "hindu": 0.1,
+   "buddhist": 0.4,
+   "jewish": 0.1,
+   "folk": 1.2,
+   "other": 0.0,
+   "unaffiliated": 20.2,
+   "branches": {
+    "orthodox": 67.5,
+    "sunni": 8.2
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "ITA": {
+   "christian": 80.5,
+   "muslim": 4.4,
+   "hindu": 0.4,
+   "buddhist": 0.6,
+   "jewish": 0.1,
+   "folk": 0.4,
+   "other": 0.4,
+   "unaffiliated": 13.3,
+   "branches": {
+    "catholic": 78.5,
+    "sunni": 4.4
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "CAN": {
+   "christian": 53.3,
+   "muslim": 4.9,
+   "hindu": 1.5,
+   "buddhist": 1.7,
+   "jewish": 0.9,
+   "folk": 0.2,
+   "other": 2.8,
+   "unaffiliated": 34.6,
+   "branches": {
+    "catholic": 29.9,
+    "protestant": 21.2,
+    "sunni": 4.9
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "BRA": {
+   "christian": 80.7,
+   "muslim": 0.0,
+   "hindu": 0.0,
+   "buddhist": 0.1,
+   "jewish": 0.0,
+   "folk": 5.3,
+   "other": 0.4,
+   "unaffiliated": 13.5,
+   "branches": {
+    "catholic": 61.3,
+    "protestant": 18.6
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "ESP": {
+   "christian": 69.5,
+   "muslim": 3.6,
+   "hindu": 0.1,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.3,
+   "other": 0.1,
+   "unaffiliated": 26.4,
+   "branches": {
+    "catholic": 66.5,
+    "sunni": 3.6
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "KOR": {
+   "christian": 32.0,
+   "muslim": 0.3,
+   "hindu": 0.1,
+   "buddhist": 19.0,
+   "jewish": 0.0,
+   "folk": 0.3,
+   "other": 0.1,
+   "unaffiliated": 48.3,
+   "branches": {
+    "catholic": 11.9,
+    "protestant": 19.4
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "MEX": {
+   "christian": 89.2,
+   "muslim": 0.0,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.1,
+   "unaffiliated": 10.6,
+   "branches": {
+    "catholic": 79.7,
+    "protestant": 7.8
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "AUS": {
+   "christian": 46.8,
+   "muslim": 3.5,
+   "hindu": 3.0,
+   "buddhist": 2.6,
+   "jewish": 0.4,
+   "folk": 0.9,
+   "other": 0.5,
+   "unaffiliated": 42.3,
+   "branches": {
+    "catholic": 19.0,
+    "protestant": 25.1,
+    "sunni": 3.5
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "TUR": {
+   "christian": 0.1,
+   "muslim": 97.1,
+   "hindu": 0.0,
+   "buddhist": 0.1,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.1,
+   "unaffiliated": 2.5,
+   "branches": {
+    "sunni": 85.0,
+    "shia": 12.1
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "IDN": {
+   "christian": 10.3,
+   "muslim": 87.0,
+   "hindu": 1.6,
+   "buddhist": 0.7,
+   "jewish": 0.0,
+   "folk": 0.3,
+   "other": 0.1,
+   "unaffiliated": 0.1,
+   "branches": {
+    "catholic": 3.5,
+    "protestant": 6.8,
+    "sunni": 87.0
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "NLD": {
+   "christian": 35.1,
+   "muslim": 5.5,
+   "hindu": 0.6,
+   "buddhist": 0.3,
+   "jewish": 0.2,
+   "folk": 0.0,
+   "other": 4.2,
+   "unaffiliated": 54.1,
+   "branches": {
+    "catholic": 20.0,
+    "protestant": 14.9,
+    "sunni": 5.5
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "SAU": {
+   "christian": 4.4,
+   "muslim": 92.7,
+   "hindu": 2.6,
+   "buddhist": 0.1,
+   "jewish": 0.0,
+   "folk": 0.1,
+   "other": 0.1,
+   "unaffiliated": 0.1,
+   "branches": {
+    "catholic": 3.8,
+    "sunni": 81.1,
+    "shia": 11.6
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "CHE": {
+   "christian": 61.6,
+   "muslim": 6.1,
+   "hindu": 0.5,
+   "buddhist": 0.6,
+   "jewish": 0.2,
+   "folk": 0.0,
+   "other": 0.2,
+   "unaffiliated": 30.8,
+   "branches": {
+    "catholic": 32.6,
+    "protestant": 27.3,
+    "sunni": 6.1
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "POL": {
+   "christian": 91.2,
+   "muslim": 0.0,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.1,
+   "unaffiliated": 8.6,
+   "branches": {
+    "catholic": 89.2
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "TWN": {
+   "christian": 5.5,
+   "muslim": 0.5,
+   "hindu": 0.0,
+   "buddhist": 19.2,
+   "jewish": 0.0,
+   "folk": 37.8,
+   "other": 13.9,
+   "unaffiliated": 23.1,
+   "branches": {
+    "protestant": 4.1
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "BEL": {
+   "christian": 51.0,
+   "muslim": 6.8,
+   "hindu": 0.2,
+   "buddhist": 0.2,
+   "jewish": 0.3,
+   "folk": 2.6,
+   "other": 0.0,
+   "unaffiliated": 39.0,
+   "branches": {
+    "catholic": 49.3,
+    "sunni": 6.8
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "IRL": {
+   "christian": 81.2,
+   "muslim": 1.7,
+   "hindu": 0.7,
+   "buddhist": 0.2,
+   "jewish": 0.1,
+   "folk": 0.1,
+   "other": 0.4,
+   "unaffiliated": 15.6,
+   "branches": {
+    "catholic": 76.3,
+    "protestant": 4.4
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "ARG": {
+   "christian": 88.5,
+   "muslim": 0.9,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.4,
+   "folk": 0.7,
+   "other": 0.3,
+   "unaffiliated": 9.2,
+   "branches": {
+    "catholic": 79.7,
+    "protestant": 7.6
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "SWE": {
+   "christian": 60.8,
+   "muslim": 8.1,
+   "hindu": 0.5,
+   "buddhist": 0.8,
+   "jewish": 0.2,
+   "folk": 0.0,
+   "other": 0.8,
+   "unaffiliated": 28.9,
+   "branches": {
+    "protestant": 58.2,
+    "sunni": 8.1
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "ISR": {
+   "christian": 1.9,
+   "muslim": 14.7,
+   "hindu": 0.2,
+   "buddhist": 0.0,
+   "jewish": 77.0,
+   "folk": 0.0,
+   "other": 1.8,
+   "unaffiliated": 4.4,
+   "branches": {
+    "sunni": 14.7
+   },
+   "state_religion": "Judaism (Jewish nation-state by Basic Law; no formally established church)",
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "SGP": {
+   "christian": 18.8,
+   "muslim": 16.1,
+   "hindu": 5.3,
+   "buddhist": 30.8,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 9.1,
+   "unaffiliated": 19.9,
+   "branches": {
+    "catholic": 7.3,
+    "protestant": 11.1,
+    "sunni": 16.1
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "AUT": {
+   "christian": 68.2,
+   "muslim": 8.3,
+   "hindu": 0.1,
+   "buddhist": 0.3,
+   "jewish": 0.1,
+   "folk": 0.0,
+   "other": 0.6,
+   "unaffiliated": 22.4,
+   "branches": {
+    "catholic": 61.9,
+    "protestant": 4.2,
+    "sunni": 8.3
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "THA": {
+   "christian": 1.0,
+   "muslim": 4.5,
+   "hindu": 0.0,
+   "buddhist": 94.4,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.0,
+   "unaffiliated": 0.0,
+   "branches": {
+    "sunni": 4.5
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "ARE": {
+   "christian": 14.3,
+   "muslim": 72.9,
+   "hindu": 11.8,
+   "buddhist": 0.2,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.5,
+   "unaffiliated": 0.3,
+   "branches": {
+    "catholic": 11.2,
+    "sunni": 65.6,
+    "shia": 7.3
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "NOR": {
+   "christian": 71.4,
+   "muslim": 4.1,
+   "hindu": 0.2,
+   "buddhist": 0.7,
+   "jewish": 0.1,
+   "folk": 0.0,
+   "other": 1.0,
+   "unaffiliated": 22.5,
+   "branches": {
+    "protestant": 69.0,
+    "sunni": 4.1
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "VNM": {
+   "christian": 8.3,
+   "muslim": 0.1,
+   "hindu": 0.0,
+   "buddhist": 23.0,
+   "jewish": 0.0,
+   "folk": 0.9,
+   "other": 0.0,
+   "unaffiliated": 67.7,
+   "branches": {
+    "catholic": 6.7
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "PHL": {
+   "christian": 91.5,
+   "muslim": 6.5,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.1,
+   "other": 1.9,
+   "unaffiliated": 0.0,
+   "branches": {
+    "catholic": 80.0,
+    "protestant": 10.6,
+    "sunni": 6.5
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "MYS": {
+   "christian": 9.2,
+   "muslim": 64.1,
+   "hindu": 6.1,
+   "buddhist": 18.9,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.9,
+   "unaffiliated": 0.8,
+   "branches": {
+    "catholic": 4.7,
+    "protestant": 4.4,
+    "sunni": 64.1
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "DNK": {
+   "christian": 76.9,
+   "muslim": 4.2,
+   "hindu": 0.4,
+   "buddhist": 0.7,
+   "jewish": 0.1,
+   "folk": 0.0,
+   "other": 1.0,
+   "unaffiliated": 16.6,
+   "branches": {
+    "protestant": 75.8,
+    "sunni": 4.2
+   },
+   "state_religion": "Evangelical Lutheran Church of Denmark",
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "COL": {
+   "christian": 86.2,
+   "muslim": 0.0,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 1.3,
+   "other": 2.5,
+   "unaffiliated": 9.9,
+   "branches": {
+    "catholic": 76.7,
+    "protestant": 9.3
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "BGD": {
+   "christian": 0.3,
+   "muslim": 91.1,
+   "hindu": 7.9,
+   "buddhist": 0.6,
+   "jewish": 0.0,
+   "folk": 0.1,
+   "other": 0.0,
+   "unaffiliated": 0.0,
+   "branches": {
+    "sunni": 91.1
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "ROU": {
+   "christian": 98.5,
+   "muslim": 0.4,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.1,
+   "unaffiliated": 0.9,
+   "branches": {
+    "catholic": 5.6,
+    "protestant": 6.2,
+    "orthodox": 86.4
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "ZAF": {
+   "christian": 85.3,
+   "muslim": 1.6,
+   "hindu": 1.1,
+   "buddhist": 0.0,
+   "jewish": 0.1,
+   "folk": 5.1,
+   "other": 3.8,
+   "unaffiliated": 3.1,
+   "branches": {
+    "catholic": 7.7,
+    "protestant": 76.8
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "PAK": {
+   "christian": 1.3,
+   "muslim": 96.5,
+   "hindu": 2.1,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.0,
+   "unaffiliated": 0.0,
+   "branches": {
+    "sunni": 84.5,
+    "shia": 12.1
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "CZE": {
+   "christian": 26.4,
+   "muslim": 0.3,
+   "hindu": 0.0,
+   "buddhist": 0.1,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.3,
+   "unaffiliated": 72.8,
+   "branches": {
+    "catholic": 23.7
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "EGY": {
+   "christian": 4.8,
+   "muslim": 95.2,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.0,
+   "unaffiliated": 0.0,
+   "branches": {
+    "orthodox": 4.4,
+    "sunni": 95.2
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "IRN": {
+   "christian": 0.1,
+   "muslim": 99.8,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.1,
+   "unaffiliated": 0.0,
+   "branches": {
+    "sunni": 7.5,
+    "shia": 92.3
+   },
+   "state_religion": "Islam (Twelver Ja'fari Shia)",
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "CHL": {
+   "christian": 68.3,
+   "muslim": 0.1,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.1,
+   "folk": 1.1,
+   "other": 0.1,
+   "unaffiliated": 30.3,
+   "branches": {
+    "catholic": 54.8,
+    "protestant": 11.8
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "PRT": {
+   "christian": 85.1,
+   "muslim": 0.4,
+   "hindu": 0.2,
+   "buddhist": 0.2,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.3,
+   "unaffiliated": 13.8,
+   "branches": {
+    "catholic": 82.9
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "PER": {
+   "christian": 94.5,
+   "muslim": 0.0,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.3,
+   "other": 0.1,
+   "unaffiliated": 5.1,
+   "branches": {
+    "catholic": 80.4,
+    "protestant": 12.4
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "FIN": {
+   "christian": 72.3,
+   "muslim": 1.6,
+   "hindu": 0.1,
+   "buddhist": 0.3,
+   "jewish": 0.1,
+   "folk": 0.0,
+   "other": 0.5,
+   "unaffiliated": 25.0,
+   "branches": {
+    "protestant": 71.0
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "KAZ": {
+   "christian": 19.3,
+   "muslim": 77.9,
+   "hindu": 0.0,
+   "buddhist": 0.1,
+   "jewish": 0.0,
+   "folk": 0.1,
+   "other": 0.0,
+   "unaffiliated": 2.5,
+   "branches": {
+    "orthodox": 15.8,
+    "sunni": 77.9
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "NGA": {
+   "christian": 43.4,
+   "muslim": 56.1,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.2,
+   "other": 0.0,
+   "unaffiliated": 0.4,
+   "branches": {
+    "catholic": 10.8,
+    "protestant": 32.2,
+    "sunni": 54.7
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "DZA": {
+   "christian": 0.3,
+   "muslim": 98.4,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.0,
+   "unaffiliated": 1.3,
+   "branches": {
+    "sunni": 98.4
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "GRC": {
+   "christian": 89.5,
+   "muslim": 5.1,
+   "hindu": 0.1,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.5,
+   "unaffiliated": 4.7,
+   "branches": {
+    "orthodox": 88.3,
+    "sunni": 5.1
+   },
+   "state_religion": "Eastern Orthodoxy (Church of Greece, \"prevailing religion\")",
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "NZL": {
+   "christian": 40.3,
+   "muslim": 1.4,
+   "hindu": 2.8,
+   "buddhist": 1.2,
+   "jewish": 0.1,
+   "folk": 0.3,
+   "other": 2.6,
+   "unaffiliated": 51.4,
+   "branches": {
+    "catholic": 9.9,
+    "protestant": 28.2
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "IRQ": {
+   "christian": 0.4,
+   "muslim": 99.5,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.1,
+   "unaffiliated": 0.0,
+   "branches": {
+    "sunni": 32.3,
+    "shia": 67.2
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "HUN": {
+   "christian": 72.4,
+   "muslim": 0.1,
+   "hindu": 0.1,
+   "buddhist": 0.2,
+   "jewish": 0.1,
+   "folk": 0.1,
+   "other": 0.0,
+   "unaffiliated": 27.0,
+   "branches": {
+    "catholic": 53.0,
+    "protestant": 18.9
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "QAT": {
+   "christian": 12.5,
+   "muslim": 75.9,
+   "hindu": 10.6,
+   "buddhist": 0.2,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.4,
+   "unaffiliated": 0.3,
+   "branches": {
+    "catholic": 9.5,
+    "sunni": 68.3,
+    "shia": 7.6
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "UKR": {
+   "christian": 83.4,
+   "muslim": 0.6,
+   "hindu": 0.0,
+   "buddhist": 0.3,
+   "jewish": 0.1,
+   "folk": 0.0,
+   "other": 0.4,
+   "unaffiliated": 15.1,
+   "branches": {
+    "catholic": 5.6,
+    "orthodox": 76.4
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "MAR": {
+   "christian": 0.1,
+   "muslim": 99.7,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.1,
+   "unaffiliated": 0.1,
+   "branches": {
+    "sunni": 99.7
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "KWT": {
+   "christian": 10.5,
+   "muslim": 80.2,
+   "hindu": 8.5,
+   "buddhist": 0.1,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.3,
+   "unaffiliated": 0.2,
+   "branches": {
+    "catholic": 6.3,
+    "orthodox": 3.5,
+    "sunni": 62.2,
+    "shia": 18.1
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "SVK": {
+   "christian": 73.7,
+   "muslim": 0.1,
+   "hindu": 0.0,
+   "buddhist": 0.1,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.7,
+   "unaffiliated": 25.3,
+   "branches": {
+    "catholic": 64.2,
+    "protestant": 8.4
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "UZB": {
+   "christian": 2.8,
+   "muslim": 95.6,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 1.0,
+   "other": 0.0,
+   "unaffiliated": 0.6,
+   "branches": {
+    "sunni": 95.6
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "KEN": {
+   "christian": 85.7,
+   "muslim": 10.9,
+   "hindu": 0.1,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.6,
+   "other": 1.0,
+   "unaffiliated": 1.6,
+   "branches": {
+    "catholic": 22.3,
+    "protestant": 60.2,
+    "sunni": 10.9
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "BGR": {
+   "christian": 79.5,
+   "muslim": 10.3,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.1,
+   "unaffiliated": 10.0,
+   "branches": {
+    "orthodox": 78.5,
+    "sunni": 9.0
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "ECU": {
+   "christian": 88.5,
+   "muslim": 0.0,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 3.0,
+   "other": 0.0,
+   "unaffiliated": 8.4,
+   "branches": {
+    "catholic": 78.5,
+    "protestant": 9.0
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "DOM": {
+   "christian": 77.6,
+   "muslim": 0.0,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 2.4,
+   "other": 0.3,
+   "unaffiliated": 19.6,
+   "branches": {
+    "catholic": 58.7,
+    "protestant": 18.3
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "ETH": {
+   "christian": 61.6,
+   "muslim": 36.2,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 2.1,
+   "other": 0.0,
+   "unaffiliated": 0.1,
+   "branches": {
+    "protestant": 18.6,
+    "orthodox": 42.3,
+    "sunni": 36.2
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "GTM": {
+   "christian": 92.0,
+   "muslim": 0.0,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 1.8,
+   "other": 0.2,
+   "unaffiliated": 6.0,
+   "branches": {
+    "catholic": 56.2,
+    "protestant": 34.4
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "AGO": {
+   "christian": 93.0,
+   "muslim": 0.3,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.6,
+   "other": 0.0,
+   "unaffiliated": 6.1,
+   "branches": {
+    "catholic": 59.9,
+    "protestant": 32.3
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "GHA": {
+   "christian": 71.3,
+   "muslim": 19.9,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 3.2,
+   "other": 4.5,
+   "unaffiliated": 1.1,
+   "branches": {
+    "catholic": 12.3,
+    "protestant": 57.9,
+    "sunni": 19.9
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "OMN": {
+   "christian": 8.1,
+   "muslim": 81.8,
+   "hindu": 9.5,
+   "buddhist": 0.1,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.4,
+   "unaffiliated": 0.1,
+   "branches": {
+    "catholic": 5.1,
+    "sunni": 38.8,
+    "shia": 6.1
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "LKA": {
+   "christian": 5.6,
+   "muslim": 10.2,
+   "hindu": 14.5,
+   "buddhist": 69.6,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.0,
+   "unaffiliated": 0.1,
+   "branches": {
+    "catholic": 4.9,
+    "sunni": 10.2
+   },
+   "state_religion": "Buddhism (constitutional \"foremost place\")",
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "HRV": {
+   "christian": 90.9,
+   "muslim": 1.4,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 1.1,
+   "unaffiliated": 6.7,
+   "branches": {
+    "catholic": 86.1,
+    "orthodox": 4.3
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "CRI": {
+   "christian": 87.9,
+   "muslim": 0.0,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.1,
+   "folk": 1.4,
+   "other": 0.5,
+   "unaffiliated": 10.1,
+   "branches": {
+    "catholic": 64.5,
+    "protestant": 21.9
+   },
+   "state_religion": "Roman Catholicism",
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "LUX": {
+   "christian": 65.9,
+   "muslim": 1.8,
+   "hindu": 0.4,
+   "buddhist": 0.5,
+   "jewish": 0.5,
+   "folk": 0.0,
+   "other": 5.7,
+   "unaffiliated": 25.3,
+   "branches": {
+    "catholic": 61.7,
+    "protestant": 3.0
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "CUB": {
+   "christian": 60.7,
+   "muslim": 0.1,
+   "hindu": 0.2,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 17.4,
+   "other": 0.0,
+   "unaffiliated": 21.6,
+   "branches": {
+    "catholic": 53.0,
+    "protestant": 5.7
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "VEN": {
+   "christian": 88.1,
+   "muslim": 0.0,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 1.5,
+   "other": 0.5,
+   "unaffiliated": 9.7,
+   "branches": {
+    "catholic": 76.6,
+    "protestant": 10.0
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "SRB": {
+   "christian": 91.5,
+   "muslim": 4.4,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.0,
+   "unaffiliated": 4.0,
+   "branches": {
+    "catholic": 5.5,
+    "orthodox": 84.8,
+    "sunni": 4.4
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "CIV": {
+   "christian": 44.9,
+   "muslim": 46.3,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 2.4,
+   "other": 0.8,
+   "unaffiliated": 5.6,
+   "branches": {
+    "catholic": 21.5,
+    "protestant": 22.8,
+    "sunni": 46.3
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "LTU": {
+   "christian": 92.2,
+   "muslim": 0.1,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.6,
+   "unaffiliated": 7.1,
+   "branches": {
+    "catholic": 85.4,
+    "orthodox": 5.2
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "BLR": {
+   "christian": 85.1,
+   "muslim": 0.3,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.1,
+   "folk": 0.0,
+   "other": 0.7,
+   "unaffiliated": 13.8,
+   "branches": {
+    "catholic": 10.4,
+    "orthodox": 73.5
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "COD": {
+   "christian": 96.3,
+   "muslim": 1.3,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 1.3,
+   "other": 0.0,
+   "unaffiliated": 1.2,
+   "branches": {
+    "catholic": 47.6,
+    "protestant": 48.4
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "PAN": {
+   "christian": 91.2,
+   "muslim": 0.1,
+   "hindu": 0.1,
+   "buddhist": 0.2,
+   "jewish": 0.2,
+   "folk": 1.0,
+   "other": 1.0,
+   "unaffiliated": 6.2,
+   "branches": {
+    "catholic": 73.8,
+    "protestant": 16.1
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "TZA": {
+   "christian": 64.7,
+   "muslim": 29.9,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 1.9,
+   "other": 0.1,
+   "unaffiliated": 3.5,
+   "branches": {
+    "catholic": 34.5,
+    "protestant": 29.6,
+    "sunni": 28.4
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "URY": {
+   "christian": 44.5,
+   "muslim": 0.1,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.5,
+   "folk": 1.8,
+   "other": 0.7,
+   "unaffiliated": 52.4,
+   "branches": {
+    "catholic": 36.0,
+    "protestant": 4.8
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "MMR": {
+   "christian": 6.1,
+   "muslim": 3.3,
+   "hindu": 0.4,
+   "buddhist": 89.1,
+   "jewish": 0.0,
+   "folk": 0.8,
+   "other": 0.2,
+   "unaffiliated": 0.1,
+   "branches": {
+    "protestant": 5.1,
+    "sunni": 3.3
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "SVN": {
+   "christian": 65.4,
+   "muslim": 1.6,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.6,
+   "unaffiliated": 32.3,
+   "branches": {
+    "catholic": 61.8
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "AZE": {
+   "christian": 0.4,
+   "muslim": 94.7,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.1,
+   "folk": 0.0,
+   "other": 0.0,
+   "unaffiliated": 4.8,
+   "branches": {
+    "sunni": 28.4,
+    "shia": 66.3
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "BOL": {
+   "christian": 88.9,
+   "muslim": 0.0,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.7,
+   "other": 0.8,
+   "unaffiliated": 9.5,
+   "branches": {
+    "catholic": 74.8,
+    "protestant": 13.0
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "UGA": {
+   "christian": 87.7,
+   "muslim": 11.4,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.7,
+   "other": 0.1,
+   "unaffiliated": 0.1,
+   "branches": {
+    "catholic": 42.7,
+    "protestant": 44.9,
+    "sunni": 11.4
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "JOR": {
+   "christian": 2.8,
+   "muslim": 97.1,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.0,
+   "unaffiliated": 0.0,
+   "branches": {
+    "sunni": 97.1
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "SDN": {
+   "christian": 0.5,
+   "muslim": 98.9,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.1,
+   "other": 0.0,
+   "unaffiliated": 0.6,
+   "branches": {
+    "sunni": 98.9
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "CMR": {
+   "christian": 69.8,
+   "muslim": 25.2,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 1.6,
+   "other": 1.3,
+   "unaffiliated": 2.1,
+   "branches": {
+    "catholic": 38.1,
+    "protestant": 31.2,
+    "sunni": 25.2
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "TUN": {
+   "christian": 0.2,
+   "muslim": 99.3,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.0,
+   "unaffiliated": 0.4,
+   "branches": {
+    "sunni": 99.3
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "KHM": {
+   "christian": 0.3,
+   "muslim": 2.0,
+   "hindu": 0.0,
+   "buddhist": 97.1,
+   "jewish": 0.0,
+   "folk": 0.5,
+   "other": 0.0,
+   "unaffiliated": 0.1,
+   "branches": {},
+   "state_religion": "Buddhism",
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "ZWE": {
+   "christian": 87.2,
+   "muslim": 0.5,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 1.5,
+   "other": 0.1,
+   "unaffiliated": 10.5,
+   "branches": {
+    "catholic": 11.5,
+    "protestant": 74.5
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "TKM": {
+   "christian": 5.6,
+   "muslim": 94.3,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.0,
+   "unaffiliated": 0.1,
+   "branches": {
+    "orthodox": 4.7,
+    "sunni": 94.3
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "PRY": {
+   "christian": 93.5,
+   "muslim": 0.0,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 1.9,
+   "other": 0.2,
+   "unaffiliated": 4.2,
+   "branches": {
+    "catholic": 86.5,
+    "protestant": 6.1
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "BHR": {
+   "christian": 13.7,
+   "muslim": 74.0,
+   "hindu": 11.2,
+   "buddhist": 0.2,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.6,
+   "unaffiliated": 0.3,
+   "branches": {
+    "catholic": 8.4,
+    "protestant": 4.3,
+    "sunni": 22.2,
+    "shia": 51.8
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "LVA": {
+   "christian": 77.3,
+   "muslim": 0.7,
+   "hindu": 0.0,
+   "buddhist": 0.1,
+   "jewish": 0.2,
+   "folk": 0.0,
+   "other": 4.7,
+   "unaffiliated": 17.0,
+   "branches": {
+    "catholic": 26.5,
+    "protestant": 27.9,
+    "orthodox": 22.9
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "LBY": {
+   "christian": 0.5,
+   "muslim": 99.0,
+   "hindu": 0.1,
+   "buddhist": 0.3,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.1,
+   "unaffiliated": 0.0,
+   "branches": {
+    "sunni": 99.0
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "EST": {
+   "christian": 52.6,
+   "muslim": 0.6,
+   "hindu": 0.1,
+   "buddhist": 0.2,
+   "jewish": 0.1,
+   "folk": 1.0,
+   "other": 1.8,
+   "unaffiliated": 43.6,
+   "branches": {
+    "protestant": 27.0,
+    "orthodox": 24.1
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "NPL": {
+   "christian": 1.8,
+   "muslim": 5.1,
+   "hindu": 81.2,
+   "buddhist": 8.2,
+   "jewish": 0.0,
+   "folk": 3.7,
+   "other": 0.1,
+   "unaffiliated": 0.0,
+   "branches": {
+    "sunni": 5.1
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "CYP": {
+   "christian": 67.7,
+   "muslim": 24.4,
+   "hindu": 0.3,
+   "buddhist": 0.6,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.5,
+   "unaffiliated": 6.6,
+   "branches": {
+    "orthodox": 66.5,
+    "sunni": 24.4
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "HND": {
+   "christian": 88.5,
+   "muslim": 0.0,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 1.1,
+   "other": 0.6,
+   "unaffiliated": 9.7,
+   "branches": {
+    "catholic": 50.8,
+    "protestant": 37.0
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "ISL": {
+   "christian": 74.9,
+   "muslim": 1.2,
+   "hindu": 0.2,
+   "buddhist": 1.3,
+   "jewish": 0.2,
+   "folk": 0.2,
+   "other": 2.2,
+   "unaffiliated": 19.8,
+   "branches": {
+    "protestant": 72.0
+   },
+   "state_religion": "Evangelical Lutheran Church of Iceland",
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "GEO": {
+   "christian": 88.2,
+   "muslim": 10.5,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.3,
+   "unaffiliated": 1.0,
+   "branches": {
+    "orthodox": 86.7,
+    "sunni": 10.5
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "SEN": {
+   "christian": 2.4,
+   "muslim": 97.6,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.0,
+   "unaffiliated": 0.0,
+   "branches": {
+    "sunni": 97.6
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "SLV": {
+   "christian": 87.1,
+   "muslim": 0.0,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.6,
+   "other": 0.4,
+   "unaffiliated": 11.9,
+   "branches": {
+    "catholic": 50.5,
+    "protestant": 35.3
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "BIH": {
+   "christian": 44.7,
+   "muslim": 53.6,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.6,
+   "unaffiliated": 1.0,
+   "branches": {
+    "catholic": 12.2,
+    "orthodox": 32.4,
+    "sunni": 53.6
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "PNG": {
+   "christian": 99.1,
+   "muslim": 0.1,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.3,
+   "other": 0.2,
+   "unaffiliated": 0.3,
+   "branches": {
+    "catholic": 29.9,
+    "protestant": 68.3
+   },
+   "state_religion": "Christianity (constitutional declaration, 2025)",
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "HTI": {
+   "christian": 88.7,
+   "muslim": 0.0,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 1.6,
+   "other": 0.2,
+   "unaffiliated": 9.4,
+   "branches": {
+    "catholic": 58.0,
+    "protestant": 30.2
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "ALB": {
+   "christian": 17.8,
+   "muslim": 74.5,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.0,
+   "unaffiliated": 7.7,
+   "branches": {
+    "catholic": 10.1,
+    "orthodox": 7.4,
+    "sunni": 69.7,
+    "shia": 4.8
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "MLI": {
+   "christian": 2.6,
+   "muslim": 94.1,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.8,
+   "other": 0.0,
+   "unaffiliated": 2.5,
+   "branches": {
+    "sunni": 94.1
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "ARM": {
+   "christian": 97.3,
+   "muslim": 0.3,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 1.2,
+   "unaffiliated": 1.2,
+   "branches": {
+    "orthodox": 94.9
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "ZMB": {
+   "christian": 98.3,
+   "muslim": 0.5,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.3,
+   "other": 0.8,
+   "unaffiliated": 0.1,
+   "branches": {
+    "catholic": 21.2,
+    "protestant": 68.3
+   },
+   "state_religion": "Christianity (constitution declares a Christian nation)",
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "GIN": {
+   "christian": 11.7,
+   "muslim": 86.8,
+   "hindu": 0.0,
+   "buddhist": 0.1,
+   "jewish": 0.0,
+   "folk": 0.1,
+   "other": 0.0,
+   "unaffiliated": 1.3,
+   "branches": {
+    "catholic": 8.0,
+    "protestant": 3.6,
+    "sunni": 86.8
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "PRK": {
+   "christian": 0.4,
+   "muslim": 0.0,
+   "hindu": 0.0,
+   "buddhist": 1.5,
+   "jewish": 0.0,
+   "folk": 12.3,
+   "other": 12.9,
+   "unaffiliated": 72.9,
+   "branches": {},
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "LOW"
+  },
+  "MLT": {
+   "christian": 88.6,
+   "muslim": 3.6,
+   "hindu": 1.4,
+   "buddhist": 0.6,
+   "jewish": 0.3,
+   "folk": 0.0,
+   "other": 0.2,
+   "unaffiliated": 5.2,
+   "branches": {
+    "catholic": 87.5,
+    "sunni": 3.6
+   },
+   "state_religion": "Roman Catholicism",
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "BFA": {
+   "christian": 28.0,
+   "muslim": 67.4,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 3.6,
+   "other": 0.4,
+   "unaffiliated": 0.6,
+   "branches": {
+    "catholic": 22.9,
+    "protestant": 5.1,
+    "sunni": 67.4
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "GUY": {
+   "christian": 65.9,
+   "muslim": 6.5,
+   "hindu": 23.4,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.3,
+   "other": 0.9,
+   "unaffiliated": 2.9,
+   "branches": {
+    "catholic": 13.4,
+    "protestant": 49.6,
+    "sunni": 6.5
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "LBN": {
+   "christian": 27.9,
+   "muslim": 67.8,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 4.3,
+   "unaffiliated": 0.0,
+   "branches": {
+    "catholic": 21.0,
+    "orthodox": 6.0,
+    "sunni": 31.9,
+    "shia": 31.2
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "LOW"
+  },
+  "TTO": {
+   "christian": 70.0,
+   "muslim": 5.5,
+   "hindu": 20.6,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.8,
+   "other": 0.6,
+   "unaffiliated": 2.4,
+   "branches": {
+    "catholic": 27.8,
+    "protestant": 40.2,
+    "sunni": 5.5
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "MNG": {
+   "christian": 1.3,
+   "muslim": 3.5,
+   "hindu": 0.0,
+   "buddhist": 51.1,
+   "jewish": 0.0,
+   "folk": 2.5,
+   "other": 0.7,
+   "unaffiliated": 40.8,
+   "branches": {
+    "sunni": 3.5
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "BEN": {
+   "christian": 53.2,
+   "muslim": 31.4,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 10.5,
+   "other": 0.0,
+   "unaffiliated": 4.9,
+   "branches": {
+    "catholic": 29.9,
+    "protestant": 23.1,
+    "sunni": 31.4
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "JAM": {
+   "christian": 68.6,
+   "muslim": 0.0,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 6.2,
+   "other": 1.4,
+   "unaffiliated": 23.7,
+   "branches": {
+    "protestant": 64.8
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "KGZ": {
+   "christian": 5.8,
+   "muslim": 91.7,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 1.3,
+   "other": 0.0,
+   "unaffiliated": 1.2,
+   "branches": {
+    "orthodox": 4.8,
+    "sunni": 91.7
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "MOZ": {
+   "christian": 61.3,
+   "muslim": 19.4,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 4.9,
+   "other": 0.0,
+   "unaffiliated": 14.3,
+   "branches": {
+    "catholic": 31.1,
+    "protestant": 29.6,
+    "sunni": 19.4
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "NIC": {
+   "christian": 84.8,
+   "muslim": 0.0,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 1.8,
+   "other": 0.1,
+   "unaffiliated": 13.3,
+   "branches": {
+    "catholic": 57.8,
+    "protestant": 26.2
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "NER": {
+   "christian": 0.6,
+   "muslim": 98.1,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.1,
+   "unaffiliated": 1.2,
+   "branches": {
+    "sunni": 98.1
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "TCD": {
+   "christian": 38.9,
+   "muslim": 56.4,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 1.5,
+   "other": 0.1,
+   "unaffiliated": 3.1,
+   "branches": {
+    "catholic": 21.9,
+    "protestant": 17.1,
+    "sunni": 56.4
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "GAB": {
+   "christian": 83.7,
+   "muslim": 8.6,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 1.7,
+   "other": 0.2,
+   "unaffiliated": 5.8,
+   "branches": {
+    "catholic": 57.7,
+    "protestant": 25.9,
+    "sunni": 8.6
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "MDA": {
+   "christian": 99.5,
+   "muslim": 0.2,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.0,
+   "unaffiliated": 0.2,
+   "branches": {
+    "orthodox": 97.4
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "SYR": {
+   "christian": 3.8,
+   "muslim": 94.2,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.0,
+   "unaffiliated": 2.0,
+   "branches": {
+    "sunni": 74.7,
+    "shia": 16.5
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "LOW"
+  },
+  "BWA": {
+   "christian": 82.3,
+   "muslim": 0.3,
+   "hindu": 0.1,
+   "buddhist": 0.2,
+   "jewish": 0.0,
+   "folk": 2.1,
+   "other": 0.2,
+   "unaffiliated": 14.7,
+   "branches": {
+    "catholic": 6.8,
+    "protestant": 74.9
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "MDG": {
+   "christian": 74.2,
+   "muslim": 1.2,
+   "hindu": 0.1,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 2.2,
+   "other": 0.0,
+   "unaffiliated": 22.3,
+   "branches": {
+    "catholic": 34.9,
+    "protestant": 39.0
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "MKD": {
+   "christian": 64.7,
+   "muslim": 34.7,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.0,
+   "unaffiliated": 0.5,
+   "branches": {
+    "orthodox": 64.3,
+    "sunni": 34.7
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "YEM": {
+   "christian": 0.1,
+   "muslim": 99.9,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.0,
+   "unaffiliated": 0.1,
+   "branches": {
+    "sunni": 62.4,
+    "shia": 37.4
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "LOW"
+  },
+  "LAO": {
+   "christian": 1.5,
+   "muslim": 0.0,
+   "hindu": 0.0,
+   "buddhist": 64.2,
+   "jewish": 0.0,
+   "folk": 33.5,
+   "other": 0.8,
+   "unaffiliated": 0.1,
+   "branches": {},
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "AFG": {
+   "christian": 0.0,
+   "muslim": 99.9,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.1,
+   "unaffiliated": 0.0,
+   "branches": {
+    "sunni": 87.4,
+    "shia": 12.5
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "LOW"
+  },
+  "TJK": {
+   "christian": 1.0,
+   "muslim": 98.9,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.0,
+   "unaffiliated": 0.1,
+   "branches": {
+    "sunni": 92.0,
+    "shia": 6.9
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "PSE": {
+   "christian": 1.0,
+   "muslim": 99.0,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.0,
+   "unaffiliated": 0.0,
+   "branches": {
+    "sunni": 99.0
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "RWA": {
+   "christian": 97.0,
+   "muslim": 1.8,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.1,
+   "other": 0.0,
+   "unaffiliated": 1.0,
+   "branches": {
+    "catholic": 51.4,
+    "protestant": 45.1
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "COG": {
+   "christian": 92.2,
+   "muslim": 1.5,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 1.1,
+   "other": 0.0,
+   "unaffiliated": 5.2,
+   "branches": {
+    "catholic": 32.3,
+    "protestant": 55.2
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "MUS": {
+   "christian": 32.9,
+   "muslim": 17.5,
+   "hindu": 48.3,
+   "buddhist": 0.4,
+   "jewish": 0.0,
+   "folk": 0.1,
+   "other": 0.1,
+   "unaffiliated": 0.8,
+   "branches": {
+    "catholic": 31.3,
+    "sunni": 17.5
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "BHS": {
+   "christian": 97.6,
+   "muslim": 0.1,
+   "hindu": 0.1,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.1,
+   "other": 0.1,
+   "unaffiliated": 1.9,
+   "branches": {
+    "catholic": 14.8,
+    "protestant": 81.3
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "NAM": {
+   "christian": 90.5,
+   "muslim": 0.1,
+   "hindu": 0.1,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 3.6,
+   "other": 0.0,
+   "unaffiliated": 5.6,
+   "branches": {
+    "catholic": 22.1,
+    "protestant": 68.1
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "BRN": {
+   "christian": 6.7,
+   "muslim": 82.2,
+   "hindu": 1.3,
+   "buddhist": 6.3,
+   "jewish": 0.0,
+   "folk": 3.3,
+   "other": 0.1,
+   "unaffiliated": 0.2,
+   "branches": {
+    "catholic": 3.6,
+    "protestant": 3.1,
+    "sunni": 82.2
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "MWI": {
+   "christian": 87.4,
+   "muslim": 11.6,
+   "hindu": 0.1,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.1,
+   "unaffiliated": 0.9,
+   "branches": {
+    "catholic": 27.7,
+    "protestant": 58.1,
+    "sunni": 11.6
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "SOM": {
+   "christian": 0.0,
+   "muslim": 99.8,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.1,
+   "unaffiliated": 0.0,
+   "branches": {
+    "sunni": 99.8
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "LOW"
+  },
+  "GNQ": {
+   "christian": 88.7,
+   "muslim": 4.0,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.1,
+   "folk": 1.6,
+   "other": 0.5,
+   "unaffiliated": 5.0,
+   "branches": {
+    "catholic": 80.7,
+    "protestant": 7.5,
+    "sunni": 4.0
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "XKX": {
+   "christian": 5.6,
+   "muslim": 94.3,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.0,
+   "unaffiliated": 0.1,
+   "branches": {
+    "orthodox": 4.1,
+    "sunni": 94.3
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "TGO": {
+   "christian": 56.9,
+   "muslim": 16.1,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 18.6,
+   "other": 0.3,
+   "unaffiliated": 8.0,
+   "branches": {
+    "catholic": 34.0,
+    "protestant": 22.0,
+    "sunni": 16.1
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "MRT": {
+   "christian": 0.2,
+   "muslim": 99.2,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.5,
+   "unaffiliated": 0.1,
+   "branches": {
+    "sunni": 99.2
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "MNE": {
+   "christian": 76.0,
+   "muslim": 21.3,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 1.5,
+   "unaffiliated": 1.1,
+   "branches": {
+    "catholic": 3.5,
+    "orthodox": 72.5,
+    "sunni": 21.3
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "BRB": {
+   "christian": 77.3,
+   "muslim": 0.7,
+   "hindu": 0.5,
+   "buddhist": 0.1,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 1.2,
+   "unaffiliated": 20.1,
+   "branches": {
+    "catholic": 3.5,
+    "protestant": 71.5
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "MDV": {
+   "christian": 1.6,
+   "muslim": 94.1,
+   "hindu": 2.5,
+   "buddhist": 1.3,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.3,
+   "unaffiliated": 0.1,
+   "branches": {
+    "sunni": 94.1
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "SLE": {
+   "christian": 19.8,
+   "muslim": 80.1,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.0,
+   "unaffiliated": 0.0,
+   "branches": {
+    "catholic": 6.7,
+    "protestant": 12.9,
+    "sunni": 80.1
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "FJI": {
+   "christian": 69.5,
+   "muslim": 5.8,
+   "hindu": 24.1,
+   "buddhist": 0.1,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.3,
+   "unaffiliated": 0.3,
+   "branches": {
+    "catholic": 9.8,
+    "protestant": 57.2,
+    "sunni": 5.8
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "LBR": {
+   "christian": 85.2,
+   "muslim": 12.7,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.9,
+   "other": 0.2,
+   "unaffiliated": 1.1,
+   "branches": {
+    "catholic": 7.2,
+    "protestant": 75.6,
+    "sunni": 12.7
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "SWZ": {
+   "christian": 93.2,
+   "muslim": 0.1,
+   "hindu": 0.1,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.2,
+   "other": 0.1,
+   "unaffiliated": 6.2,
+   "branches": {
+    "catholic": 5.2,
+    "protestant": 87.2
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "SSD": {
+   "christian": 60.5,
+   "muslim": 6.2,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 32.8,
+   "other": 0.0,
+   "unaffiliated": 0.4,
+   "branches": {
+    "catholic": 39.7,
+    "protestant": 20.7,
+    "sunni": 6.2
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "LOW"
+  },
+  "DJI": {
+   "christian": 1.1,
+   "muslim": 97.7,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.1,
+   "other": 0.0,
+   "unaffiliated": 1.1,
+   "branches": {
+    "sunni": 97.7
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "SUR": {
+   "christian": 52.8,
+   "muslim": 13.1,
+   "hindu": 22.5,
+   "buddhist": 0.4,
+   "jewish": 0.0,
+   "folk": 2.3,
+   "other": 0.8,
+   "unaffiliated": 8.1,
+   "branches": {
+    "catholic": 30.0,
+    "protestant": 21.7,
+    "sunni": 13.1
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "BTN": {
+   "christian": 0.6,
+   "muslim": 0.2,
+   "hindu": 22.5,
+   "buddhist": 74.7,
+   "jewish": 0.0,
+   "folk": 1.9,
+   "other": 0.0,
+   "unaffiliated": 0.0,
+   "branches": {},
+   "state_religion": "Vajrayana Buddhism",
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "BDI": {
+   "christian": 95.0,
+   "muslim": 3.0,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.8,
+   "other": 0.0,
+   "unaffiliated": 1.3,
+   "branches": {
+    "catholic": 74.6,
+    "protestant": 20.4
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "BLZ": {
+   "christian": 74.4,
+   "muslim": 0.2,
+   "hindu": 0.2,
+   "buddhist": 0.3,
+   "jewish": 0.2,
+   "folk": 8.6,
+   "other": 0.6,
+   "unaffiliated": 15.6,
+   "branches": {
+    "catholic": 42.6,
+    "protestant": 30.2
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "CAF": {
+   "christian": 90.7,
+   "muslim": 6.2,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 2.6,
+   "other": 0.0,
+   "unaffiliated": 0.5,
+   "branches": {
+    "catholic": 28.8,
+    "protestant": 61.3,
+    "sunni": 6.2
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "CPV": {
+   "christian": 78.3,
+   "muslim": 0.3,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.7,
+   "other": 0.1,
+   "unaffiliated": 20.6,
+   "branches": {
+    "catholic": 69.2,
+    "protestant": 6.3
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "GMB": {
+   "christian": 2.9,
+   "muslim": 97.0,
+   "hindu": 0.1,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 0.0,
+   "unaffiliated": 0.0,
+   "branches": {
+    "sunni": 97.0
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "LSO": {
+   "christian": 97.3,
+   "muslim": 0.2,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.7,
+   "other": 0.0,
+   "unaffiliated": 1.7,
+   "branches": {
+    "catholic": 45.9,
+    "protestant": 50.2
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "GNB": {
+   "christian": 21.7,
+   "muslim": 56.0,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 10.7,
+   "other": 0.0,
+   "unaffiliated": 11.6,
+   "branches": {
+    "catholic": 19.3,
+    "sunni": 56.0
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "ERI": {
+   "christian": 46.7,
+   "muslim": 51.7,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.6,
+   "other": 0.0,
+   "unaffiliated": 1.1,
+   "branches": {
+    "catholic": 3.4,
+    "orthodox": 42.8,
+    "sunni": 51.7
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "LOW"
+  },
+  "TLS": {
+   "christian": 99.5,
+   "muslim": 0.3,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.1,
+   "other": 0.0,
+   "unaffiliated": 0.1,
+   "branches": {
+    "catholic": 97.7
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "COM": {
+   "christian": 0.5,
+   "muslim": 98.3,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 0.0,
+   "other": 1.1,
+   "unaffiliated": 0.1,
+   "branches": {
+    "sunni": 98.3
+   },
+   "state_religion": "Islam",
+   "year": 2020,
+   "confidence": "MEDIUM"
+  },
+  "SLB": {
+   "christian": 95.0,
+   "muslim": 0.3,
+   "hindu": 0.0,
+   "buddhist": 0.3,
+   "jewish": 0.0,
+   "folk": 2.6,
+   "other": 1.4,
+   "unaffiliated": 0.3,
+   "branches": {
+    "catholic": 18.5,
+    "protestant": 74.7
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "HIGH"
+  },
+  "VUT": {
+   "christian": 83.5,
+   "muslim": 0.0,
+   "hindu": 0.0,
+   "buddhist": 0.0,
+   "jewish": 0.0,
+   "folk": 11.2,
+   "other": 3.8,
+   "unaffiliated": 1.4,
+   "branches": {
+    "catholic": 12.4,
+    "protestant": 69.9
+   },
+   "state_religion": null,
+   "year": 2020,
+   "confidence": "MEDIUM"
+  }
+ },
+ "holy_sites": [
+  {
+   "name": "Mecca and Medina",
+   "country": "SAU",
+   "faiths": [
+    "muslim"
+   ],
+   "note": "Saudi custodianship of the Two Holy Mosques underpins its claim to lead the Sunni world; hajj quotas and visas are a diplomatic lever (notably against Iran)."
+  },
+  {
+   "name": "Jerusalem (Al-Aqsa/Temple Mount, Western Wall, Holy Sepulchre)",
+   "country": "ISR",
+   "faiths": [
+    "jewish",
+    "muslim",
+    "christian"
+   ],
+   "note": "Israeli-controlled; East Jerusalem is claimed by Palestine and its annexation is not widely recognised; Jordan's Waqf administers Al-Aqsa under a contested status quo."
+  },
+  {
+   "name": "Najaf and Karbala",
+   "country": "IRQ",
+   "faiths": [
+    "muslim"
+   ],
+   "note": "Shia shrine cities and seat of the Najaf marja'iyya (Sistani); Arbaeen pilgrimage draws millions and anchors Iranian-Iraqi ties and rivalry with Qom."
+  },
+  {
+   "name": "Qom and Mashhad",
+   "country": "IRN",
+   "faiths": [
+    "muslim"
+   ],
+   "note": "Qom seminary is the clerical base of the Islamic Republic; Imam Reza shrine in Mashhad is a major Shia pilgrimage and a wealthy state-linked foundation."
+  },
+  {
+   "name": "Vatican City / Holy See (St Peter's)",
+   "country": "ITA",
+   "faiths": [
+    "christian"
+   ],
+   "note": "Sovereign enclave in Rome; Holy See diplomacy with about 180 states and moral authority over roughly 1.3-1.4 billion Catholics."
+  },
+  {
+   "name": "Varanasi and Ayodhya",
+   "country": "IND",
+   "faiths": [
+    "hindu"
+   ],
+   "note": "Ram temple at Ayodhya (opened 2024 on the demolished Babri mosque site) and the Gyanvapi dispute in Varanasi are central to Hindu-nationalist politics and Hindu-Muslim tension."
+  },
+  {
+   "name": "Amritsar (Golden Temple)",
+   "country": "IND",
+   "faiths": [
+    "other"
+   ],
+   "note": "Sikhism's holiest shrine; 1984 Operation Blue Star still shapes Sikh diaspora politics and Khalistan-related friction with Canada, the UK and the US."
+  },
+  {
+   "name": "Lhasa (Jokhang, Potala)",
+   "country": "CHN",
+   "faiths": [
+    "buddhist"
+   ],
+   "note": "Centre of Tibetan Buddhism under tight Chinese control; Beijing claims authority over the Dalai Lama's succession, disputed by the exile government in India."
+  },
+  {
+   "name": "Bodh Gaya (Mahabodhi Temple)",
+   "country": "IND",
+   "faiths": [
+    "buddhist"
+   ],
+   "note": "Site of the Buddha's enlightenment; a tool of Indian Buddhist diplomacy toward East and Southeast Asia, with a long-running Buddhist-Hindu dispute over temple management."
+  },
+  {
+   "name": "Ecumenical Patriarchate of Constantinople (Phanar, Istanbul)",
+   "country": "TUR",
+   "faiths": [
+    "christian"
+   ],
+   "note": "First-among-equals see of Eastern Orthodoxy; Turkey restricts its status (Halki seminary closed since 1971); its 2019 grant of autocephaly to Ukraine split it from Moscow."
+  },
+  {
+   "name": "Mount Athos",
+   "country": "GRC",
+   "faiths": [
+    "christian"
+   ],
+   "note": "Autonomous monastic republic under Greek sovereignty and Constantinople's jurisdiction; watched for Russian influence and funding."
+  },
+  {
+   "name": "Moscow Patriarchate (Danilov Monastery, Cathedral of Christ the Saviour)",
+   "country": "RUS",
+   "faiths": [
+    "christian"
+   ],
+   "note": "Largest Orthodox church; closely aligned with the Kremlin, backs the war in Ukraine and contests Constantinople across the post-Soviet space and Africa."
+  },
+  {
+   "name": "Kyiv Pechersk Lavra",
+   "country": "UKR",
+   "faiths": [
+    "christian"
+   ],
+   "note": "Cradle of East Slavic Orthodoxy; state-owned, with the Moscow-linked UOC being evicted in favour of the Orthodox Church of Ukraine since 2023."
+  },
+  {
+   "name": "Lalibela",
+   "country": "ETH",
+   "faiths": [
+    "christian"
+   ],
+   "note": "Rock-hewn churches sacred to the Ethiopian Orthodox Tewahedo Church; changed hands in the Tigray war and lies in the Amhara region's Fano insurgency zone."
+  },
+  {
+   "name": "Touba",
+   "country": "SEN",
+   "faiths": [
+    "muslim"
+   ],
+   "note": "Holy city of the Mouride Sufi brotherhood with quasi-autonomous status; the Mouride caliph's backing weighs heavily in Senegalese politics; annual Grand Magal draws millions."
+  },
+  {
+   "name": "Etchmiadzin",
+   "country": "ARM",
+   "faiths": [
+    "christian"
+   ],
+   "note": "Mother See of the Armenian Apostolic Church; in open confrontation with the Pashinyan government since 2025 over the peace process with Azerbaijan."
+  }
+ ],
+ "religious_fault_lines": [
+  {
+   "countries": [
+    "SAU",
+    "IRN",
+    "BHR",
+    "KWT",
+    "ARE",
+    "QAT"
+   ],
+   "groups": "Sunni Gulf monarchies vs Shia Iran (and Shia minorities/majority in Bahrain, eastern Saudi Arabia)",
+   "status_2026": "Oct 2026: 2023 Saudi-Iran normalisation under severe strain as Houthi missiles hit Saudi cities and Riyadh resumed bombing Yemen; Tehran denies directing the Houthis and urges diplomacy.",
+   "source": "https://www.aljazeera.com/news/2026/10/19/iran-support-for-houthis-probed-as-yemen-war-re-erupts-and-saudi-cities-hit"
+  },
+  {
+   "countries": [
+    "YEM",
+    "SAU",
+    "IRN"
+   ],
+   "groups": "Zaydi Shia Houthis vs Sunni-led internationally recognised government and Saudi-led coalition",
+   "status_2026": "Sep-Oct 2026: war re-erupted after a four-year lull; Houthi gains reported around Taiz and Bab al-Mandeb, Saudi air campaign resumed.",
+   "source": "https://www.aljazeera.com/news/2026/10/12/iran-saudi-talks-on-yemens-houthis-whats-in-it-for-tehran"
+  },
+  {
+   "countries": [
+    "IRQ",
+    "IRN"
+   ],
+   "groups": "Shia majority (Iran-aligned militias and parties) vs Sunni Arabs; Kurds, Yazidis and Christians as vulnerable minorities",
+   "status_2026": "2026: open sectarian war has not resumed since ISIS's 2017 defeat; politics remain apportioned by sect and Iran-backed militias are a standing source of friction (not re-checked against November 2026 news).",
+   "source": "https://www.cfr.org/global-conflict-tracker/conflict/political-instability-iraq"
+  },
+  {
+   "countries": [
+    "LBN",
+    "ISR",
+    "IRN"
+   ],
+   "groups": "Shia Hezbollah vs Lebanese state, Sunni, Christian and Druze blocs; Israel",
+   "status_2026": "Early 2026: army completed first phase of Hezbollah disarmament south of the Litani; Israel continued strikes and held five positions; Hezbollah refused further disarmament (latest verified: January 2026).",
+   "source": "https://www.pbs.org/newshour/world/israel-launches-airstrikes-in-lebanon-as-deadline-to-disarm-hezbollah-looms"
+  },
+  {
+   "countries": [
+    "SYR",
+    "ISR",
+    "TUR"
+   ],
+   "groups": "Sunni Islamist-led government vs Alawites (coast, Homs) and Druze (Sweida); Kurds in the north-east",
+   "status_2026": "March 2026: sectarian killings of Alawites continue after the March 2025 coastal massacres (about 1,400 dead) and July 2025 Sweida clashes; Sweida inquiry published 17 March 2026 (no November 2026 report found).",
+   "source": "https://forbinfull.org/2026/03/05/the-continued-killing-of-alawites-and-druze-highlights-persistent-obstacles-to-an-inclusive-syria/"
+  },
+  {
+   "countries": [
+    "PAK",
+    "AFG"
+   ],
+   "groups": "Sunni vs Shia (Kurram, Parachinar; Hazaras in Quetta); Sunni extremists vs Ahmadis and Christians; Deobandi militants (TTP) vs state",
+   "status_2026": "2025-26: Kurram tribal fighting since July 2024 (130+ dead in late 2024) paused by jirga truces that have repeatedly frayed; specific 2026 events not verified.",
+   "source": "https://rsis.edu.sg/ctta-newsarticle/the-remaking-of-sectarian-fault-lines-in-pakistan-why-violence-in-kurram-tribal-district-matters/"
+  },
+  {
+   "countries": [
+    "IND",
+    "PAK",
+    "BGD"
+   ],
+   "groups": "Hindu majority / Hindu-nationalist movement vs Muslim minority (also Christians); Kashmir",
+   "status_2026": "2026: USCIRF again recommended India as a Country of Particular Concern (report covering 2025: mob violence, Waqf Amendment Act partly stayed by the Supreme Court in Sept 2025); New Delhi rejects the findings.",
+   "source": "https://www.uscirf.gov/news-room/releases-statements/india-must-be-held-accountable-religious-freedom-violations"
+  },
+  {
+   "countries": [
+    "MMR",
+    "BGD"
+   ],
+   "groups": "Buddhist Rakhine (Arakan Army) and Bamar military vs Muslim Rohingya",
+   "status_2026": "Nov 2026: Arakan Army holds most of Rakhine and is closing on Sittwe; documented abuses and land seizures against Rohingya; Rohingya armed groups fighting it from the Bangladesh border; over a million refugees still in Bangladesh.",
+   "source": "https://www.hrw.org/news/2026/05/18/myanmar-no-redress-for-rohingya-muslims-in-arakan-army-massacre"
+  },
+  {
+   "countries": [
+    "CHN"
+   ],
+   "groups": "Chinese state vs Uyghur and other Turkic Muslims (Xinjiang) and Tibetan Buddhists",
+   "status_2026": "2026: mass-surveillance and 'sinicisation' policies persist; dispute over the Dalai Lama's succession sharpened after his July 2025 statement that only his own trust will recognise a successor (not re-checked this session).",
+   "source": "https://www.cfr.org/backgrounder/china-xinjiang-uyghurs-muslims-repression-genocide-human-rights"
+  },
+  {
+   "countries": [
+    "NGA"
+   ],
+   "groups": "Muslim north / Fulani herder militias and jihadists (Boko Haram, ISWAP) vs Christian farming communities of the Middle Belt and south",
+   "status_2026": "Nov 2026: a year after the US designated Nigeria a Country of Particular Concern, Washington says attacks on Middle Belt Christians persist; about 1.3 million displaced; Abuja disputes the religious framing.",
+   "source": "https://www.timeslive.co.za/news/africa/2026-11-16-us-presses-nigeria-on-christian-violence-as-attacks-persist/"
+  },
+  {
+   "countries": [
+    "MLI",
+    "BFA",
+    "NER",
+    "BEN",
+    "TGO"
+   ],
+   "groups": "Salafi-jihadist groups (JNIM/al-Qaeda, Islamic State Sahel) vs juntas, Sufi-traditional Muslims and Christians",
+   "status_2026": "2026: JNIM and Tuareg FLA launched a coordinated offensive on Bamako, Kati and Kidal on 25 April 2026; large JNIM assaults across northern and eastern Burkina Faso since February; spillover toward Benin and Nigeria (latest found: September 2026).",
+   "source": "https://chathamhouse.org/2026/04/mali-attacks-show-security-cannot-be-delivered-military-means-alone"
+  },
+  {
+   "countries": [
+    "ETH",
+    "ERI"
+   ],
+   "groups": "Ethiopian Orthodox vs Protestant (Pentecostal) and Muslim communities; ethnic conflicts in Amhara, Oromia, Tigray overlaying church splits",
+   "status_2026": "2026: Fano insurgency in Amhara continues and Orthodox church has faced ethnic schism attempts (Oromia 2023, Tigray); status not re-checked this session.",
+   "source": "https://www.cfr.org/global-conflict-tracker/conflict/conflict-ethiopia"
+  },
+  {
+   "countries": [
+    "ISR",
+    "PSE",
+    "JOR"
+   ],
+   "groups": "Jewish Israelis vs Muslim (and Christian) Palestinians; control of Jerusalem's holy sites",
+   "status_2026": "Nov 2026: the October 2025 Gaza ceasefire is near collapse, with an Israeli ground operation in central Gaza and about 1,650 Palestinians killed since the truce; settler violence and closures in the West Bank.",
+   "source": "https://www.aljazeera.com/amp/news/2026/11/18/what-does-israels-new-ground-offensive-mean-for-palestinians-in-gaza"
+  },
+  {
+   "countries": [
+    "LKA"
+   ],
+   "groups": "Sinhalese Buddhist majority vs Tamil Hindus and Muslims",
+   "status_2026": "2026: no armed conflict since 2009; periodic Buddhist-nationalist agitation against Muslims (2018 riots, 2019 Easter bombings aftermath) and disputes over temples in the Tamil north-east (not re-checked this session).",
+   "source": "https://www.uscirf.gov/countries/sri-lanka"
+  },
+  {
+   "countries": [
+    "GBR",
+    "IRL"
+   ],
+   "groups": "Protestant unionists vs Catholic nationalists in Northern Ireland",
+   "status_2026": "2026: residual; power-sharing at Stormont restored February 2024, low-level dissident republican and loyalist paramilitary activity and segregated communities remain (not re-checked this session).",
+   "source": "https://www.cfr.org/backgrounder/northern-ireland-peace-process"
+  },
+  {
+   "countries": [
+    "UKR",
+    "RUS"
+   ],
+   "groups": "Orthodox Church of Ukraine (Constantinople-recognised) vs Ukrainian Orthodox Church (Moscow-linked) and the Russian Orthodox Church",
+   "status_2026": "2026: Kyiv appeal court on 6 April 2026 annulled the state expert review tying the UOC to Moscow; the state service appealed and re-issued it in May; the case to dissolve the UOC's Kyiv Metropolis under the 2024 law is still pending.",
+   "source": "https://orthochristian.com/177280.html"
+  },
+  {
+   "countries": [
+    "ARM",
+    "AZE",
+    "TUR"
+   ],
+   "groups": "Christian Armenians vs Muslim (mostly Shia, secular) Azerbaijanis; fate of Armenian churches in Karabakh",
+   "status_2026": "Aug 2026: peace treaty initialled in Washington on 8 August 2025 but still unsigned; Baku demands Armenia amend its constitution first; Karabakh emptied of Armenians since 2023.",
+   "source": "https://eurasianet.org/assessing-armenian-azerbaijani-peace-deal-one-year-later"
+  },
+  {
+   "countries": [
+    "CAF"
+   ],
+   "groups": "Mainly Muslim ex-Seleka factions vs mainly Christian/animist anti-balaka militias",
+   "status_2026": "2025-26: violence much reduced from 2013-14; two main rebel groups (UPC, 3R) signed a peace deal in April 2025; pockets of armed-group activity persist (not re-checked this session).",
+   "source": "https://www.cfr.org/global-conflict-tracker/conflict/violence-central-african-republic"
+  },
+  {
+   "countries": [
+    "EGY"
+   ],
+   "groups": "Sunni Muslim majority vs Coptic Orthodox minority",
+   "status_2026": "2026: no large attacks recently; sporadic village-level mob violence over church building and conversions, with Copts' legal position improved but unequal (not re-checked this session).",
+   "source": "https://www.uscirf.gov/countries/egypt"
+  },
+  {
+   "countries": [
+    "IDN"
+   ],
+   "groups": "Sunni mainstream and hardline groups vs Christians, Ahmadis and Shia; sharia-governed Aceh; Christian-majority Papua",
+   "status_2026": "2026: low-intensity; local church-permit disputes and blasphemy prosecutions continue; Jemaah Islamiyah announced its dissolution in 2024 (not re-checked this session).",
+   "source": "https://www.uscirf.gov/countries/indonesia"
+  },
+  {
+   "countries": [
+    "PHL"
+   ],
+   "groups": "Muslim Moros of Mindanao vs Christian-majority state; Islamic State-linked splinters",
+   "status_2026": "2026: peace deal with the MILF holds through the Bangsamoro autonomous region, whose first parliamentary election has been repeatedly postponed; small IS-linked cells remain (not re-checked this session).",
+   "source": "https://www.crisisgroup.org/asia/south-east-asia/philippines"
+  },
+  {
+   "countries": [
+    "THA",
+    "MYS"
+   ],
+   "groups": "Malay Muslim insurgents (BRN) vs Buddhist-majority Thai state in Pattani, Yala, Narathiwat",
+   "status_2026": "Sep 2026: Malaysia-mediated talks stalled since December 2025; BRN seeks self-government within Thailand; arson attacks in August 2026; more than 7,000 dead since 2004.",
+   "source": "https://www.thestar.com.my/news/world/2026/08/19/thailand-seeks-new-path-to-end-deadly-southern-insurgency-negotiator-says"
+  },
+  {
+   "countries": [
+    "SDN",
+    "SSD"
+   ],
+   "groups": "Islamist-aligned army vs RSF in Sudan, with attacks on Christians and non-Arab groups; Muslim north vs Christian/animist legacy",
+   "status_2026": "2026: civil war since April 2023 continues, with churches and mosques destroyed and mass atrocities in Darfur (El Fasher fell to the RSF in October 2025); not re-checked this session.",
+   "source": "https://www.cfr.org/global-conflict-tracker/conflict/power-struggle-sudan"
+  }
+ ]
+}

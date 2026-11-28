@@ -22,14 +22,15 @@ overrides:
 | Military | strength 0.8, 0.5% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 35 / -15 |
+| Religion | 71% Christian, mostly Protestant; largest minority muslim 20%; role in the state 30; sectarian tension 17 |
 | Food | imports 30% of its cereals; vulnerability 0.24 |
 | Energy | net fuel trade -1.5% of GDP; produces 105% of what it uses |
 
 **Neighbours:** [[Togo]], [[Ivory Coast]], [[Burkina Faso]]
 
 ### Relations
-- Closest: [[South Africa]] 22, [[Brazil]] 19, [[Romania]] 18, [[Argentina]] 18, [[Hungary]] 16
-- Worst: [[Russia]] -23, [[China]] -4, [[Iran]] -4, [[Saudi Arabia]] -3, [[Egypt]] -2
+- Closest: [[South Africa]] 29, [[Brazil]] 22, [[Romania]] 22, [[Argentina]] 21, [[Hungary]] 20
+- Worst: [[Russia]] -19, [[Iran]] -7, [[Saudi Arabia]] -5, [[China]] -5, [[Egypt]] -3
 
 ### Trade (2023)
 - **Fuels:** imports $5.2bn (from [[Netherlands]] 27%, [[Russia]] 19%, [[Belgium]] 6%); exports $4.6bn (to [[United States]] 27%, [[China]] 25%, [[Italy]] 12%)

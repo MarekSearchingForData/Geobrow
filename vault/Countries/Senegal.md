@@ -22,14 +22,15 @@ overrides:
 | Military | strength 0.9, 1.6% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 60 / -25 |
+| Religion | 98% Muslim, mostly Sunni; role in the state 30; sectarian tension 3 |
 | Food | imports 51% of its cereals; vulnerability 0.46 |
 | Energy | net fuel trade -1.1% of GDP; produces 24% of what it uses |
 
 **Neighbours:** [[Mauritania]], [[Mali]], [[Guinea-Bissau]], [[Guinea]], [[Gambia]]
 
 ### Relations
-- Closest: [[Mexico]] 22, [[South Africa]] 20, [[Peru]] 18, [[Colombia]] 18, [[Argentina]] 17
-- Worst: [[Russia]] -19, [[China]] -1, [[Iran]] -1, [[Norway]] 0, [[Saudi Arabia]] 0
+- Closest: [[Malaysia]] 27, [[Nigeria]] 23, [[Indonesia]] 23, [[Bangladesh]] 22, [[Mexico]] 21
+- Worst: [[Russia]] -20, [[Iran]] -6, [[China]] -1, [[Norway]] 0, [[Ireland]] 1
 
 ### Trade (2023)
 - **Fuels:** imports $3.5bn (from [[Nigeria]] 28%, [[Russia]] 20%, [[Belgium]] 14%); exports $860m (to [[Mali]] 84%, [[Gambia]] 5%, [[Guinea-Bissau]] 2%)

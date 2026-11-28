@@ -22,6 +22,7 @@ overrides:
 | Military | strength 18.7, 7.8% of GDP, 90 warheads |
 | AI capability | 43 of 100, compute access 94% |
 | Nationalism / economic line | 65 / 30 |
+| Religion | 77% Jewish; largest minority muslim 15%; role in the state 35; sectarian tension 16 |
 | Food | imports 96% of its cereals; vulnerability 0.18 |
 | Energy | net fuel trade -0.8% of GDP; produces 95% of what it uses |
 
@@ -36,8 +37,8 @@ overrides:
 **Neighbours:** [[Syria]], [[Lebanon]], [[Jordan]], [[Palestine]], [[Egypt]]
 
 ### Relations
-- Closest: [[United States]] 50, [[United Arab Emirates]] 23, [[Netherlands]] 12, [[Chile]] 11, [[Greece]] 11
-- Worst: [[Iran]] -93, [[Turkey]] -48, [[Russia]] -27, [[China]] -8, [[Vietnam]] -4
+- Closest: [[United States]] 50, [[United Arab Emirates]] 22, [[Netherlands]] 12, [[Taiwan]] 10, [[Chile]] 10
+- Worst: [[Iran]] -96, [[Turkey]] -49, [[Russia]] -28, [[China]] -9, [[Vietnam]] -4
 
 ### Trade (2023)
 - **Fuels:** imports $1.0bn (from [[Russia]] 47%, [[Turkey]] 14%, [[United States]] 9%); exports $5.3bn (to [[Egypt]] 46%, [[Turkey]] 12%, [[Cyprus]] 11%)

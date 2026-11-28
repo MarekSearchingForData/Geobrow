@@ -22,6 +22,7 @@ overrides:
 | Military | strength 0.3, 0.4% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 56 / 0 |
+| Religion | 99% Christian, mostly Protestant; role in the state 10; sectarian tension 3 |
 | Food | imports 98% of its cereals; vulnerability 0.7 |
 | Energy | net fuel trade 18% of GDP |
 
@@ -30,8 +31,8 @@ overrides:
 **Neighbours:** [[Indonesia]]
 
 ### Relations
-- Closest: [[Indonesia]] 24, [[Singapore]] 23, [[Thailand]] 22, [[Philippines]] 20, [[Malaysia]] 19
-- Worst: [[Russia]] -16, [[Norway]] -3, [[Ireland]] -2, [[Denmark]] -1, [[Germany]] -1
+- Closest: [[Indonesia]] 24, [[Philippines]] 24, [[Singapore]] 23, [[Thailand]] 22, [[Malaysia]] 18
+- Worst: [[Russia]] -13, [[Iran]] 0, [[Ireland]] 2, [[Saudi Arabia]] 2, [[Germany]] 3
 
 ### Trade (2023)
 - **Fuels:** imports $560m (from [[Singapore]] 73%, [[Australia]] 18%, [[Malaysia]] 6%); exports $7.0bn (to [[Japan]] 40%, [[China]] 32%, [[South Korea]] 13%)

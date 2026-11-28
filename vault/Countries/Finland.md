@@ -22,6 +22,7 @@ overrides:
 | Military | strength 4.7, 2.6% of GDP |
 | AI capability | 40 of 100, compute access 94% |
 | Nationalism / economic line | 45 / 35 |
+| Religion | 72% Christian, mostly Protestant; role in the state 5; sectarian tension 1 |
 | Food | imports 16% of its cereals; vulnerability 0.05 |
 | Energy | net fuel trade -1.1% of GDP; produces 66% of what it uses |
 
@@ -34,8 +35,8 @@ overrides:
 **Neighbours:** [[Sweden]], [[Russia]], [[Norway]]
 
 ### Relations
-- Closest: [[Sweden]] 98, [[Denmark]] 98, [[Belgium]] 96, [[Germany]] 96, [[Portugal]] 94
-- Worst: [[Russia]] -85, [[Iran]] -42, [[China]] -14, [[Saudi Arabia]] -13, [[Egypt]] -12
+- Closest: [[Sweden]] 100, [[Denmark]] 100, [[Germany]] 100, [[Belgium]] 100, [[Portugal]] 97
+- Worst: [[Russia]] -81, [[Iran]] -44, [[China]] -14, [[Saudi Arabia]] -14, [[Egypt]] -13
 - Sanctions imposed on: [[Russia]], [[Iran]], [[Belarus]], [[Myanmar]], [[North Korea]]
 
 ### Trade (2023)

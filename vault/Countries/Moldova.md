@@ -22,6 +22,7 @@ overrides:
 | Military | strength 0.3, 0.6% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 20 / 20 |
+| Religion | 100% Christian, mostly Orthodox; role in the state 15; sectarian tension 0 |
 | Food | imports 8% of its cereals; vulnerability 0.09 |
 | Energy | net fuel trade -11.7% of GDP; produces 15% of what it uses |
 
@@ -30,8 +31,8 @@ overrides:
 **Neighbours:** [[Ukraine]], [[Romania]]
 
 ### Relations
-- Closest: [[Romania]] 24, [[Hungary]] 21, [[Netherlands]] 20, [[Poland]] 20, [[Ukraine]] 18
-- Worst: [[Russia]] -58, [[China]] -5, [[Iran]] -5, [[Saudi Arabia]] -4, [[Egypt]] -3
+- Closest: [[Romania]] 31, [[Ukraine]] 25, [[Hungary]] 24, [[Poland]] 23, [[Greece]] 22
+- Worst: [[Russia]] -50, [[Iran]] -7, [[China]] -5, [[Saudi Arabia]] -5, [[Egypt]] -3
 
 ### Trade (2023)
 - **Fuels:** imports $2.0bn (from [[Romania]] 41%, [[Ukraine]] 18%, [[India]] 8%); exports $70m (to [[Romania]] 41%, [[Ukraine]] 34%, [[Zimbabwe]] 24%)

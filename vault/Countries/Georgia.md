@@ -22,6 +22,7 @@ overrides:
 | Military | strength 0.8, 1.7% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 70 / 25 |
+| Religion | 88% Christian, mostly Orthodox; largest minority muslim 11%; role in the state 45; sectarian tension 13 |
 | Food | imports 69% of its cereals; vulnerability 0.22 |
 | Energy | net fuel trade -3.6% of GDP; produces 19% of what it uses |
 
@@ -30,8 +31,8 @@ overrides:
 **Neighbours:** [[Turkey]], [[Russia]], [[Azerbaijan]], [[Armenia]]
 
 ### Relations
-- Closest: [[Turkey]] 25, [[India]] 24, [[Hungary]] 22, [[Ukraine]] 19, [[Colombia]] 19
-- Worst: [[Russia]] -54, [[New Zealand]] -2, [[Australia]] -1, [[Canada]] -1, [[Norway]] 0
+- Closest: [[Ukraine]] 27, [[Hungary]] 26, [[Turkey]] 23, [[Colombia]] 23, [[Peru]] 23
+- Worst: [[Russia]] -44, [[New Zealand]] -3, [[Iran]] 1, [[Australia]] 2, [[Canada]] 2
 
 ### Trade (2023)
 - **Fuels:** imports $1.7bn (from [[Russia]] 45%, [[Azerbaijan]] 24%, [[Romania]] 10%); exports $620m (to [[Turkey]] 82%, [[Iran]] 5%, [[Spain]] 4%)

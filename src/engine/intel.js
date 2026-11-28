@@ -31,6 +31,7 @@ const PAST = {
   aipush: () => 'launched a national AI programme',
   release: (w, a) => `restored sovereignty to ${nameOf(w, a.target)}`,
   spy: (w, a) => `expanded its espionage against ${nameOf(w, a.target)}`,
+  faith: (w, a) => (a.stance === 'appeal' ? 'appealed to its co-religionists abroad' : a.stance === 'secular' ? 'curbed the role of religion in the state' : 'gave the majority faith a privileged place in the state'),
   strike: (w, a) => `used nuclear weapons against ${nameOf(w, a.target)}`,
   deploy: (w, a) => `sent ${a.kind === 'fleet' ? 'a fleet' : 'an army'} to ${a.to?.startsWith('cp:') ? (w.chokepoints.find((c) => `cp:${c.id}` === a.to)?.name ?? 'a strait') : nameOf(w, a.to)}${a.mission === 'blockade' ? ' to impose a blockade' : ''}`,
 };

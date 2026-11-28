@@ -22,6 +22,7 @@ overrides:
 | Military | strength 2, 2% of GDP |
 | AI capability | 19 of 100, compute access 94% |
 | Nationalism / economic line | 60 / -10 |
+| Religion | 80% Christian, mostly Orthodox; largest minority muslim 10%; role in the state 20; sectarian tension 9 |
 | Food | imports 6% of its cereals; vulnerability 0.04 |
 | Energy | net fuel trade -3.6% of GDP; produces 57% of what it uses |
 
@@ -32,8 +33,8 @@ overrides:
 **Neighbours:** [[Turkey]], [[Serbia]], [[Romania]], [[North Macedonia]], [[Greece]]
 
 ### Relations
-- Closest: [[Hungary]] 96, [[Romania]] 89, [[Italy]] 87, [[Poland]] 87, [[Czechia]] 87
-- Worst: [[Russia]] -57, [[Iran]] -29, [[China]] -2, [[Saudi Arabia]] 0, [[Egypt]] 0
+- Closest: [[Hungary]] 99, [[Romania]] 96, [[Greece]] 92, [[Italy]] 91, [[Poland]] 90
+- Worst: [[Russia]] -48, [[Iran]] -32, [[China]] -2, [[Saudi Arabia]] -2, [[Egypt]] 0
 - Sanctions imposed on: [[Russia]], [[Iran]], [[Belarus]], [[Myanmar]], [[North Korea]]
 
 ### Trade (2023)

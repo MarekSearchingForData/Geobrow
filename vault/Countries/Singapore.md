@@ -22,6 +22,7 @@ overrides:
 | Military | strength 7.6, 3% of GDP |
 | AI capability | 46 of 100, compute access 76% |
 | Nationalism / economic line | 40 / 45 |
+| Religion | 31% Buddhist; largest minority christian 19%; role in the state 0; sectarian tension 13 |
 | Food | imports 46% of its cereals; vulnerability 0.1 |
 | Energy | net fuel trade -4.1% of GDP; produces -194% of what it uses |
 
@@ -30,8 +31,8 @@ overrides:
 **Depends on:** [[Taiwan Strait]] ($54.9bn of imports), [[Strait of Hormuz]] ($17.7bn of imports), [[Bab el-Mandeb]] ($16.4bn of imports), [[Suez Canal - SUMED]] ($16.1bn of imports)
 
 ### Relations
-- Closest: [[Indonesia]] 44, [[Malaysia]] 42, [[Philippines]] 42, [[Thailand]] 40, [[Vietnam]] 32
-- Worst: [[Russia]] -18, [[Norway]] -1, [[Ireland]] 0, [[United States]] 0, [[Denmark]] 0
+- Closest: [[Thailand]] 44, [[Indonesia]] 44, [[Malaysia]] 42, [[Philippines]] 41, [[Vietnam]] 32
+- Worst: [[Russia]] -18, [[Iran]] -1, [[Norway]] -1, [[United States]] 0, [[Ireland]] 0
 - Chip controls from: [[United States]]
 
 ### Trade (2023)

@@ -22,6 +22,7 @@ overrides:
 | Military | strength 0.3, 0.4% of GDP |
 | AI capability | 21 of 100, compute access 94% |
 | Nationalism / economic line | 49 / 0 |
+| Religion | 89% Christian, mostly Catholic; role in the state 10; sectarian tension 3 |
 | Food | imports 100% of its cereals; vulnerability 0.19 |
 | Energy | net fuel trade -5.1% of GDP; produces -287% of what it uses |
 
@@ -30,8 +31,8 @@ overrides:
 **Depends on:** [[Bab el-Mandeb]] ($2.0bn of imports), [[Suez Canal - SUMED]] ($1.7bn of imports)
 
 ### Relations
-- Closest: [[Poland]] 39, [[Greece]] 37, [[Slovakia]] 37, [[Romania]] 35, [[France]] 35
-- Worst: [[Russia]] -69, [[Iran]] -31, [[China]] -8, [[Vietnam]] -3, [[Turkey]] -3
+- Closest: [[Poland]] 46, [[Slovakia]] 44, [[Italy]] 42, [[Hungary]] 40, [[France]] 40
+- Worst: [[Russia]] -65, [[Iran]] -33, [[China]] -8, [[Turkey]] -3, [[Saudi Arabia]] -3
 - Sanctions imposed on: [[Russia]], [[Iran]], [[Belarus]], [[Myanmar]], [[North Korea]]
 
 ### Trade (2023)

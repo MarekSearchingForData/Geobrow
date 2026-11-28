@@ -155,3 +155,21 @@ A fleet on a strait can escort (each month it gets a little more cargo through a
 A formation is sent home if its host no longer accepts it: hosts are allies, clients, countries where relations are 55 or better, co-belligerents, and any country you are at war with. Strength abroad adds to the debt.
 
 AI governments move armies to their wars, mass on a border before a planned attack, and bring them home afterwards. They do not yet redeploy fleets or reposition for deterrence.
+
+## Religion (`religion.js`)
+
+Each country has a religious composition: shares for Christian, Muslim, Hindu, Buddhist, Jewish, folk and traditional, other, and unaffiliated, plus Catholic, Protestant, Orthodox, Sunni and Shia shares where they are at least about 3% of the population. The data is in `data/seed/religion.json` (sources in `docs/research-religion.md`); a country missing from it gets a rough regional estimate, flagged in its panel. From the shares the model derives the largest faith, its leading branch if one holds at least half of it, the largest minority, and a diversity index.
+
+How much religion matters to a state's behaviour depends on `pol.religious`, the role of religion in the state (0 secular, 100 clerical rule), which already came from the politics research.
+
+**Between states.** With `r` the mean of the two governments' `pol.religious` divided by 100: the same faith adds `3 + 9r` to relations (and `2 + 4r` more for the same branch); a Sunni-led and a Shia-led state get `2 − 16r`, so secular ones barely notice and religious ones are rivals; different faiths subtract `7r²`, which is negligible unless both states are religious.
+
+**Inside a state.** Sectarian tension is `diversity × (0.35 + religious/100 + nationalism above 50 / 120 + 0.15 if populist) × 62`, plus a little for civil war and insurgency. Tension already present at the start is part of the country's real stability; tension added since costs stability. Above 22 it can break out as communal violence; above 40 in a less-than-democratic state the government may move against a minority, which angers governments of that minority's faith and sends refugees to co-religionist neighbours.
+
+**Solidarity.** While a country is under attack by a state of another faith or branch, religious governments that share the defender's faith cool toward the attacker month by month.
+
+**Drift.** Each year the unaffiliated share grows slightly in countries above about $18,000 a head, religion's role in the state creeps up in unstable, religiously uniform countries and down in rich ones, and a nationalist-populist election win in a uniform country raises it. A revolution captured by clerics produces a religious state named for the majority faith.
+
+**Policy.** A government can appeal to co-religionists abroad (warmer relations with states of the same faith, cooler with religious states of others), favour the majority faith (steadies a uniform country, divides a mixed one, and costs standing with the minority's co-religionists), or curb religion's role in the state (eases minorities, angers a devout majority).
+
+The model describes these dynamics and takes no view on any faith. It leaves out a great deal: denominations beyond the five branches, religiosity of the population as distinct from the state, and religious institutions as actors.

@@ -22,6 +22,7 @@ overrides:
 | Military | strength 4, 1.1% of GDP |
 | AI capability | 36 of 100, compute access 94% |
 | Nationalism / economic line | 30 / 15 |
+| Religion | 68% Christian, mostly Catholic; largest minority muslim 8%; role in the state 10; sectarian tension 5 |
 | Food | imports 43% of its cereals; vulnerability 0.09 |
 | Energy | net fuel trade -1.6% of GDP; produces 44% of what it uses |
 
@@ -32,8 +33,8 @@ overrides:
 **Neighbours:** [[Switzerland]], [[Slovakia]], [[Slovenia]], [[Italy]], [[Hungary]], [[Germany]], [[Czechia]]
 
 ### Relations
-- Closest: [[Belgium]] 48, [[Germany]] 48, [[Portugal]] 47, [[Ireland]] 47, [[France]] 47
-- Worst: [[Russia]] -69, [[Iran]] -41, [[China]] -13, [[Saudi Arabia]] -12, [[Egypt]] -11
+- Closest: [[Belgium]] 54, [[Portugal]] 54, [[Ireland]] 53, [[France]] 52, [[Germany]] 52
+- Worst: [[Russia]] -65, [[Iran]] -43, [[China]] -13, [[Saudi Arabia]] -13, [[Egypt]] -12
 - Sanctions imposed on: [[Russia]], [[Iran]], [[Belarus]], [[Myanmar]], [[North Korea]]
 
 ### Trade (2023)

@@ -22,14 +22,15 @@ overrides:
 | Military | strength 2.3, 2.9% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 75 / -80 |
+| Religion | 61% Christian, mostly Catholic; largest minority folk and traditional 17%; role in the state 0; sectarian tension 10 |
 | Food | imports 81% of its cereals; vulnerability 0.27 |
 | Energy | net fuel trade -2.6% of GDP; produces 31% of what it uses |
 
 **Flashpoints:** [[Cuba (US fuel blockade)]] (70)
 
 ### Relations
-- Closest: [[China]] 49, [[Russia]] 23, [[Vietnam]] 16, [[Egypt]] 15, [[Iran]] 15
-- Worst: [[United States]] -65, [[Norway]] -15, [[Ireland]] -14, [[Denmark]] -14, [[Germany]] -13
+- Closest: [[China]] 49, [[Russia]] 27, [[Vietnam]] 16, [[Egypt]] 15, [[Colombia]] 15
+- Worst: [[United States]] -62, [[New Zealand]] -13, [[Norway]] -12, [[Denmark]] -11, [[Finland]] -10
 - Under sanctions from: [[United States]]
 
 ### Trade (2023)

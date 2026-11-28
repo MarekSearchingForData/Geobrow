@@ -22,6 +22,7 @@ overrides:
 | Military | strength 3.9, 6.6% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 85 / -30 |
+| Religion | 89% Buddhist; largest minority christian 6%; role in the state 45; sectarian tension 24 |
 | Food | imports 1% of its cereals; vulnerability 0.41 |
 | Energy | net fuel trade -0.9% of GDP; produces 110% of what it uses |
 
@@ -32,8 +33,8 @@ overrides:
 **Neighbours:** [[Thailand]], [[Laos]], [[India]], [[China]], [[Bangladesh]]
 
 ### Relations
-- Closest: [[Vietnam]] 28, [[Thailand]] 22, [[Indonesia]] 19, [[Philippines]] 19, [[China]] 18
-- Worst: [[Canada]] -44, [[United Kingdom]] -43, [[United States]] -40, [[Ireland]] -33, [[Denmark]] -33
+- Closest: [[Thailand]] 28, [[Vietnam]] 27, [[Singapore]] 22, [[Philippines]] 18, [[Indonesia]] 18
+- Worst: [[Canada]] -45, [[United Kingdom]] -44, [[United States]] -41, [[Ireland]] -33, [[Denmark]] -33
 - Under sanctions from: [[United States]], [[Germany]], [[United Kingdom]], [[France]], [[Italy]], [[Canada]], [[Spain]], [[Netherlands]], [[Poland]], [[Belgium]], [[Ireland]], [[Sweden]] and 6 more
 
 ### Trade (2023)

@@ -22,14 +22,15 @@ overrides:
 | Military | strength 0.1, 1% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 54 / 0 |
+| Religion | 74% Christian, mostly Catholic; largest minority folk and traditional 9%; role in the state 10; sectarian tension 5 |
 | Food | imports 21% of its cereals; vulnerability 0.15 |
 | Energy | net fuel trade -5.9% of GDP |
 
 **Neighbours:** [[Mexico]], [[Guatemala]]
 
 ### Relations
-- Closest: [[Argentina]] 23, [[Brazil]] 23, [[Peru]] 22, [[Colombia]] 22, [[Mexico]] 21
-- Worst: [[Russia]] -20, [[China]] -2, [[Iran]] -1, [[Saudi Arabia]] 0, [[Egypt]] 0
+- Closest: [[Peru]] 30, [[Colombia]] 30, [[Argentina]] 30, [[Brazil]] 29, [[Mexico]] 27
+- Worst: [[Russia]] -17, [[Iran]] -3, [[China]] -2, [[Saudi Arabia]] -2, [[Egypt]] 0
 
 ### Trade (2023)
 - **Food:** imports $250m (from [[United States]] 32%, [[Mexico]] 16%, [[China]] 9%); exports $260m (to [[United Kingdom]] 22%, [[United States]] 17%, [[Spain]] 14%)

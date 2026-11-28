@@ -22,14 +22,15 @@ overrides:
 | Military | strength 0.7, 2.8% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 53 / 0 |
+| Religion | 91% Christian, mostly Protestant; role in the state 10; sectarian tension 2 |
 | Food | imports 87% of its cereals; vulnerability 0.63 |
 | Energy | net fuel trade -8.3% of GDP; produces 38% of what it uses |
 
 **Neighbours:** [[Zambia]], [[South Africa]], [[Botswana]], [[Angola]]
 
 ### Relations
-- Closest: [[South Africa]] 22, [[Argentina]] 19, [[Brazil]] 19, [[Romania]] 17, [[Hungary]] 16
-- Worst: [[Russia]] -21, [[China]] -3, [[Iran]] -3, [[Saudi Arabia]] -2, [[Egypt]] -1
+- Closest: [[South Africa]] 28, [[Argentina]] 23, [[Brazil]] 22, [[Romania]] 20, [[Peru]] 19
+- Worst: [[Russia]] -18, [[Iran]] -5, [[China]] -3, [[Saudi Arabia]] -3, [[Egypt]] -1
 
 ### Trade (2023)
 - **Fuels:** imports $1.5bn (from [[India]] 26%, [[United Arab Emirates]] 18%, [[Saudi Arabia]] 13%); exports $290m (to [[Botswana]] 86%, [[Congo-Brazzaville]] 4%)

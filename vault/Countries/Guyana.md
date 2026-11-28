@@ -22,6 +22,7 @@ overrides:
 | Military | strength 0.4, 1% of GDP |
 | AI capability | 19 of 100, compute access 94% |
 | Nationalism / economic line | 55 / 0 |
+| Religion | 66% Christian, mostly Protestant; largest minority hindu 23%; role in the state 10; sectarian tension 14 |
 | Food | imports 11% of its cereals; vulnerability 0.04 |
 | Energy | net fuel trade 56.5% of GDP |
 
@@ -30,8 +31,8 @@ overrides:
 **Neighbours:** [[Venezuela]], [[Suriname]], [[Brazil]]
 
 ### Relations
-- Closest: [[Peru]] 20, [[Colombia]] 20, [[Argentina]] 18, [[Mexico]] 18, [[Indonesia]] 18
-- Worst: [[Russia]] -19, [[China]] 0, [[Iran]] 0, [[Norway]] 0, [[Saudi Arabia]] 1
+- Closest: [[Peru]] 23, [[Colombia]] 23, [[Argentina]] 21, [[Mexico]] 21, [[Brazil]] 21
+- Worst: [[Russia]] -15, [[Iran]] -2, [[China]] 0, [[Saudi Arabia]] 0, [[Egypt]] 1
 
 ### Trade (2023)
 - **Fuels:** imports $930m (from [[United States]] 58%, [[Trinidad and Tobago]] 15%, [[Suriname]] 9%); exports $11.1bn (to [[United States]] 28%, [[Netherlands]] 17%, [[Germany]] 12%)

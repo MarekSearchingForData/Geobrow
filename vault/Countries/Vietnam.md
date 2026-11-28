@@ -22,6 +22,7 @@ overrides:
 | Military | strength 6.1, 2.2% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 60 / -20 |
+| Religion | 68% unaffiliated; role in the state 0; sectarian tension 4 |
 | Food | imports 28% of its cereals; vulnerability 0.21 |
 | Energy | net fuel trade -6.1% of GDP; produces 52% of what it uses |
 

@@ -22,6 +22,7 @@ overrides:
 | Military | strength 9.6, 2.5% of GDP |
 | AI capability | 38 of 100, compute access 94% |
 | Nationalism / economic line | 55 / 20 |
+| Religion | 38% Folk and traditional; largest minority buddhist 19%; role in the state 0; sectarian tension 12 |
 | Food | imports 79% of its cereals; vulnerability 0.16 |
 | Energy | net fuel trade 0% of GDP |
 
@@ -33,7 +34,7 @@ overrides:
 
 ### Relations
 - Closest: [[Japan]] 60, [[United States]] 50, [[South Korea]] 25, [[Australia]] 22, [[New Zealand]] 21
-- Worst: [[China]] -68, [[Russia]] -26, [[Iran]] -8, [[Saudi Arabia]] -7, [[Egypt]] -6
+- Worst: [[China]] -68, [[Russia]] -27, [[Iran]] -9, [[Saudi Arabia]] -7, [[Egypt]] -6
 
 ### Trade (2023)
 - **Fuels:** imports $44.3bn (from [[Iran]] 29%, [[United States]] 16%, [[Australia]] 15%); exports $9.7bn (to [[Australia]] 28%, [[Singapore]] 25%, [[Malaysia]] 14%)

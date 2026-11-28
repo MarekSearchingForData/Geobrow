@@ -8,7 +8,7 @@ import * as Council from './council.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
-const SAVE_KEY = 'meridian.save.v5'; // bumped when the world gains fields older saves lack
+const SAVE_KEY = 'meridian.save.v6'; // bumped when the world gains fields older saves lack
 const SPEED_MS = [0, 1000, 400, 120];
 const FEATURED = [
   ['USA', 'The incumbent superpower'], ['CHN', 'The challenger'], ['IND', 'The rising giant'], ['RUS', 'At war, under sanctions'],
@@ -188,6 +188,12 @@ const MODES = {
     style: (id) => ['seq', E.clamp((world.C[id].ai - 15) / 70, 0.02, 1)],
     tip: (id) => `AI capability ${Math.round(world.C[id].ai)} · compute access ${Math.round(E.computeAccess(world, world.C[id]) * 100)}%`,
     legend: () => `<span>Little</span><span class="ramp" style="background:linear-gradient(90deg,var(--seq-lo),var(--seq-hi))"></span><span>Frontier (${Math.round(world.ai.frontier)}/100)</span>`,
+  },
+  faith: {
+    label: 'Religion',
+    style: (id) => { const f = world.C[id].faith; return [`f-${f.major}`, 0.35 + 0.65 * f.majorShare]; },
+    tip: (id) => { const c = world.C[id]; return `${E.describeFaith(c)}${c.faith.minority ? `; ${Math.round(c.faith.minorityShare * 100)}% ${(E.BRANCHES[c.faith.minority] ?? E.FAITHS[c.faith.minority]).toLowerCase()}` : ''}`; },
+    legend: () => ['christian', 'muslim', 'hindu', 'buddhist', 'jewish', 'folk', 'unaffiliated'].map((k) => `<span><i style="background:var(--f-${k})"></i>${E.FAITHS[k].replace(' and traditional', '')}</span>`).join('') + '<span class="sub">largest group; darker = larger share</span>',
   },
   conflict: {
     label: 'Conflict',
@@ -638,6 +644,20 @@ function armedForcesBlock(p) {
     ${mine.some((u) => u.kind === 'fleet') ? `<div class="inline" style="margin-top:6px"><select id="cpSel" aria-label="Strait">${world.chokepoints.filter((c) => E.CP_POS[c.id]).map((c) => `<option value="cp:${c.id}">${esc(c.name)}</option>`).join('')}</select><select id="cpMission" aria-label="Orders"><option value="escort">Escort shipping</option><option value="patrol">Show the flag</option><option value="blockade">Blockade</option></select><button class="ghost" data-ui="sendFleet" ${fleetFree ? '' : 'disabled title="No fleet is free at home"'}>Send a fleet</button></div>` : ''}</div>`;
 }
 
+function faithBlock(id) {
+  const c = world.C[id];
+  const f = c.faith;
+  const groups = Object.entries(f.shares).filter(([, v]) => v >= 0.005).sort((a, b) => b[1] - a[1]);
+  const branches = Object.entries(f.branch).filter(([, v]) => v >= 0.03).sort((a, b) => b[1] - a[1]);
+  const tension = E.sectarianTension(c);
+  const role = c.pol.religious >= 75 ? 'Religious law governs the state' : c.pol.religious >= 50 ? 'Religion shapes the state' : c.pol.religious >= 25 ? 'Religion has an official place' : 'The state is secular in practice';
+  return `<div><h3 class="lbl">Religion</h3>
+    <div class="faithbar" role="img" aria-label="Religious composition">${groups.map(([k, v]) => `<i style="width:${(v * 100).toFixed(1)}%;background:var(--f-${k})" title="${E.FAITHS[k]} ${Math.round(v * 100)}%"></i>`).join('')}</div>
+    <div class="chips" style="margin-top:6px">${groups.slice(0, 5).map(([k, v]) => `<span class="chip"><i class="swatch" style="background:var(--f-${k})"></i>${E.FAITHS[k]} ${v >= 0.1 ? Math.round(v * 100) : (v * 100).toFixed(1)}%</span>`).join('')}</div>
+    <div class="sub" style="margin-top:6px">${branches.length ? `${branches.map(([k, v]) => `${E.BRANCHES[k]} ${Math.round(v * 100)}%`).join(', ')} of the population. ` : ''}${f.state ? `State religion: ${esc(f.state)}. ` : ''}${role}.${f.sourced ? '' : ' Composition is a regional estimate.'}</div>
+    <div class="list" style="gap:8px;margin-top:8px">${meterRow('Role of religion in the state', c.pol.religious)}${meterRow('Sectarian tension', tension)}</div></div>`;
+}
+
 function countryPanel(id) {
   const c = world.C[id];
   const p = world.player;
@@ -675,7 +695,7 @@ function countryPanel(id) {
     </div></div>`;
   }
 
-  html += forcesHereBlock(id) + activityBlock(id) + governmentBlock(id) + resourceBlock(id) + tradeBlock(id);
+  html += forcesHereBlock(id) + activityBlock(id) + governmentBlock(id) + faithBlock(id) + resourceBlock(id) + tradeBlock(id);
   const wars = E.warsOf(world, id);
   if (wars.length) html += `<div><h3 class="lbl">Wars</h3><div class="list" style="gap:8px">${wars.map(warCard).join('')}</div></div>`;
 
@@ -709,7 +729,10 @@ function leversBlock(p) {
       : actionButton('restrict', { type: 'restrict', commodity: k }, { label: `Restrict ${E.COMMODITIES[k].label.toLowerCase()} exports`, danger: true, extra: (r) => `${Math.round(r.share * 100)}% of world supply` }));
   }
   out.push(actionButton('aipush', { type: 'aipush' }, { extra: (r) => `costs ${money(r.money)}` }));
-  return `<div><h3 class="lbl">Economic levers</h3><div class="actions">${out.join('')}</div></div>`;
+  out.push(actionButton('faith', { type: 'faith', stance: 'appeal' }, { label: 'Appeal to co-religionists' }));
+  out.push(actionButton('faith', { type: 'faith', stance: 'favour' }, { label: 'Favour the majority faith' }));
+  out.push(actionButton('faith', { type: 'faith', stance: 'secular' }, { label: 'Curb religion in the state' }));
+  return `<div><h3 class="lbl">Economic and social levers</h3><div class="actions">${out.join('')}</div></div>`;
 }
 
 function ordersBlock() {
@@ -781,7 +804,7 @@ function nationPanel() {
     ${statusChips(p)}${ordersBlock()}${statGrid(c)}
     ${hist.length > 2 ? `<div><div class="row"><span class="lbl">Your power over time</span><span class="num sub">${hist.at(-1).toFixed(2)}</span></div>${sparkline(hist)}</div>` : ''}
     ${budgetBlock(c)}
-    ${governmentBlock(p)}${resourceBlock(p)}${armedForcesBlock(p)}${tradeBlock(p)}${leversBlock(p)}
+    ${governmentBlock(p)}${faithBlock(p)}${resourceBlock(p)}${armedForcesBlock(p)}${tradeBlock(p)}${leversBlock(p)}
     ${wars.length ? `<div><h3 class="lbl">Your wars</h3><div class="list" style="gap:8px">${wars.map(warCard).join('')}</div></div>` : ''}
     <div><h3 class="lbl">Blocs and pacts</h3><div class="list">
       ${blocs.map((a) => `<div class="row"><span>${esc(a.name)} <span class="sub">${a.defense ? 'defence' : a.econ ? 'economic' : 'forum'} · ${a.members.length}</span></span><button class="ghost" data-act="leave" data-alliance="${a.id}" title="${E.COST.leave} influence">Leave</button></div>`).join('') || '<span class="sub">You belong to no bloc.</span>'}
@@ -1191,7 +1214,7 @@ function wire() {
     const d = el.dataset;
     if (d.act === 'war') return confirmWar(d.target);
     if (d.act === 'strike') return confirmStrike(d.target);
-    const action = { type: d.act, target: d.target, sev: d.sev ? Number(d.sev) : undefined, war: d.war ? Number(d.war) : undefined, side: d.side, terms: d.terms, commodity: d.commodity, kind: d.kind, to: d.to, unit: d.unit ? Number(d.unit) : undefined, alliance: d.alliance ?? (d.act === 'join' ? $('joinSel')?.value : undefined) };
+    const action = { type: d.act, target: d.target, sev: d.sev ? Number(d.sev) : undefined, war: d.war ? Number(d.war) : undefined, side: d.side, terms: d.terms, commodity: d.commodity, stance: d.stance, kind: d.kind, to: d.to, unit: d.unit ? Number(d.unit) : undefined, alliance: d.alliance ?? (d.act === 'join' ? $('joinSel')?.value : undefined) };
     const res = E.act(world, world.player, action);
     toast(res.ok ? res.text : res.reason);
     autosave();

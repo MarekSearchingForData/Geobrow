@@ -22,12 +22,13 @@ overrides:
 | Military | strength 0.1, 0.7% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 50 / 0 |
+| Religion | 78% Christian, mostly Catholic; role in the state 10; sectarian tension 1 |
 | Food | imports 100% of its cereals; vulnerability 0.41 |
 | Energy | net fuel trade -9.6% of GDP |
 
 ### Relations
-- Closest: [[South Africa]] 23, [[Slovakia]] 18, [[Poland]] 18, [[Argentina]] 16, [[Brazil]] 16
-- Worst: [[Russia]] -26, [[China]] -7, [[Iran]] -7, [[Saudi Arabia]] -6, [[Egypt]] -5
+- Closest: [[South Africa]] 26, [[Slovakia]] 26, [[Poland]] 25, [[Argentina]] 23, [[Brazil]] 23
+- Worst: [[Russia]] -22, [[Iran]] -9, [[China]] -7, [[Saudi Arabia]] -7, [[Egypt]] -6
 
 ### Trade (2023)
 - **Fuels:** imports $820m (from [[Saudi Arabia]] 25%, [[Portugal]] 16%, [[Netherlands]] 14%); exports $0m (to [[United States]] NaN%, [[Spain]] NaN%, [[Portugal]] NaN%)

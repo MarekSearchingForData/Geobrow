@@ -22,14 +22,15 @@ overrides:
 | Military | strength 1.5, 1.3% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 50 / -30 |
+| Religion | 70% Buddhist; largest minority hindu 15%; role in the state 30; sectarian tension 24 |
 | Food | imports 29% of its cereals; vulnerability 0.32 |
 | Energy | net fuel trade -3.1% of GDP; produces 40% of what it uses |
 
 **Depends on:** [[Strait of Hormuz]] ($1.1bn of imports), [[Bab el-Mandeb]] ($627m of imports), [[Strait of Malacca]] ($567m of imports)
 
 ### Relations
-- Closest: [[Mexico]] 24, [[Hungary]] 19, [[Peru]] 19, [[Malaysia]] 19, [[Bangladesh]] 18
-- Worst: [[Russia]] -19, [[China]] 0, [[Norway]] 0, [[Iran]] 0, [[Ireland]] 1
+- Closest: [[Mexico]] 23, [[Hungary]] 19, [[Singapore]] 18, [[Peru]] 18, [[Malaysia]] 18
+- Worst: [[Russia]] -20, [[Iran]] -3, [[Saudi Arabia]] -1, [[China]] -1, [[Norway]] 0
 
 ### Trade (2023)
 - **Fuels:** imports $4.1bn (from [[United Arab Emirates]] 32%, [[Singapore]] 15%, [[Malaysia]] 11%); exports $60m (to [[Bangladesh]] 43%, [[Morocco]] 23%, [[Maldives]] 18%)

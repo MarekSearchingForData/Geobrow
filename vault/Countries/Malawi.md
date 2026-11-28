@@ -22,14 +22,15 @@ overrides:
 | Military | strength 0.3, 1.1% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 40 / 0 |
+| Religion | 87% Christian, mostly Protestant; largest minority muslim 12%; role in the state 30; sectarian tension 8 |
 | Food | imports 5% of its cereals; vulnerability 0.53 |
 | Energy | net fuel trade -4.9% of GDP |
 
 **Neighbours:** [[Zambia]], [[Tanzania]], [[Mozambique]]
 
 ### Relations
-- Closest: [[Hungary]] 19, [[South Africa]] 19, [[Malaysia]] 19, [[Peru]] 18, [[Philippines]] 17
-- Worst: [[Russia]] -19, [[China]] -1, [[Iran]] -1, [[Saudi Arabia]] 0, [[Norway]] 1
+- Closest: [[South Africa]] 26, [[Hungary]] 23, [[Peru]] 22, [[Colombia]] 21, [[Philippines]] 21
+- Worst: [[Russia]] -16, [[Iran]] -4, [[Saudi Arabia]] -2, [[China]] -1, [[Egypt]] 0
 
 ### Trade (2023)
 - **Fuels:** imports $600m (from [[United Arab Emirates]] 37%, [[Tanzania]] 26%, [[Kuwait]] 15%); exports $0m (to [[Zambia]] Infinity%, [[Mozambique]] NaN%)

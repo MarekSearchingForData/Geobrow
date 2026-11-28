@@ -21,7 +21,14 @@ if (pol) for (const g of Object.values(pol.governments ?? {})) { delete g.note; 
 if (pol) for (const v of Object.values(pol.insurgencies ?? {})) { delete v.source; delete v.note; delete v.actors; }
 if (pol) delete pol.ideological_trends;
 const flows = await optional('data/flows.json');
-await writeFile(new URL('dist/world.json', root), JSON.stringify({ countries: slim, geo, seed, res, pol, flows, vault: await optional('data/seed/vault.json') }));
+// Only the fields the game reads from the religion research file.
+async function slimReligion() {
+  const r = await optional('data/seed/religion.json');
+  if (!r) return null;
+  for (const c of Object.values(r.countries ?? {})) { delete c.confidence; delete c.year; }
+  return { countries: r.countries, holy_sites: (r.holy_sites ?? []).map(({ name, country, faiths }) => ({ name, country, faiths })) };
+}
+await writeFile(new URL('dist/world.json', root), JSON.stringify({ countries: slim, geo, seed, res, pol, flows, vault: await optional('data/seed/vault.json'), rel: await slimReligion() }));
 
 const page = (await read('src/page.html')).replace('/*CSS*/', await read('src/styles.css'));
 // dist/page.html is the body-only form some hosts wrap in their own document shell.

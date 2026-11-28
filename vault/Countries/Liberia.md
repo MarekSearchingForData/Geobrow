@@ -22,14 +22,15 @@ overrides:
 | Military | strength 0.2, 0.9% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 55 / 0 |
+| Religion | 85% Christian, mostly Protestant; largest minority muslim 13%; role in the state 10; sectarian tension 7 |
 | Food | imports 71% of its cereals; vulnerability 0.89 |
 | Energy | net fuel trade -14.4% of GDP |
 
 **Neighbours:** [[Sierra Leone]], [[Guinea]], [[Ivory Coast]]
 
 ### Relations
-- Closest: [[Nigeria]] 19, [[Indonesia]] 18, [[Singapore]] 17, [[India]] 17, [[Peru]] 15
-- Worst: [[Russia]] -18, [[Norway]] 0, [[China]] 0, [[Iran]] 0, [[Ireland]] 1
+- Closest: [[South Africa]] 21, [[Nigeria]] 19, [[Peru]] 18, [[Hungary]] 18, [[Colombia]] 18
+- Worst: [[Russia]] -15, [[Iran]] -2, [[China]] 0, [[Saudi Arabia]] 0, [[Egypt]] 2
 
 ### Trade (2023)
 - **Fuels:** imports $690m (from [[Ivory Coast]] 95%, [[Central African Republic]] 0%); exports $200m (to [[France]] 39%, [[Tanzania]] 19%, [[United Kingdom]] 18%)

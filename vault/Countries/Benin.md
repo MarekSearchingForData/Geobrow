@@ -22,6 +22,7 @@ overrides:
 | Military | strength 0.5, 0.9% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 57 / 0 |
+| Religion | 53% Christian, mostly Catholic; largest minority muslim 31%; role in the state 10; sectarian tension 20 |
 | Food | imports 51% of its cereals; vulnerability 0.41 |
 | Energy | net fuel trade -2.8% of GDP; produces 56% of what it uses |
 
@@ -30,8 +31,8 @@ overrides:
 **Neighbours:** [[Togo]], [[Nigeria]], [[Niger]], [[Burkina Faso]]
 
 ### Relations
-- Closest: [[Nigeria]] 22, [[Indonesia]] 18, [[Thailand]] 18, [[Singapore]] 17, [[India]] 17
-- Worst: [[Russia]] -15, [[Norway]] -3, [[Ireland]] -3, [[Denmark]] -2, [[Germany]] -2
+- Closest: [[Philippines]] 22, [[Nigeria]] 22, [[Peru]] 21, [[Mexico]] 21, [[Colombia]] 20
+- Worst: [[Russia]] -12, [[New Zealand]] -1, [[Norway]] 0, [[Denmark]] 1, [[Iran]] 1
 
 ### Trade (2023)
 - **Fuels:** imports $670m (from [[Nigeria]] 24%, [[India]] 14%, [[Russia]] 9%); exports $0m (to [[Niger]] Infinity%, [[Mali]] Infinity%, [[Taiwan]] Infinity%)

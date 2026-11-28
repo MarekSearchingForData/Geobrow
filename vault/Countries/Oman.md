@@ -22,6 +22,7 @@ overrides:
 | Military | strength 3.4, 5.7% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 35 / 10 |
+| Religion | 82% Muslim; largest minority hindu 10%; role in the state 45; sectarian tension 34 |
 | Food | imports 92% of its cereals; vulnerability 0.24 |
 | Energy | net fuel trade 27.8% of GDP; produces 303% of what it uses |
 
@@ -34,8 +35,8 @@ overrides:
 **Neighbours:** [[Yemen]], [[United Arab Emirates]], [[Saudi Arabia]]
 
 ### Relations
-- Closest: [[United Arab Emirates]] 95, [[Qatar]] 95, [[Kuwait]] 95, [[Saudi Arabia]] 82, [[Algeria]] 18
-- Worst: [[Russia]] -11, [[Norway]] -8, [[United States]] -8, [[Denmark]] -8, [[Finland]] -7
+- Closest: [[United Arab Emirates]] 100, [[Qatar]] 100, [[Kuwait]] 100, [[Saudi Arabia]] 91, [[Iraq]] 25
+- Worst: [[Russia]] -12, [[United States]] -9, [[Norway]] -8, [[Denmark]] -8, [[Finland]] -8
 
 ### Trade (2023)
 - **Fuels:** imports $9.3bn (from [[Saudi Arabia]] 32%, [[Kuwait]] 17%, [[Qatar]] 13%); exports $50.2bn (to [[China]] 57%, [[South Korea]] 10%, [[South Africa]] 5%)

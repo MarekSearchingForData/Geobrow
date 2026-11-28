@@ -22,6 +22,7 @@ overrides:
 | Military | strength 12.3, 1.6% of GDP |
 | AI capability | 43 of 100, compute access 94% |
 | Nationalism / economic line | 40 / 10 |
+| Religion | 53% Christian, mostly Catholic; largest minority muslim 5%; role in the state 0; sectarian tension 5 |
 | Food | imports 12% of its cereals; vulnerability 0.04 |
 | Energy | net fuel trade 4.9% of GDP; produces 195% of what it uses |
 
@@ -36,8 +37,8 @@ overrides:
 **Neighbours:** [[United States]]
 
 ### Relations
-- Closest: [[United Kingdom]] 100, [[Belgium]] 71, [[Sweden]] 71, [[Germany]] 70, [[Finland]] 70
-- Worst: [[Russia]] -73, [[China]] -13, [[Iran]] -13, [[Saudi Arabia]] -12, [[Egypt]] -11
+- Closest: [[United Kingdom]] 100, [[Belgium]] 77, [[Portugal]] 75, [[Germany]] 74, [[Sweden]] 74
+- Worst: [[Russia]] -70, [[Iran]] -14, [[China]] -13, [[Saudi Arabia]] -13, [[Egypt]] -11
 - Sanctions imposed on: [[Russia]], [[Myanmar]]
 - Under sanctions from: [[United States]]
 

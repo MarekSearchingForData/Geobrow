@@ -22,6 +22,7 @@ overrides:
 | Military | strength 4, 1.3% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 50 / 20 |
+| Religion | 92% Christian, mostly Catholic; largest minority muslim 7%; role in the state 30; sectarian tension 9 |
 | Food | imports 34% of its cereals; vulnerability 0.21 |
 | Energy | net fuel trade -3.5% of GDP; produces 42% of what it uses |
 
@@ -34,8 +35,8 @@ overrides:
 **Depends on:** [[Strait of Malacca]] ($3.2bn of imports), [[Strait of Hormuz]] ($2.5bn of imports), [[Panama Canal]] ($1.3bn of imports)
 
 ### Relations
-- Closest: [[Australia]] 56, [[United States]] 48, [[Malaysia]] 45, [[Singapore]] 42, [[Indonesia]] 40
-- Worst: [[China]] -33, [[Russia]] -17, [[Norway]] -2, [[Ireland]] -1, [[Denmark]] -1
+- Closest: [[Australia]] 59, [[United States]] 51, [[Malaysia]] 44, [[Singapore]] 41, [[Indonesia]] 40
+- Worst: [[China]] -34, [[Russia]] -13, [[Iran]] -1, [[Norway]] 1, [[Saudi Arabia]] 1
 
 ### Trade (2023)
 - **Fuels:** imports $21.2bn (from [[Indonesia]] 19%, [[China]] 16%, [[South Korea]] 15%); exports $1.4bn (to [[China]] 42%, [[South Korea]] 22%, [[Thailand]] 9%)

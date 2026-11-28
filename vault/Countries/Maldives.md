@@ -22,12 +22,13 @@ overrides:
 | Military | strength 0.3, 1.5% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 58 / 0 |
+| Religion | 94% Muslim, mostly Sunni; role in the state 10; sectarian tension 4 |
 | Food | imports 100% of its cereals; vulnerability 0.25 |
 | Energy | net fuel trade -9.2% of GDP |
 
 ### Relations
-- Closest: [[India]] 21, [[Thailand]] 19, [[Bangladesh]] 19, [[Morocco]] 18, [[Nigeria]] 18
-- Worst: [[Russia]] -14, [[Norway]] -4, [[Ireland]] -4, [[Denmark]] -3, [[Germany]] -3
+- Closest: [[Bangladesh]] 27, [[Morocco]] 27, [[Nigeria]] 26, [[Indonesia]] 25, [[Turkey]] 23
+- Worst: [[Russia]] -15, [[Norway]] -5, [[Ireland]] -4, [[Denmark]] -3, [[Germany]] -3
 
 ### Trade (2023)
 - **Fuels:** imports $760m (from [[Oman]] 68%, [[Singapore]] 11%, [[Malaysia]] 11%); exports $50m (to [[Singapore]] 72%, [[Mauritius]] 16%, [[Malaysia]] 10%)

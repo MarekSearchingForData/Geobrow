@@ -22,6 +22,7 @@ overrides:
 | Military | strength 11.2, 1.9% of GDP |
 | AI capability | 39 of 100, compute access 94% |
 | Nationalism / economic line | 30 / -15 |
+| Religion | 47% Christian, mostly Protestant; role in the state 0; sectarian tension 4 |
 | Food | imports 3% of its cereals; vulnerability 0.03 |
 | Energy | net fuel trade 3% of GDP; produces 311% of what it uses |
 
@@ -32,8 +33,8 @@ overrides:
 **Depends on:** [[Suez Canal - SUMED]] ($5.0bn of imports), [[Bab el-Mandeb]] ($5.0bn of imports), [[Taiwan Strait]] ($2.4bn of imports)
 
 ### Relations
-- Closest: [[United Kingdom]] 91, [[New Zealand]] 75, [[Japan]] 59, [[Philippines]] 56, [[United States]] 51
-- Worst: [[Russia]] -74, [[China]] -23, [[Iran]] -13, [[Saudi Arabia]] -12, [[Egypt]] -11
+- Closest: [[United Kingdom]] 96, [[New Zealand]] 75, [[Japan]] 59, [[Philippines]] 59, [[United States]] 58
+- Worst: [[Russia]] -70, [[China]] -23, [[Iran]] -15, [[Saudi Arabia]] -13, [[Egypt]] -11
 - Sanctions imposed on: [[Russia]], [[North Korea]]
 
 ### Trade (2023)

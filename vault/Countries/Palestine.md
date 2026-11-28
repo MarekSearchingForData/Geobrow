@@ -22,6 +22,7 @@ overrides:
 | Military | strength 0.5, 1.5% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 70 / -10 |
+| Religion | 99% Muslim, mostly Sunni; role in the state 35; sectarian tension 10 |
 | Food | imports 97% of its cereals; vulnerability 0.77 |
 | Energy | net fuel trade 0% of GDP |
 
@@ -32,8 +33,8 @@ overrides:
 **Neighbours:** [[Jordan]], [[Israel]], [[Egypt]]
 
 ### Relations
-- Closest: [[Egypt]] 21, [[Algeria]] 20, [[United Arab Emirates]] 19, [[Qatar]] 18, [[Pakistan]] 18
-- Worst: [[Israel]] -78, [[Norway]] -11, [[Ireland]] -10, [[Denmark]] -10, [[Germany]] -9
+- Closest: [[Egypt]] 31, [[Algeria]] 30, [[Qatar]] 29, [[Pakistan]] 29, [[United Arab Emirates]] 28
+- Worst: [[Israel]] -79, [[Norway]] -12, [[Ireland]] -11, [[Denmark]] -10, [[Germany]] -10
 
 ### Trade (2023)
 - **Food:** imports $780m (from [[Egypt]] 35%, [[Turkey]] 15%, [[Saudi Arabia]] 13%); exports $90m (to [[Turkey]] 20%, [[Jordan]] 17%, [[United Arab Emirates]] 13%)

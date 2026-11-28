@@ -22,14 +22,15 @@ overrides:
 | Military | strength 0.2, 1.5% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 54 / 0 |
+| Religion | 75% Buddhist; largest minority hindu 23%; role in the state 10; sectarian tension 12 |
 | Food | imports 77% of its cereals; vulnerability 0.32 |
 | Energy | net fuel trade -8.6% of GDP |
 
 **Neighbours:** [[India]], [[China]]
 
 ### Relations
-- Closest: [[Argentina]] 18, [[Brazil]] 18, [[Peru]] 17, [[Colombia]] 17, [[Hungary]] 17
-- Worst: [[Russia]] -20, [[China]] -2, [[Iran]] -1, [[Saudi Arabia]] 0, [[Egypt]] 0
+- Closest: [[Argentina]] 18, [[Brazil]] 18, [[Hungary]] 17, [[Peru]] 17, [[Colombia]] 17
+- Worst: [[Russia]] -21, [[Iran]] -3, [[China]] -2, [[Saudi Arabia]] -2, [[Egypt]] 0
 
 ### Trade (2023)
 - **Fuels:** imports $240m (from [[India]] 98%); exports $10m (to [[India]] 80%)

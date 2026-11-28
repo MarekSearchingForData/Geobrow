@@ -22,6 +22,7 @@ overrides:
 | Military | strength 0.8, 0.9% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 70 / -20 |
+| Religion | 99% Muslim, mostly Sunni; role in the state 50; sectarian tension 14 |
 | Food | imports 21% of its cereals; vulnerability 0.68 |
 | Energy | net fuel trade -0.7% of GDP; produces 85% of what it uses |
 
@@ -32,8 +33,8 @@ overrides:
 **Neighbours:** [[South Sudan]], [[Libya]], [[Ethiopia]], [[Eritrea]], [[Egypt]], [[Chad]], [[Central African Republic]]
 
 ### Relations
-- Closest: [[Egypt]] 33, [[Saudi Arabia]] 14, [[China]] 13, [[Iran]] 12, [[Vietnam]] 9
-- Worst: [[United Arab Emirates]] -28, [[Norway]] -18, [[Ireland]] -17, [[Denmark]] -17, [[Germany]] -16
+- Closest: [[Egypt]] 43, [[Saudi Arabia]] 26, [[Turkey]] 20, [[Qatar]] 20, [[Nigeria]] 19
+- Worst: [[Norway]] -18, [[Ireland]] -17, [[Denmark]] -17, [[United Arab Emirates]] -17, [[Germany]] -16
 
 ### Trade (2023)
 - **Fuels:** imports $280m (from [[United Arab Emirates]] 43%, [[India]] 37%, [[Malaysia]] 13%); exports $1.1bn (to [[Malaysia]] 42%, [[Italy]] 27%, [[Singapore]] 17%)

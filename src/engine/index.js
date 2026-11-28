@@ -16,6 +16,7 @@ export { FAMILIES, describe, grievance, isDemocracy, holdsElections } from './po
 export { flashpointBetween } from './flashpoints.js';
 export { cabinetPrompt, reviewPlan, executePlan } from './cabinet.js';
 export { LEVELS, winterLossFor, escalationRisk } from './doom.js';
+export { FAITHS, BRANCHES, describeFaith, sectarianTension, faithAffinity } from './religion.js';
 export { MISSIONS, CP_POS, unitsOf, unitsAt, unitStrength, unitName, placeName, unitPosition, canStation, armyPresence, isCp, travelMonths } from './military.js';
 export { SHOCKS, SCENARIOS, fireShock, applyScenario } from './scenarios.js';
 export { network, knowledge, openness, estimate, confidence, recentActivity, reportsOn, briefPrompt, composeBrief } from './intel.js';

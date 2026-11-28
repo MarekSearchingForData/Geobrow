@@ -22,6 +22,7 @@ overrides:
 | Military | strength 0.4, 1.3% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 63 / 0 |
+| Religion | 92% Christian, mostly Protestant; role in the state 10; sectarian tension 2 |
 | Food | imports 94% of its cereals; vulnerability 0.65 |
 | Energy | net fuel trade 37% of GDP; produces 471% of what it uses |
 
@@ -29,7 +30,7 @@ overrides:
 
 ### Relations
 - Closest: [[Egypt]] 17, [[Kazakhstan]] 16, [[Vietnam]] 16, [[Nigeria]] 15, [[Qatar]] 14
-- Worst: [[Norway]] -11, [[Ireland]] -10, [[Denmark]] -10, [[Germany]] -10, [[Finland]] -9
+- Worst: [[New Zealand]] -9, [[Ireland]] -7, [[Germany]] -6, [[Norway]] -5, [[Austria]] -5
 
 ### Trade (2023)
 - **Fuels:** imports $240m (from [[Togo]] 65%, [[France]] 10%, [[United Arab Emirates]] 6%); exports $6.9bn (to [[China]] 75%, [[Portugal]] 5%)

@@ -22,6 +22,7 @@ overrides:
 | Military | strength 20.3, 1.4% of GDP |
 | AI capability | 40 of 100, compute access 94% |
 | Nationalism / economic line | 68 / 10 |
+| Religion | 57% unaffiliated; role in the state 10; sectarian tension 4 |
 | Food | imports 69% of its cereals; vulnerability 0.13 |
 | Energy | net fuel trade -3.1% of GDP; produces 13% of what it uses |
 
@@ -34,8 +35,8 @@ overrides:
 **Depends on:** [[Taiwan Strait]] ($117bn of imports), [[Strait of Malacca]] ($104bn of imports), [[Strait of Hormuz]] ($66.5bn of imports), [[Bab el-Mandeb]] ($18.0bn of imports)
 
 ### Relations
-- Closest: [[Taiwan]] 60, [[Australia]] 59, [[United States]] 57, [[Philippines]] 34, [[India]] 33
-- Worst: [[Russia]] -68, [[China]] -45, [[Iran]] -7, [[Saudi Arabia]] -7, [[Egypt]] -6
+- Closest: [[Taiwan]] 60, [[Australia]] 59, [[United States]] 56, [[South Korea]] 35, [[Philippines]] 33
+- Worst: [[Russia]] -69, [[China]] -43, [[Iran]] -9, [[Saudi Arabia]] -8, [[Egypt]] -7
 - Sanctions imposed on: [[Russia]], [[North Korea]]
 - Under sanctions from: [[China]]
 

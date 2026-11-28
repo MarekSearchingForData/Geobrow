@@ -19,6 +19,14 @@
   --camp-1: #b3322b;
   --camp-2: #c2610a;
   --camp-3: #6b4fa3;
+  --f-christian: #3b6fb5;
+  --f-muslim: #2f8a5b;
+  --f-hindu: #d2782a;
+  --f-buddhist: #b89a1e;
+  --f-jewish: #4aa3c4;
+  --f-folk: #8a5ea8;
+  --f-other: #a8587c;
+  --f-unaffiliated: #8a979c;
   --shadow: 0 6px 24px rgba(19, 36, 45, 0.14);
   --display: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', sans-serif;
   --body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -45,6 +53,14 @@
     --camp-1: #e2675c;
     --camp-2: #f0a23b;
     --camp-3: #a58be0;
+    --f-christian: #6b9fe0;
+    --f-muslim: #4fc08a;
+    --f-hindu: #f0a050;
+    --f-buddhist: #e0c552;
+    --f-jewish: #7fd0ea;
+    --f-folk: #b792d6;
+    --f-other: #d98aae;
+    --f-unaffiliated: #6f8189;
     --shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
     color-scheme: dark;
   }
@@ -69,6 +85,14 @@
   --camp-1: #e2675c;
   --camp-2: #f0a23b;
   --camp-3: #a58be0;
+  --f-christian: #6b9fe0;
+  --f-muslim: #4fc08a;
+  --f-hindu: #f0a050;
+  --f-buddhist: #e0c552;
+  --f-jewish: #7fd0ea;
+  --f-folk: #b792d6;
+  --f-other: #d98aae;
+  --f-unaffiliated: #6f8189;
   --shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
   color-scheme: dark;
 }
@@ -123,6 +147,14 @@ button { cursor: pointer; }
 #map .c.camp2 { fill: color-mix(in oklab, var(--land), var(--camp-2) calc(var(--t) * 100%)); }
 #map .c.camp3 { fill: color-mix(in oklab, var(--land), var(--camp-3) calc(var(--t) * 100%)); }
 #map .c.me { fill: var(--accent); }
+#map .c.f-christian { fill: color-mix(in oklab, var(--land), var(--f-christian) calc(var(--t) * 100%)); }
+#map .c.f-muslim { fill: color-mix(in oklab, var(--land), var(--f-muslim) calc(var(--t) * 100%)); }
+#map .c.f-hindu { fill: color-mix(in oklab, var(--land), var(--f-hindu) calc(var(--t) * 100%)); }
+#map .c.f-buddhist { fill: color-mix(in oklab, var(--land), var(--f-buddhist) calc(var(--t) * 100%)); }
+#map .c.f-jewish { fill: color-mix(in oklab, var(--land), var(--f-jewish) calc(var(--t) * 100%)); }
+#map .c.f-folk { fill: color-mix(in oklab, var(--land), var(--f-folk) calc(var(--t) * 100%)); }
+#map .c.f-other { fill: color-mix(in oklab, var(--land), var(--f-other) calc(var(--t) * 100%)); }
+#map .c.f-unaffiliated { fill: color-mix(in oklab, var(--land), var(--f-unaffiliated) calc(var(--t) * 100%)); }
 #map .c:hover { stroke: var(--ink); stroke-width: 1.2; }
 #map .c.sel { stroke: var(--ink); stroke-width: 2; }
 #map .front { fill: none; stroke: var(--foe); stroke-width: 1.6; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; pointer-events: none; }
@@ -194,6 +226,9 @@ ul.brief { margin: 0; padding-left: 18px; display: flex; flex-direction: column;
 #legend .key .dot.war { background: var(--foe); }
 #legend .key .dot.civ { background: var(--warn); width: 7px; height: 7px; }
 #legend .key .dot.ring { background: none; border: 2px solid var(--warn); }
+.faithbar { display: flex; height: 12px; border-radius: 3px; overflow: hidden; background: var(--seq-lo); }
+.faithbar i { display: block; height: 100%; }
+.chip .swatch { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 4px; }
 textarea { width: 100%; background: var(--raised); border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; font: inherit; color: inherit; resize: vertical; }
 .plan { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 4px; background: var(--raised); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
 .plan p { margin: 0; }

@@ -22,6 +22,7 @@ overrides:
 | Military | strength 74, 1.7% of GDP, 620 warheads |
 | AI capability | 55 of 100, compute access 89% |
 | Nationalism / economic line | 80 / -45 |
+| Religion | 90% unaffiliated; role in the state 0; sectarian tension 3 |
 | Food | imports 9% of its cereals; vulnerability 0.07 |
 | Energy | net fuel trade -2.1% of GDP; produces 76% of what it uses |
 
@@ -36,8 +37,8 @@ overrides:
 **Neighbours:** [[Vietnam]], [[Tajikistan]], [[Russia]], [[Pakistan]], [[North Korea]], [[Nepal]], [[Mongolia]], [[Laos]], [[Kyrgyzstan]], [[Kazakhstan]], [[India]], [[Myanmar]], [[Bhutan]], [[Afghanistan]]
 
 ### Relations
-- Closest: [[Pakistan]] 66, [[Iran]] 48, [[Russia]] 46, [[Egypt]] 22, [[United Arab Emirates]] 17
-- Worst: [[Taiwan]] -68, [[United States]] -51, [[Japan]] -45, [[Philippines]] -33, [[Australia]] -23
+- Closest: [[Pakistan]] 65, [[Iran]] 46, [[Russia]] 45, [[Egypt]] 22, [[United Arab Emirates]] 16
+- Worst: [[Taiwan]] -68, [[United States]] -51, [[Japan]] -43, [[Philippines]] -34, [[Australia]] -23
 - Sanctions imposed on: [[United States]], [[Japan]]
 - Under sanctions from: [[United States]]
 - Chip controls from: [[United States]], [[Netherlands]], [[Japan]]

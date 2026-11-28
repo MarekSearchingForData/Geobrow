@@ -22,14 +22,15 @@ overrides:
 | Military | strength 2.1, 1.1% of GDP |
 | AI capability | 24 of 100, compute access 94% |
 | Nationalism / economic line | 40 / 35 |
+| Religion | 51% unaffiliated; role in the state 0; sectarian tension 3 |
 | Food | imports 50% of its cereals; vulnerability 0.1 |
 | Energy | net fuel trade -2% of GDP; produces 65% of what it uses |
 
 **Depends on:** [[Suez Canal - SUMED]] ($687m of imports), [[Bab el-Mandeb]] ($687m of imports)
 
 ### Relations
-- Closest: [[Australia]] 75, [[United Kingdom]] 59, [[United States]] 29, [[Sweden]] 21, [[South Korea]] 21
-- Worst: [[Russia]] -32, [[Iran]] -14, [[Saudi Arabia]] -13, [[Egypt]] -12, [[Pakistan]] -11
+- Closest: [[Australia]] 75, [[United Kingdom]] 59, [[United States]] 29, [[South Korea]] 23, [[Japan]] 23
+- Worst: [[Russia]] -33, [[Iran]] -15, [[Saudi Arabia]] -14, [[Egypt]] -12, [[Pakistan]] -12
 
 ### Trade (2023)
 - **Fuels:** imports $7.3bn (from [[South Korea]] 38%, [[Singapore]] 32%, [[Malaysia]] 15%); exports $860m (to [[Australia]] 29%, [[South Korea]] 20%, [[China]] 13%)

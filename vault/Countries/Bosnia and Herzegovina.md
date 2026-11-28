@@ -22,6 +22,7 @@ overrides:
 | Military | strength 0.4, 0.7% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 60 / 0 |
+| Religion | 54% Muslim, mostly Sunni; largest minority christian 45%; role in the state 30; sectarian tension 23 |
 | Food | imports 41% of its cereals; vulnerability 0.15 |
 | Energy | net fuel trade -4.2% of GDP; produces 72% of what it uses |
 
@@ -32,8 +33,8 @@ overrides:
 **Neighbours:** [[Serbia]], [[Montenegro]], [[Croatia]]
 
 ### Relations
-- Closest: [[Indonesia]] 19, [[Ukraine]] 19, [[Hungary]] 18, [[India]] 18, [[Singapore]] 18
-- Worst: [[Russia]] -11, [[New Zealand]] -1, [[Australia]] 0, [[Canada]] 0, [[United States]] 1
+- Closest: [[Indonesia]] 29, [[Turkey]] 27, [[Morocco]] 26, [[Nigeria]] 25, [[Malaysia]] 24
+- Worst: [[Russia]] -12, [[Iran]] -2, [[New Zealand]] -1, [[Australia]] 0, [[Canada]] 0
 
 ### Trade (2023)
 - **Fuels:** imports $2.0bn (from [[Italy]] 39%, [[Croatia]] 16%, [[United States]] 14%); exports $720m (to [[Serbia]] 58%, [[Croatia]] 37%, [[Montenegro]] 3%)

@@ -26,6 +26,7 @@ Controls: click a country to select it, scroll or pinch to zoom, space to pause,
 | Oil, gas, grain, fertiliser, critical-mineral and chip supply shares; chokepoint traffic; AI compute and rankings | Energy Institute, USGS, IEA, USDA, FAO, EIA, Epoch AI, Stanford AI Index and others; sources and confidence in `docs/research-resources.md`, data in `data/seed/resources.json` |
 | Each government's regime family, nationalism, economic line, leader and next election; flashpoints; insurgencies | Researched for 27 Nov 2026; `docs/research-politics.md`, data in `data/seed/politics.json`. The numeric leanings are judgement calls |
 | Food import dependence, undernourishment, inequality, youth unemployment | World Bank and FAO |
+| Religious composition by country, with branch splits and state religions | Pew Research Center and similar sources; `docs/research-religion.md`, data in `data/seed/religion.json` |
 | Relation scores, aggression, territorial claims | Editorial judgement, in `data/seed/world.json` |
 | Everything after the first month | The simulation |
 
@@ -42,6 +43,7 @@ One tick is one month. `docs/MODEL.md` has the formulas; in outline:
 - **Markets and food.** Oil, gas, food, critical minerals and chips move with the share of world supply knocked out. Poor, import-dependent countries face unrest and famine when food spikes; exporters respond with export bans.
 - **AI race.** A capability score per country that needs investment, talent and chips. Chip makers can impose export controls; the frontier crossing set thresholds changes the world economy and the military balance.
 - **Ideology.** Regime family, nationalism and economic line for each government, shifting through elections (on their real dates), coups, revolutions and democratic backsliding, driven by public anger.
+- **Religion.** Each country's religious composition, with Sunni/Shia and Catholic/Protestant/Orthodox splits. States that share a faith lean together and religious Sunni-led and Shia-led states are rivals, in proportion to how far religion shapes each state. Mixed societies under religious or nationalist governments carry sectarian tension that can turn violent. The **Religion** map view colours countries by their largest group.
 - **Flashpoints.** Thirty-two named disputes with a tension level that produces incidents, talks and, when hot, war.
 - **Armed forces.** Armies and fleets are formations with a place on the map (toggle **Forces**). Send an army to an ally to deter an attack on it or to a front to fight at full weight; put a fleet on a strait to escort shipping or blockade it. What is abroad is missing at home.
 - **Intelligence.** You see other countries through public sources, allies and spy networks. Their strength and stability are estimates until you have good coverage; secret plans, including an attack being prepared, reach you only through spies, late, with a confidence level, and sometimes wrongly. A written brief arrives every quarter.

@@ -9,6 +9,7 @@ import { initIntel } from './intel.js';
 import { initDoom } from './doom.js';
 import { applyScenario } from './scenarios.js';
 import { initMilitary } from './military.js';
+import { initReligion, faithAffinity, sectarianDrag } from './religion.js';
 
 export const START = { y: 2026, m: 12 };
 
@@ -182,6 +183,7 @@ export function createWorld(data, { seed = 1, player = null, scenario = 'baselin
     if (Number.isFinite(o.debt)) c.debt = c.debt0 = clamp(o.debt, 0, 400);
   }
   for (const [a, m] of Object.entries(V.relations ?? {})) for (const [b, v] of Object.entries(m)) if (known(a) && known(b) && Number.isFinite(v)) world.history0[pairKey(a, b)] = clamp(v, -100, 100);
+  initReligion(world, data.rel ?? null);
   world.notes = {};
   for (const [id, text] of Object.entries(V.notes ?? {})) if (known(id) && typeof text === 'string') world.notes[id] = text.slice(0, 1500);
   initMarkets(world, res);
@@ -285,7 +287,7 @@ function buildOpinions(world) {
       const f = flags[i * n + j];
       const k = a < b ? `${a}|${b}` : `${b}|${a}`;
       const bw = blocWeight(A, B);
-      let v = 16 - Math.abs(A.democracy - B.democracy) * 0.4 + affinity(A, B);
+      let v = 16 - Math.abs(A.democracy - B.democracy) * 0.4 + affinity(A, B) + faithAffinity(A, B);
       if (f & F_DEF) v += 50 * bw;
       if (f & F_ECON) v += 22 * bw;
       if (f & F_FORUM) v += 8;
@@ -409,6 +411,7 @@ export function stabilityTarget(world, c) {
       c.unrest * 0.15 -
       foodStress(world, c) -
       flowFoodStress(c) -
+      sectarianDrag(c) -
       aiUnrest(c) +
       modSum(c, 'stability') +
       globalModSum(world, 'stability') +

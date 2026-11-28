@@ -22,14 +22,15 @@ overrides:
 | Military | strength 0.1, 0.6% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 56 / 0 |
+| Religion | 97% Muslim, mostly Sunni; role in the state 10; sectarian tension 2 |
 | Food | imports 89% of its cereals; vulnerability 0.67 |
 | Energy | net fuel trade -10.9% of GDP |
 
 **Neighbours:** [[Senegal]]
 
 ### Relations
-- Closest: [[Nigeria]] 21, [[Indonesia]] 19, [[Singapore]] 18, [[India]] 18, [[Thailand]] 17
-- Worst: [[Russia]] -17, [[Norway]] -2, [[Ireland]] -1, [[Denmark]] -1, [[Germany]] -1
+- Closest: [[Nigeria]] 29, [[Indonesia]] 27, [[Morocco]] 25, [[Malaysia]] 23, [[Turkey]] 20
+- Worst: [[Russia]] -17, [[Norway]] -2, [[Ireland]] -1, [[Denmark]] -1, [[Iran]] -1
 
 ### Trade (2023)
 - **Fuels:** imports $260m (from [[Belgium]] 25%, [[Ivory Coast]] 22%, [[Senegal]] 18%); exports $90m (to [[Guinea-Bissau]] 59%, [[Greece]] 26%, [[Mali]] 8%)

@@ -22,12 +22,13 @@ overrides:
 | Military | strength 0.3, 0.6% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 55 / -10 |
+| Religion | 74% Christian, mostly Protestant; role in the state 25; sectarian tension 3 |
 | Food | imports 17% of its cereals; vulnerability 0.69 |
 | Energy | net fuel trade -4.7% of GDP; produces 86% of what it uses |
 
 ### Relations
-- Closest: [[Nigeria]] 20, [[Turkey]] 17, [[Peru]] 17, [[India]] 16, [[Hungary]] 16
-- Worst: [[Russia]] -13, [[Norway]] -6, [[Ireland]] -5, [[Denmark]] -5, [[Germany]] -4
+- Closest: [[Peru]] 20, [[Nigeria]] 20, [[Hungary]] 20, [[Colombia]] 19, [[Argentina]] 17
+- Worst: [[Russia]] -9, [[New Zealand]] -4, [[Ireland]] -2, [[Israel]] 0, [[Japan]] 0
 
 ### Trade (2023)
 - **Fuels:** imports $1.0bn (from [[Oman]] 64%, [[United Arab Emirates]] 12%, [[South Africa]] 8%); exports $0m (to [[Iceland]] NaN%, [[Comoros]] NaN%)

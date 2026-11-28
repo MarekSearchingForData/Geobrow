@@ -22,12 +22,13 @@ overrides:
 | Military | strength 0.2, 1.3% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 54 / 0 |
+| Religion | 69% Christian, mostly Protestant; largest minority hindu 24%; role in the state 10; sectarian tension 13 |
 | Food | imports 95% of its cereals; vulnerability 0.37 |
 | Energy | net fuel trade -11.3% of GDP |
 
 ### Relations
-- Closest: [[Malaysia]] 22, [[Philippines]] 21, [[Argentina]] 18, [[Brazil]] 18, [[Indonesia]] 17
-- Worst: [[Russia]] -20, [[Iran]] -1, [[Saudi Arabia]] 0, [[Egypt]] 0, [[Pakistan]] 1
+- Closest: [[Philippines]] 24, [[South Africa]] 22, [[Argentina]] 21, [[Malaysia]] 21, [[Brazil]] 21
+- Worst: [[Russia]] -17, [[Iran]] -3, [[Saudi Arabia]] -2, [[Egypt]] 0, [[Pakistan]] 0
 
 ### Trade (2023)
 - **Fuels:** imports $750m (from [[Singapore]] 95%, [[Australia]] 4%); exports $0m (to [[Singapore]] NaN%, [[Solomon Islands]] NaN%, [[Vanuatu]] NaN%)

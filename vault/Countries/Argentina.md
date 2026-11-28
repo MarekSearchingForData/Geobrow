@@ -22,6 +22,7 @@ overrides:
 | Military | strength 2.7, 0.6% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 55 / 85 |
+| Religion | 88% Christian, mostly Catholic; role in the state 20; sectarian tension 2 |
 | Food | imports 0% of its cereals; vulnerability 0.05 |
 | Energy | net fuel trade 0.7% of GDP; produces 114% of what it uses |
 
@@ -32,8 +33,8 @@ overrides:
 **Neighbours:** [[Uruguay]], [[Paraguay]], [[Chile]], [[Brazil]], [[Bolivia]]
 
 ### Relations
-- Closest: [[Brazil]] 46, [[Peru]] 27, [[Colombia]] 27, [[Chile]] 21, [[Hungary]] 21
-- Worst: [[Russia]] -22, [[China]] -3, [[Iran]] -3, [[Saudi Arabia]] -2, [[Egypt]] -1
+- Closest: [[Brazil]] 53, [[Peru]] 35, [[Colombia]] 35, [[Chile]] 30, [[Hungary]] 29
+- Worst: [[Russia]] -18, [[Iran]] -6, [[China]] -4, [[Saudi Arabia]] -4, [[Egypt]] -2
 
 ### Trade (2023)
 - **Fuels:** imports $7.8bn (from [[United States]] 41%, [[Bolivia]] 11%, [[Brazil]] 8%); exports $7.4bn (to [[Chile]] 27%, [[United States]] 24%, [[Brazil]] 19%)

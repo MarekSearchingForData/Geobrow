@@ -5,8 +5,8 @@ import { createWorld, tick, ranking, fmtMoney, opinion } from '../src/engine/ind
 export async function loadData() {
   const read = async (p) => JSON.parse(await readFile(new URL(p, import.meta.url), 'utf8'));
   const optional = (p) => read(p).catch(() => null);
-  const [{ countries }, geo, seed, res, pol, flows, vault] = await Promise.all([read('../data/countries.json'), read('../data/geo.json'), read('../data/seed/world.json'), optional('../data/seed/resources.json'), optional('../data/seed/politics.json'), optional('../data/flows.json'), optional('../data/seed/vault.json')]);
-  return { countries, geo, seed, res, pol, flows, vault };
+  const [{ countries }, geo, seed, res, pol, flows, vault, rel] = await Promise.all([read('../data/countries.json'), read('../data/geo.json'), read('../data/seed/world.json'), optional('../data/seed/resources.json'), optional('../data/seed/politics.json'), optional('../data/flows.json'), optional('../data/seed/vault.json'), optional('../data/seed/religion.json')]);
+  return { countries, geo, seed, res, pol, flows, vault, rel };
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

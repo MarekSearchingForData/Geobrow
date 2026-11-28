@@ -9,6 +9,7 @@ import {
 import { act, check } from './actions.js';
 import { warOdds, GOALS } from './wars.js';
 import { describe, grievance } from './politics.js';
+import { describeFaith, sectarianTension } from './religion.js';
 
 export const DESKS = [
   ['North America', 'North America'],
@@ -42,6 +43,7 @@ export function briefing(world, id) {
     name: c.name,
     rank,
     regime: describe(c),
+    religion: `${describeFaith(c)}; religion in the state ${Math.round(c.pol.religious)}/100; sectarian tension ${Math.round(sectarianTension(c))}/100`,
     ...(world.notes?.[id] ? { analyst_notes: world.notes[id].slice(0, 700) } : {}),
     public_anger: round(grievance(world, c)),
     ai_capability: round(c.ai),

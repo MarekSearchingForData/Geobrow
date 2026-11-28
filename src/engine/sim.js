@@ -17,6 +17,7 @@ import { stepIntel, recordNote } from './intel.js';
 import { stepDoom } from './doom.js';
 import { runScript } from './scenarios.js';
 import { stepMilitary } from './military.js';
+import { stepReligion } from './religion.js';
 
 function stepGlobal(world) {
   const g = world.global;
@@ -158,6 +159,7 @@ export function tick(world) {
   for (const id of world.ids) stepEconomy(world, world.C[id]);
   stepAI(world);
   stepPolitics(world);
+  stepReligion(world);
   stepFlashpoints(world);
   stepCivilWars(world);
   stepMilitary(world);

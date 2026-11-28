@@ -22,14 +22,15 @@ overrides:
 | Military | strength 0.5, 1.4% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 51 / 0 |
+| Religion | 69% Christian, mostly Protestant; largest minority folk and traditional 6%; role in the state 10; sectarian tension 7 |
 | Food | imports 100% of its cereals; vulnerability 0.37 |
 | Energy | net fuel trade -6.1% of GDP; produces -12% of what it uses |
 
 **Insurgency:** level 15
 
 ### Relations
-- Closest: [[Argentina]] 24, [[Brazil]] 23, [[Peru]] 19, [[Colombia]] 19, [[South Africa]] 19
-- Worst: [[Russia]] -23, [[China]] -5, [[Iran]] -5, [[Saudi Arabia]] -4, [[Egypt]] -3
+- Closest: [[Argentina]] 27, [[Brazil]] 26, [[South Africa]] 25, [[Peru]] 23, [[Colombia]] 23
+- Worst: [[Russia]] -20, [[Iran]] -7, [[China]] -5, [[Saudi Arabia]] -5, [[Egypt]] -3
 
 ### Trade (2023)
 - **Fuels:** imports $2.0bn (from [[United States]] 57%, [[Brazil]] 13%, [[Colombia]] 11%); exports $170m (to [[Guyana]] 35%, [[United States]] 25%, [[Haiti]] 19%)

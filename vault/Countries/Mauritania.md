@@ -22,6 +22,7 @@ overrides:
 | Military | strength 0.6, 2.7% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 60 / 0 |
+| Religion | 99% Muslim, mostly Sunni; role in the state 10; sectarian tension 0 |
 | Food | imports 66% of its cereals; vulnerability 0.43 |
 | Energy | net fuel trade -16.7% of GDP |
 
@@ -30,7 +31,7 @@ overrides:
 **Neighbours:** [[Senegal]], [[Mali]], [[Algeria]]
 
 ### Relations
-- Closest: [[Kazakhstan]] 19, [[Nigeria]] 18, [[Kuwait]] 15, [[Iraq]] 15, [[Bangladesh]] 15
+- Closest: [[Nigeria]] 26, [[Kazakhstan]] 25, [[Kuwait]] 23, [[Morocco]] 23, [[Bangladesh]] 23
 - Worst: [[Norway]] -8, [[Ireland]] -7, [[Denmark]] -7, [[Russia]] -7, [[Germany]] -6
 
 ### Trade (2023)

@@ -22,12 +22,13 @@ overrides:
 | Military | strength 0.1, 1.5% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 51 / 0 |
+| Religion | 95% Christian, mostly Protestant; role in the state 10; sectarian tension 3 |
 | Food | imports 97% of its cereals; vulnerability 0.7 |
 | Energy | net fuel trade -7.6% of GDP |
 
 ### Relations
-- Closest: [[Australia]] 33, [[South Africa]] 19, [[Malaysia]] 19, [[Argentina]] 18, [[South Korea]] 18
-- Worst: [[Russia]] -24, [[China]] -10, [[Iran]] -5, [[Saudi Arabia]] -4, [[Egypt]] -3
+- Closest: [[Australia]] 39, [[South Africa]] 25, [[Argentina]] 22, [[Philippines]] 21, [[Brazil]] 21
+- Worst: [[Russia]] -20, [[China]] -10, [[Iran]] -7, [[Saudi Arabia]] -5, [[Egypt]] -4
 
 ### Trade (2023)
 - **Food:** imports $90m (from [[Australia]] 28%, [[China]] 20%, [[Indonesia]] 16%); exports $160m (to [[Italy]] 33%, [[Spain]] 16%, [[Netherlands]] 14%)

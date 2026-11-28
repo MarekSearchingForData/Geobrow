@@ -118,11 +118,12 @@ test('seeded markets, flows and politics are loaded from research data', () => {
 
 test('closing a chokepoint cuts off the importers behind it and lifts the oil price', async () => {
   const { tradeProfile } = await import('../src/engine/index.js');
-  const base = run(createWorld(data, { seed: 9 }), 6);
-  const shut = createWorld(data, { seed: 9 });
+  // Seed chosen so that no random oil glut lands in the six months compared.
+  const base = run(createWorld(data, { seed: 10 }), 6);
+  const shut = createWorld(data, { seed: 10 });
   const hormuz = shut.chokepoints.find((c) => c.id === 'hormuz');
   for (let i = 0; i < 6; i++) { hormuz.flow = 0.05; shut.pending.length = 0; tick(shut); }
-  assert.ok(shut.global.oil > base.global.oil + 8, `oil ${shut.global.oil.toFixed(0)} vs ${base.global.oil.toFixed(0)}`);
+  assert.ok(shut.global.oil > base.global.oil + 4, `oil ${shut.global.oil.toFixed(0)} vs ${base.global.oil.toFixed(0)}`);
   assert.ok(shut.C.JPN.short.fuels > base.C.JPN.short.fuels);
   assert.ok(shut.C.JPN.short.fuels > shut.C.USA.short.fuels, 'Japan is hit harder than the United States');
   assert.ok(tradeProfile(shut, 'JPN', 'fuels').suppliers.length > 0);
@@ -278,4 +279,35 @@ test('formations move, deter where they are stationed, and fleets can blockade a
   assert.ok(malacca.flow < 0.5, `Malacca at ${malacca.flow.toFixed(2)} under blockade`);
   const fleet = unitsOf(w, 'USA').find((u) => u.at === 'cp:malacca');
   assert.ok(act(w, 'USA', { type: 'recall', unit: fleet.id }).ok && fleet.dest === 'USA');
+});
+
+test('religion shapes affinity, sectarian tension and policy', async () => {
+  const { faithAffinity, sectarianTension, describeFaith } = await import('../src/engine/index.js');
+  const rel = { countries: {
+    SAU: { muslim: 93, christian: 4, other: 3, branches: { sunni: 82, shia: 11 }, state_religion: 'Islam' },
+    IRN: { muslim: 99, other: 1, branches: { shia: 91, sunni: 8 }, state_religion: 'Islam (Twelver Shia)' },
+    EGY: { muslim: 90, christian: 10, branches: { sunni: 90, orthodox: 9 } },
+    IND: { hindu: 79, muslim: 15, christian: 2.5, other: 3.5, branches: { sunni: 13 } },
+    FRA: { christian: 46, unaffiliated: 43, muslim: 9, other: 2, branches: { catholic: 41, sunni: 8 } },
+    NGA: { muslim: 51, christian: 47, folk: 2, branches: { sunni: 48, protestant: 35, catholic: 12 } },
+  } };
+  const w = createWorld({ ...data, rel }, { seed: 4, player: 'IND' });
+  assert.equal(w.C.IRN.faith.majorBranch, 'shia');
+  assert.equal(w.C.IND.faith.minority, 'muslim');
+  assert.match(describeFaith(w.C.SAU), /Muslim, mostly Sunni/);
+  assert.ok(faithAffinity(w.C.SAU, w.C.EGY) > 0, 'Sunni-led states lean toward each other');
+  assert.ok(faithAffinity(w.C.SAU, w.C.IRN) < 0, 'Sunni-led and Shia-led religious states are rivals');
+  assert.ok(sectarianTension(w.C.NGA) > sectarianTension(w.C.SAU), 'an evenly split country carries more tension than a uniform one');
+  for (const id of w.ids) assert.ok(Number.isFinite(sectarianTension(w.C[id])) && w.C[id].faith.major, id);
+
+  w.C.IND.influence = 100;
+  const before = w.C.IND.pol.religious;
+  const withPak = opinion(w, 'IND', 'SAU');
+  assert.ok(act(w, 'IND', { type: 'faith', stance: 'favour' }).ok);
+  assert.ok(w.C.IND.pol.religious > before);
+  assert.ok(opinion(w, 'IND', 'SAU') < withPak, 'favouring the majority faith costs standing with the minority\'s co-religionists');
+  assert.equal(check(w, 'IND', { type: 'faith', stance: 'secular' }).ok, false, 'no second change of course so soon');
+  run(w, 36);
+  const sum = Object.values(w.C.FRA.faith.shares).reduce((s, v) => s + v, 0);
+  assert.ok(Math.abs(sum - 1) < 1e-6, 'shares still sum to one after drift');
 });

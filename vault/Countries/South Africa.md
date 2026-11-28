@@ -22,6 +22,7 @@ overrides:
 | Military | strength 2.5, 0.7% of GDP |
 | AI capability | 18 of 100, compute access 94% |
 | Nationalism / economic line | 45 / -15 |
+| Religion | 85% Christian, mostly Protestant; largest minority folk and traditional 5%; role in the state 5; sectarian tension 5 |
 | Food | imports 26% of its cereals; vulnerability 0.23 |
 | Energy | net fuel trade -3.1% of GDP; produces 114% of what it uses |
 
@@ -32,8 +33,8 @@ overrides:
 **Neighbours:** [[Zimbabwe]], [[Eswatini]], [[Namibia]], [[Mozambique]], [[Lesotho]], [[Botswana]]
 
 ### Relations
-- Closest: [[Brazil]] 26, [[Poland]] 18, [[Argentina]] 17, [[Slovakia]] 17, [[Romania]] 16
-- Worst: [[Russia]] -17, [[Saudi Arabia]] -5, [[Pakistan]] -3, [[Vietnam]] -1, [[Turkey]] -1
+- Closest: [[Brazil]] 29, [[Poland]] 21, [[Argentina]] 21, [[Slovakia]] 20, [[Romania]] 19
+- Worst: [[Russia]] -13, [[Saudi Arabia]] -6, [[Pakistan]] -4, [[Turkey]] -1, [[Vietnam]] -1
 
 ### Trade (2023)
 - **Fuels:** imports $22.3bn (from [[United Arab Emirates]] 15%, [[India]] 12%, [[Saudi Arabia]] 11%); exports $13.7bn (to [[India]] 28%, [[South Korea]] 8%, [[Botswana]] 6%)
