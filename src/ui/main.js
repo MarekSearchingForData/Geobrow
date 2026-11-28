@@ -9,7 +9,10 @@ import * as Council from './council.js';
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]);
 const SAVE_KEY = 'meridian.save.v6'; // unchanged: the rework is interface only // bumped when the world gains fields older saves lack
-const SPEED_MS = [0, 1000, 400, 120];
+const DAYS_PER_SEC = [0, 1, 7, 30]; // pause, a day, a week, a month per second
+const FRAME_MS = 100;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const daysIn = (d) => new Date(d.y, d.m, 0).getDate();
 const FEATURED = [
   ['USA', 'The incumbent superpower'], ['CHN', 'The challenger'], ['IND', 'The rising giant'], ['RUS', 'At war, under sanctions'],
   ['DEU', "Europe's anchor"], ['FRA', 'Nuclear middle power'], ['GBR', 'Global reach, tight budget'], ['JPN', 'Rich, aging, exposed'],
@@ -34,6 +37,8 @@ let drawerOpen = false; // the right-hand drawer
 const sub = { nation: 'overview', country: 'overview', world: 'powers' }; // sub-tab per section
 let logOpen = false;
 let logFilter = 'major';
+let agendaItems = { open: [], acked: [] };
+let showAcked = false;
 let moveSel = null; // a formation of yours picked up on the map: { unit, kind, place }
 let labelLayer;
 let councilBusy = false;
@@ -397,8 +402,18 @@ function stat(label, value, cls = '', title = '') {
   return `<div class="stat" title="${esc(title)}"><span class="lbl">${label}</span><b class="${cls}">${value}</b></div>`;
 }
 
+// Date and the bar that fills as the month goes by. Cheap enough to call ten times a second.
+function renderClock() {
+  const dim = daysIn(world.date);
+  const day = E.clamp(world.day ?? 0, 0, dim - 0.01);
+  $('date').textContent = `${Math.floor(day) + 1} ${MONTHS[world.date.m - 1]} ${world.date.y}`;
+  const bar = $('monthbar');
+  bar.firstElementChild.style.width = `${((day / dim) * 100).toFixed(1)}%`;
+  bar.setAttribute('aria-valuenow', String(Math.round((day / dim) * 100)));
+}
+
 function renderTop() {
-  $('date').textContent = E.dateLabel(world.date);
+  renderClock();
   const g = world.global;
   const c = me();
   let html = '';
@@ -429,7 +444,9 @@ function alertChips() {
   const c = me();
   if (c) {
     if (world.intel.briefs.length && world.intel.briefs.at(-1).t > briefSeen) chip('me', 'New brief', 'brief', 'Your intelligence service has filed its quarterly brief');
-    if (cabinetPlan) chip('me', 'Plan awaiting approval', 'nation:orders');
+    if (cabinetPlan) chip('me', 'Plan awaiting approval', 'agenda');
+    const grave = agendaItems.open.filter((i) => i.stars === 3 && !i.ui).length;
+    if (grave) chip('bad', `★★★ ${grave} urgent`, 'agenda', 'Open the agenda');
     const wars = E.warsOf(world, p).length;
     if (wars) chip('bad', `At war${wars > 1 ? ` ×${wars}` : ''}`, 'nation:military');
     if (c.stability < 35) chip('bad', `Stability ${Math.round(c.stability)}`, 'nation:society', 'Below 35 invites coups, revolution and civil war');
@@ -936,7 +953,7 @@ function leversBlock(p) {
 }
 
 function ordersBlock() {
-  const head = '<h3 class="lbl">Your orders</h3>';
+  const head = '<h3 class="lbl">Your orders <span class="sub" style="text-transform:none;letter-spacing:0">· press / from anywhere</span></h3>';
   if (!Council.available()) return `<div>${head}<div class="sub">In the Claude-hosted version you govern by telling your cabinet what you want in plain words; it answers with what is feasible, who will push back, and a plan to approve. This copy has no access to Claude, so use the controls below.</div></div>`;
   const p = cabinetPlan;
   let body = '';
@@ -991,12 +1008,38 @@ async function briefCabinet(directive, auto = false) {
   }
 }
 
+const stars = (n) => `<span class="stars s${n}" aria-label="${n} of 3 stars" title="${['', 'An opportunity', 'Costing you now', 'Can end your government if ignored'][n]}">${'★'.repeat(n)}<i>${'★'.repeat(3 - n)}</i></span>`;
+
+function refreshAgenda() {
+  agendaItems = world.player ? E.agenda(world) : { open: [], acked: [] };
+  if (!world.player) return;
+  // Two things only the interface knows about.
+  const extra = [];
+  if (cabinetPlan) extra.push({ stars: 3, key: 'ui:plan', pending: true, title: 'Your cabinet has a plan ready', text: 'It is waiting above for you to carry out or drop.', ui: true });
+  if (world.intel.briefs.length && world.intel.briefs.at(-1).t > briefSeen) extra.push({ stars: 2, key: `ui:brief:${world.intel.briefs.at(-1).t}`, pending: true, title: 'A new intelligence brief is waiting', text: `Filed ${world.intel.briefs.at(-1).date}.`, goto: 'brief', ui: true });
+  agendaItems.open = [...extra, ...agendaItems.open].sort((a, b) => b.stars - a.stars);
+}
+
+function agendaPanel() {
+  const { open, acked } = agendaItems;
+  const item = (it, i, isAcked) => `<li class="s${it.stars}">
+      ${stars(it.stars)}
+      <div><div class="row"><b>${esc(it.title)}</b>${it.pending ? '<span class="chip">Pending</span>' : '<span class="chip good">Advice</span>'}</div>
+        <div class="sub">${esc(it.text)}</div>
+        <div class="inline">${it.action && !isAcked ? `<button class="primary" data-agenda="act" data-i="${i}">${esc(it.actionLabel)}</button>` : ''}${it.goto ? `<button class="ghost" data-goto="${it.goto}">Open</button>` : ''}${it.ui ? '' : isAcked ? `<button class="ghost" data-agenda="restore" data-i="${i}">Bring back</button>` : `<button class="ghost" data-agenda="ack" data-i="${i}">Acknowledge</button>`}</div></div></li>`;
+  const counts = [3, 2, 1].map((n) => open.filter((i) => i.stars === n).length);
+  return `${ordersBlock()}
+    <div><div class="row"><h3 class="lbl">Needs your attention</h3><span class="sub num">${counts[0]} ★★★ · ${counts[1]} ★★ · ${counts[2]} ★</span></div>
+      ${open.length ? `<ul class="agenda">${open.map((it, i) => item(it, i, false)).join('')}</ul>` : '<div class="sub">Nothing is waiting on you. Press play, or give an order above.</div>'}
+      <div class="row" style="margin-top:8px"><label class="sub inline" title="The clock stops when a new three-star item appears"><input type="checkbox" id="pause3" ${world.pauseOn3 !== false ? 'checked' : ''}> Pause when something ★★★ comes up</label>
+        ${acked.length ? `<button class="ghost" data-agenda="toggle" style="padding:2px 9px;font-size:12px">${showAcked ? 'Hide' : 'Show'} acknowledged (${acked.length})</button>` : ''}</div>
+      ${showAcked && acked.length ? `<ul class="agenda acked">${acked.map((it, i) => item(it, i, true)).join('')}</ul>` : ''}</div>`;
+}
+
 function nationPanel() {
   const c = me();
   const p = world.player;
   switch (sub.nation) {
-    case 'orders':
-      return `${ordersBlock()}<div class="sub">Tell the cabinet what you want in plain words, or use the other tabs to act directly.</div>`;
     case 'budget': {
       const blocs = E.alliancesOf(world, p);
       const joinable = world.alliances.filter((a) => !a.closed && !a.bilateral && !a.members.includes(p));
@@ -1110,7 +1153,8 @@ function activityBlock(id) {
 }
 
 const SUBS = {
-  nation: [['overview', 'Overview'], ['orders', 'Orders'], ['budget', 'Policy'], ['military', 'Military'], ['economy', 'Economy'], ['society', 'Society']],
+  agenda: [],
+  nation: [['overview', 'Overview'], ['budget', 'Policy'], ['military', 'Military'], ['economy', 'Economy'], ['society', 'Society']],
   country: [['overview', 'Overview'], ['actions', 'Actions'], ['military', 'Military'], ['economy', 'Economy'], ['society', 'Society']],
   world: [['powers', 'Powers'], ['conflicts', 'Conflicts'], ['markets', 'Markets'], ['tools', 'Tools']],
   brief: [],
@@ -1119,7 +1163,9 @@ const SUBS = {
 function renderTabs() {
   const p = world.player;
   const fresh = p && world.intel.briefs.length && world.intel.briefs.at(-1).t > briefSeen && !(drawerOpen && tab === 'brief');
+  const n3 = agendaItems.open.filter((i) => i.stars === 3).length;
   const sections = [
+    ['agenda', p ? `Agenda${n3 ? ` <span class="dot">★${n3}</span>` : agendaItems.open.length ? ` <span class="count">${agendaItems.open.length}</span>` : ''}` : null],
     ['nation', p ? 'Your state' : null],
     ['country', selected && selected !== p ? E.nameOf(world, selected) : null],
     ['brief', p ? `Brief${fresh ? ' <span class="dot">●</span>' : ''}` : null],
@@ -1136,7 +1182,8 @@ function renderTabs() {
   const c = tab === 'nation' ? me() : tab === 'country' ? world.C[selected] : null;
   $('sideTitle').innerHTML = tab === 'nation' ? `${nm(p)}<small>You lead the government. ${E.holdsElections(c) ? `Next election ${E.dateLabel(addMonths(world.date, 48 - (world.turn - c.lastElection)))}.` : 'No elections to lose, only coups and revolutions.'}</small>`
     : tab === 'country' ? `${nm(selected)}<small>${esc(c.region)} · power rank #${E.ranking(world).findIndex((r) => r.id === selected) + 1}</small>`
-      : tab === 'brief' ? 'Intelligence brief' : `The world<small>${E.dateLabel(world.date)}</small>`;
+      : tab === 'agenda' ? `How do you want to proceed?<small>${agendaItems.open.length ? `${agendaItems.open.length} matter${agendaItems.open.length > 1 ? 's' : ''} for your attention, most important first.` : 'Nothing is waiting on you.'} Give an order in words, act on a recommendation, or acknowledge it.</small>`
+        : tab === 'brief' ? 'Intelligence brief' : `The world<small>${E.dateLabel(world.date)}</small>`;
 }
 
 function renderPanel(force = false) {
@@ -1152,7 +1199,7 @@ function renderPanel(force = false) {
   const scroll = key === lastPanelKey ? panel.scrollTop : 0;
   const joinValue = $('joinSel')?.value;
   if (tab === 'brief' && world.intel.briefs.length) briefSeen = world.intel.briefs.at(-1).t;
-  panel.innerHTML = tab === 'nation' ? nationPanel() : tab === 'country' ? countryPanel(selected) : tab === 'brief' ? briefPanel() : worldPanel();
+  panel.innerHTML = tab === 'agenda' ? agendaPanel() : tab === 'nation' ? nationPanel() : tab === 'country' ? countryPanel(selected) : tab === 'brief' ? briefPanel() : worldPanel();
   if (joinValue && $('joinSel')) $('joinSel').value = joinValue;
   panel.scrollTop = scroll;
   lastPanelKey = key;
@@ -1160,6 +1207,7 @@ function renderPanel(force = false) {
 
 function render(force = false) {
   if (!world) return;
+  refreshAgenda();
   renderTop();
   renderModes();
   renderMap();
@@ -1292,7 +1340,8 @@ function showStart() {
     sub.nation = 'overview';
     sub.country = 'overview';
     sub.world = 'powers';
-    tab = world.player ? 'nation' : 'world';
+    showAcked = false;
+    tab = world.player ? 'agenda' : 'world';
     mode = 'relations';
     renderModes();
     closeModal();
@@ -1312,18 +1361,45 @@ function setSpeed(s) {
   speed = s;
   clearInterval(timer);
   timer = null;
-  for (const b of document.querySelectorAll('.speed button')) b.setAttribute('aria-pressed', String(Number(b.dataset.speed) === s));
-  if (s > 0) timer = setInterval(step, SPEED_MS[s]);
+  for (const b of document.querySelectorAll('.speed button[data-speed]')) b.setAttribute('aria-pressed', String(Number(b.dataset.speed) === s));
+  if (s > 0) timer = setInterval(frame, FRAME_MS);
+}
+
+const blocked = () => !world || councilBusy || cabinetBusy || !$('modal').hidden;
+
+// Ten times a second: move the day forward, and step the simulation when the month runs out.
+function frame() {
+  if (blocked()) return;
+  world.day = (world.day ?? 0) + (DAYS_PER_SEC[speed] * FRAME_MS) / 1000;
+  const dim = daysIn(world.date);
+  if (world.day >= dim) {
+    world.day = Math.min(world.day - dim, 27);
+    return step();
+  }
+  renderClock();
+}
+
+function skipMonth() {
+  if (blocked()) return;
+  world.day = 0;
+  step();
 }
 
 function step() {
-  if (!world || councilBusy || cabinetBusy || !$('modal').hidden) return;
+  if (blocked()) return;
   const had = world.intel.briefs.length ? world.intel.briefs.at(-1).t : 0;
+  const before = new Set(agendaItems.open.filter((i) => i.stars === 3).map((i) => i.key));
   const ok = E.tick(world);
   if (world.player && world.intel.briefs.length && world.intel.briefs.at(-1).t > had) briefIndex = 0; // the ticker shows a New brief alert
   if (world.turn % 6 === 0) autosave();
   render();
   if (!ok || world.pending.length || world.over) return showPending();
+  // Something new and grave on the agenda stops the clock, unless the player has switched that off.
+  const fresh = agendaItems.open.find((i) => i.stars === 3 && !before.has(i.key));
+  if (fresh && world.pauseOn3 !== false && speed > 0) {
+    setSpeed(0);
+    toast(`Paused: ${fresh.title}`);
+  }
   // Language-model governments set their plans each January; the clock holds while they deliberate.
   if (world.council?.on && world.date.m === 1 && Council.available()) runCouncil();
   else if (world.cabinetAuto && world.mandate && world.player && world.date.m === 1 && Council.available()) briefCabinet(world.mandate, true);
@@ -1368,7 +1444,9 @@ function renderModes() {
 function wire() {
   document.querySelector('.speed').addEventListener('click', (ev) => {
     const b = ev.target.closest('button');
-    if (b && world) setSpeed(Number(b.dataset.speed));
+    if (!b || !world) return;
+    if (b.dataset.skip) return skipMonth();
+    setSpeed(Number(b.dataset.speed));
   });
   $('rail').addEventListener('click', (ev) => {
     const b = ev.target.closest('button');
@@ -1445,12 +1523,30 @@ function wire() {
     }
     if (ev.target.id === 'cpSel' || ev.target.id === 'cpMission') return;
     if (ev.target.dataset.lab) { lab[ev.target.dataset.lab] = ev.target.value; ev.target.blur(); return renderPanel(true); }
+    if (ev.target.id === 'pause3') { world.pauseOn3 = ev.target.checked; ev.target.blur(); autosave(); }
     if (ev.target.id === 'autoCab') { world.cabinetAuto = ev.target.checked; ev.target.blur(); autosave(); }
     if (ev.target.id === 'councilTier') { world.council = { on: !!world.council?.on, tier: ev.target.value }; ev.target.blur(); autosave(); }
   });
   $('panel').addEventListener('click', (ev) => {
-    const el = ev.target.closest('[data-pick],[data-act],[data-sub],[data-ui]');
+    const el = ev.target.closest('[data-pick],[data-act],[data-sub],[data-ui],[data-agenda],[data-goto]');
     if (!el || el.disabled) return;
+    if (el.dataset.goto) return goTo(el.dataset.goto);
+    if (el.dataset.agenda) {
+      const list = el.closest('.acked') ? agendaItems.acked : agendaItems.open;
+      const it = list[Number(el.dataset.i)];
+      if (el.dataset.agenda === 'toggle') showAcked = !showAcked;
+      else if (!it) return;
+      else if (el.dataset.agenda === 'ack') E.acknowledge(world, it.key);
+      else if (el.dataset.agenda === 'restore') E.unacknowledge(world, it.key);
+      else if (el.dataset.agenda === 'act') {
+        const res = E.act(world, world.player, it.action);
+        toast(res.ok ? res.text : res.reason);
+        if (res.ok && !res.rejected) E.acknowledge(world, it.key);
+      }
+      autosave();
+      render(true);
+      return showPending();
+    }
     if (el.dataset.pick) return pick(el.dataset.pick);
     if (el.dataset.sub) { sub[tab] = el.dataset.sub; return render(true); }
     if (el.dataset.ui === 'new') return showStart();
@@ -1503,6 +1599,8 @@ function wire() {
     if (ev.key === 'Escape') { if (!$('popover').hidden) { hidePopover(); if (!moveSel) return; } if (moveSel) return cancelMove(); if (logOpen) { logOpen = false; return renderFeed(); } if (drawerOpen) { drawerOpen = false; return render(true); } return; }
     if (ev.code === 'Space') { ev.preventDefault(); setSpeed(speed ? 0 : 1); }
     else if (['1', '2', '3'].includes(ev.key)) setSpeed(Number(ev.key));
+    else if (ev.key === 'n' || ev.key === 'N') skipMonth();
+    else if (ev.key === '/' && world.player) { ev.preventDefault(); goTo('agenda'); $('orderText')?.focus(); }
   });
 }
 

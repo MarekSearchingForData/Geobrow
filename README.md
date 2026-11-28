@@ -14,12 +14,13 @@ npm run dev        # same, served on http://localhost:8000 with rebuilds
 
 The map fills the screen. Around it:
 
-- **Top bar:** date and speed, your key numbers, and buttons that open the drawer on your state, the selected country, the intelligence brief or the world.
+- **Top bar:** the date with a bar that fills as the month goes by, speed controls, your key numbers, and buttons that open the drawer on the agenda, your state, the selected country, the intelligence brief or the world.
+- **Agenda ("How do you want to proceed?"):** where you give orders in words, and a list of what is pending and what your staff recommend, rated one to three stars. Each item can be acted on, opened or acknowledged. Press `/` to jump to it.
 - **Left rail:** the map view (relations, camps, regimes, religion, food, AI, conflict and so on) and overlays for forces and trade flows.
 - **Drawer:** everything about what is selected, split into tabs. For a country: overview, actions, military, economy, society. For your own state: overview, orders to your cabinet, policy, military, economy, society.
 - **Ticker:** the latest dispatch, alerts that need you (click one to jump to it), and the full log with filters.
 
-Controls: click a country to select it, scroll or pinch to zoom, space to pause, 1–3 for speed, Esc to close whatever is open. With the Forces overlay on, click one of your own armies or fleets and then a country or strait to send it there; click a strait for its traffic and orders. The game autosaves in the browser.
+Time runs at one day a second on normal speed, a week a second on fast and a month a second on fastest; the simulation itself still steps once a month, when the bar fills. Controls: click a country to select it, scroll or pinch to zoom, space to pause, 1–3 for speed, N to jump to next month, Esc to close whatever is open. With the Forces overlay on, click one of your own armies or fleets and then a country or strait to send it there; click a strait for its traffic and orders. The game autosaves in the browser.
 
 ## What is real and what is not
 

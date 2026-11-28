@@ -311,3 +311,25 @@ test('religion shapes affinity, sectarian tension and policy', async () => {
   const sum = Object.values(w.C.FRA.faith.shares).reduce((s, v) => s + v, 0);
   assert.ok(Math.abs(sum - 1) < 1e-6, 'shares still sum to one after drift');
 });
+
+test('the agenda rates what needs the player and respects acknowledgement', async () => {
+  const { agenda, acknowledge, unacknowledge } = await import('../src/engine/index.js');
+  const w = createWorld(data, { seed: 4242, player: 'UKR' });
+  const a = agenda(w);
+  assert.ok(a.open.length >= 3);
+  assert.ok(a.open.every((i) => [1, 2, 3].includes(i.stars) && i.key && i.title && i.text));
+  for (let i = 1; i < a.open.length; i++) assert.ok(a.open[i - 1].stars >= a.open[i].stars, 'most important first');
+  const war = a.open.find((i) => i.key.startsWith('war:'));
+  assert.ok(war?.pending, 'the war in progress is a pending matter');
+  for (const it of a.open) if (it.action) assert.ok(check(w, 'UKR', it.action).ok, `recommended action is possible: ${it.title}`);
+
+  acknowledge(w, war.key);
+  assert.ok(!agenda(w).open.some((i) => i.key === war.key) && agenda(w).acked.some((i) => i.key === war.key));
+  unacknowledge(w, war.key);
+  assert.ok(agenda(w).open.some((i) => i.key === war.key));
+
+  // A crisis raises the stakes: collapsing stability is a three-star item.
+  w.C.UKR.stability = 20;
+  assert.equal(agenda(w).open.find((i) => i.key.startsWith('stability:')).stars, 3);
+  assert.deepEqual(agenda(createWorld(data, { seed: 1 })), { open: [], acked: [] }, 'an observer has no agenda');
+});

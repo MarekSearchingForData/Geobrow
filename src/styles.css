@@ -323,6 +323,25 @@ tr.mine td { color: var(--accent); font-weight: 600; }
 #sections button[aria-pressed='true'] { background: var(--ink); color: var(--panel); }
 #sections .dot { color: var(--accent); font-size: 10px; vertical-align: 2px; }
 
+.when { display: flex; flex-direction: column; gap: 3px; min-width: 7.4em; }
+#date { min-width: 0; font-size: 20px; line-height: 1; }
+#monthbar { height: 4px; border-radius: 2px; background: var(--seq-lo); overflow: hidden; }
+#monthbar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 2px; transition: width 0.1s linear; }
+@media (prefers-reduced-motion: reduce) { #monthbar i { transition: none; } }
+#sections .count { font-family: var(--mono); font-size: 11px; opacity: 0.7; }
+.stars { font-size: 13px; letter-spacing: 1px; color: var(--warn); white-space: nowrap; flex: none; }
+.stars i { font-style: normal; color: var(--line); }
+.stars.s3 { color: var(--foe); }
+.stars.s1 { color: var(--muted); }
+ul.agenda { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+ul.agenda li { display: grid; grid-template-columns: auto 1fr; gap: 10px; padding: 8px 10px; background: var(--raised); border: 1px solid var(--line); border-left: 3px solid var(--warn); border-radius: 4px; }
+ul.agenda li.s3 { border-left-color: var(--foe); }
+ul.agenda li.s1 { border-left-color: var(--line); }
+ul.agenda li > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+ul.agenda li b { font-size: 13.5px; }
+ul.agenda .inline button { padding: 3px 9px; font-size: 12.5px; }
+ul.agenda.acked li { opacity: 0.7; }
+
 #rail { position: absolute; top: calc(var(--top) + 10px); left: max(10px, env(safe-area-inset-left, 0px)); z-index: 2; width: 132px; display: flex; flex-direction: column; gap: 5px; padding: 8px 6px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow); max-height: calc(100% - var(--top) - 70px); overflow-y: auto; }
 #rail > .lbl { padding: 2px 6px 0; font-size: 11px; }
 #modes, #overlays { position: static; display: flex; flex-direction: column; flex-wrap: nowrap; gap: 1px; padding: 0; max-width: none; border: 0; box-shadow: none; background: none; }

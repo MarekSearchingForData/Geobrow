@@ -173,3 +173,9 @@ How much religion matters to a state's behaviour depends on `pol.religious`, the
 **Policy.** A government can appeal to co-religionists abroad (warmer relations with states of the same faith, cooler with religious states of others), favour the majority faith (steadies a uniform country, divides a mixed one, and costs standing with the minority's co-religionists), or curb religion's role in the state (eases minorities, angers a devout majority).
 
 The model describes these dynamics and takes no view on any faith. It leaves out a great deal: denominations beyond the five branches, religiosity of the population as distinct from the state, and religious institutions as actors.
+
+## The agenda (`advisor.js`)
+
+A list of what is waiting on the player and what their staff recommend, rebuilt each month from the state of the world and rated one to three stars: three for things that can end the government or the country if ignored (stability under 35, debt past the crisis line, a neighbour massing troops, a flashpoint on the brink, a war being lost), two for things costing the player now (a war, low stability, a large deficit, high inflation, food stress, missing fuel imports, an election within nine months, sanctions, an ally under attack), and one for opportunities (unspent influence, a trade deal on offer, no spy network on the main rival, lagging in AI). Where there is an obvious move the item carries it, and the move is checked against the rules before it is offered.
+
+Each item has a key. An acknowledged recommendation stays quiet for twelve months; an acknowledged pending matter stays quiet until its situation changes, because the key changes with it (a war that turns from even to losing comes back). The interface stops the clock when a new three-star item appears, unless the player turns that off.
