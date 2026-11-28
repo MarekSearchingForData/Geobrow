@@ -34,7 +34,7 @@ function stepGlobal(world) {
     t += (6 + 60 * Math.sqrt(weight)) * (0.4 + 0.6 * (w.intensity ?? 1));
   }
   const majors = world.ids.filter((id) => world.C[id].gdp / total > 0.02);
-  for (const a of majors) for (const b of majors) if (a < b && opinion(world, a, b) < -40) t += 3;
+  for (const a of majors) for (const b of majors) if (a < b && opinion(world, a, b) < -40) t += 1.5;
   for (const id of world.ids) if (world.C[id].nukeExposed && !world.C[id].nukes) t += 4;
   g.tension = clamp(g.tension + (clamp(t, 0, 100) - g.tension) * 0.08, 0, 100);
 }

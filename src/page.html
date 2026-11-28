@@ -5,8 +5,13 @@
 /*CSS*/
 </style>
 <div id="app">
+  <section id="mapwrap" aria-label="World map">
+    <svg id="map" role="img" aria-label="Map of the world coloured by the selected view"></svg>
+    <div id="tip" class="overlay" hidden></div>
+    <div id="popover" class="overlay" hidden></div>
+  </section>
   <header id="top">
-    <div class="brand">Meridian<small>World simulation from 2026</small></div>
+    <div class="brand">Meridian</div>
     <div class="clock">
       <span id="date">Dec 2026</span>
       <div class="speed" role="group" aria-label="Game speed">
@@ -16,25 +21,30 @@
         <button id="sp3" data-speed="3" aria-pressed="false" title="Fastest">▶▶▶</button>
       </div>
     </div>
+    <nav id="sections" aria-label="Sections"></nav>
     <div class="stats" id="stats"></div>
   </header>
-  <main id="main">
-    <section id="mapwrap" aria-label="World map">
-      <svg id="map" role="img" aria-label="Map of the world coloured by the selected view"></svg>
-      <div id="modes" class="overlay" role="group" aria-label="Map view"></div>
-      <div id="legend" class="overlay"></div>
-      <div id="feed" class="overlay">
-        <header><span class="lbl">Dispatches</span><button id="feedToggle" type="button">Hide</button></header>
-        <ol id="feedList"></ol>
-      </div>
-      <div id="tip" class="overlay" hidden></div>
-      <div id="council" class="overlay" role="status" hidden></div>
-    </section>
-    <aside id="side">
-      <nav id="tabs" role="tablist"></nav>
-      <div id="panel" role="tabpanel"></div>
-    </aside>
-  </main>
+  <nav id="rail" aria-label="Map layers">
+    <span class="lbl">View</span>
+    <div id="modes" role="group" aria-label="Map view"></div>
+    <span class="lbl">Overlays</span>
+    <div id="overlays" role="group" aria-label="Map overlays"></div>
+  </nav>
+  <div id="legend" class="overlay"></div>
+  <div id="movebar" class="overlay" role="status" hidden></div>
+  <div id="council" class="overlay" role="status" hidden></div>
+  <aside id="side" hidden>
+    <header id="sideHead"><div id="sideTitle"></div><button id="sideClose" class="ghost" type="button" aria-label="Close panel">✕</button></header>
+    <nav id="tabs" role="tablist"></nav>
+    <div id="panel" role="tabpanel"></div>
+  </aside>
+  <footer id="ticker">
+    <div id="feed" hidden>
+      <header><div id="feedFilters" class="inline"></div></header>
+      <ol id="feedList"></ol>
+    </div>
+    <div id="tickbar"><button id="tickHead" type="button" aria-expanded="false"></button><div id="alerts"></div></div>
+  </footer>
 </div>
 <div id="modal" hidden></div>
 <div id="toast" role="status" hidden></div>

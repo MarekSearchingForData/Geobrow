@@ -17,7 +17,7 @@ import { canStation, orderMove, unitName, placeName, travelMonths, isCp, MISSION
 export const COST = {
   improve: 8, denounce: 5, trade: 12, aid: 6, alliance: 25, join: 25, leave: 10, sanction: 10, lift: 3,
   destabilize: 20, arm: 10, war: 30, nuke: 30, peace: 0, budget: 0, release: 5,
-  restrict: 10, unrestrict: 2, chipban: 12, chiplift: 3, aipush: 15, spy: 12, strike: 0, deploy: 3, recall: 0, mission: 0, faith: 10,
+  restrict: 10, unrestrict: 2, chipban: 12, chiplift: 3, aipush: 15, spy: 12, strike: 0, deploy: 3, move: 3, recall: 0, mission: 0, faith: 10,
 };
 
 export const LABEL = {
@@ -51,7 +51,7 @@ export function check(world, actor, action) {
   const cost = COST[type] ?? 0;
   if (!A) return no('Unknown country');
   if (A.influence < cost) return no(`Needs ${cost} influence`);
-  if (target && !T && !['deploy'].includes(type)) return no('Unknown target');
+  if (target && !T && !['deploy', 'move'].includes(type)) return no('Unknown target');
   if (target === actor) return no('Not on yourself');
   if (A.overlord && ['war', 'alliance', 'join', 'sanction', 'nuke'].includes(type)) return no(`${nameOf(world, A.overlord)} controls your foreign policy`);
   const op = T ? opinion(world, actor, target) : 0;
@@ -179,6 +179,17 @@ export function check(world, actor, action) {
       if (action.mission && !MISSIONS[action.mission]) return no('Unknown orders');
       if (action.mission === 'blockade' && !isCp(to)) return no('A blockade needs a strait');
       return yes({ cost, unit: idle[0], months: travelMonths(world, actor, to), idle: idle.length });
+    }
+    case 'move': {
+      const u = world.units.find((x) => x.id === action.unit && x.owner === actor);
+      if (!u) return no('No such formation');
+      const to = action.to;
+      if (to === (u.dest ?? u.at)) return no(u.dest ? 'Already on its way there' : 'Already there');
+      const where = canStation(world, actor, to, u.kind);
+      if (!where.ok) return no(where.reason);
+      if (action.mission && !MISSIONS[action.mission]) return no('Unknown orders');
+      if (action.mission === 'blockade' && !isCp(to)) return no('A blockade needs a strait');
+      return yes({ cost: to === actor ? 0 : cost, unit: u, months: travelMonths(world, u.dest ? u.from : u.at, to) });
     }
     case 'recall':
     case 'mission': {
@@ -383,6 +394,12 @@ export function act(world, actor, action) {
       orderMove(world, u, action.to, action.mission);
       if (action.mission === 'blockade') world.global.tension = clamp(world.global.tension + 3, 0, 100);
       if (isPlayer) note('war', `${A.name} orders its ${unitName(u)} to ${placeName(world, action.to)}${action.mission === 'blockade' ? ' to impose a blockade' : action.mission === 'escort' ? ' to escort shipping' : ''}. It arrives in ${res.months} month${res.months > 1 ? 's' : ''}.`, [actor]);
+      return yes({ text: `${unitName(u)} under way to ${placeName(world, action.to)}: ${res.months} month${res.months > 1 ? 's' : ''}.` });
+    }
+    case 'move': {
+      const u = res.unit;
+      orderMove(world, u, action.to, action.mission);
+      if (action.mission === 'blockade') world.global.tension = clamp(world.global.tension + 3, 0, 100);
       return yes({ text: `${unitName(u)} under way to ${placeName(world, action.to)}: ${res.months} month${res.months > 1 ? 's' : ''}.` });
     }
     case 'recall': {

@@ -54,6 +54,11 @@ export function stepFlashpoints(world) {
       const [a, b] = pairs(f)[Math.floor((world.turn + f.name.length) % pairs(f).length)];
       const jump = 4 + Math.abs(randNorm(world)) * 6;
       f.offset += jump;
+      // Parties on the same side face an insurgency together; the incident is an attack on one of them.
+      if (opinion(world, a, b) > 30) {
+        if (f.tension > 55) log(world, 'war', `${f.name}: insurgents mount a major attack in ${world.C[a].name}. The government vows to hit back.`, [a, b], false);
+        continue;
+      }
       shiftOpinion(world, a, b, -4);
       world.global.tension = clamp(world.global.tension + jump / 25, 0, 100); // one local incident barely moves the world
       const involved = a === world.player || b === world.player;

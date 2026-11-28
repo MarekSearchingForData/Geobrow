@@ -12,7 +12,14 @@ npm run dev        # same, served on http://localhost:8000 with rebuilds
 
 `dist/` is a static site; host it anywhere.
 
-Controls: click a country to select it, scroll or pinch to zoom, space to pause, 1–3 for speed. The game autosaves in the browser.
+The map fills the screen. Around it:
+
+- **Top bar:** date and speed, your key numbers, and buttons that open the drawer on your state, the selected country, the intelligence brief or the world.
+- **Left rail:** the map view (relations, camps, regimes, religion, food, AI, conflict and so on) and overlays for forces and trade flows.
+- **Drawer:** everything about what is selected, split into tabs. For a country: overview, actions, military, economy, society. For your own state: overview, orders to your cabinet, policy, military, economy, society.
+- **Ticker:** the latest dispatch, alerts that need you (click one to jump to it), and the full log with filters.
+
+Controls: click a country to select it, scroll or pinch to zoom, space to pause, 1–3 for speed, Esc to close whatever is open. With the Forces overlay on, click one of your own armies or fleets and then a country or strait to send it there; click a strait for its traffic and orders. The game autosaves in the browser.
 
 ## What is real and what is not
 
