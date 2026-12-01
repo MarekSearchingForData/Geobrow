@@ -333,3 +333,18 @@ test('the agenda rates what needs the player and respects acknowledgement', asyn
   assert.equal(agenda(w).open.find((i) => i.key.startsWith('stability:')).stars, 3);
   assert.deepEqual(agenda(createWorld(data, { seed: 1 })), { open: [], acked: [] }, 'an observer has no agenda');
 });
+
+test('a plain strike order is read directly, with the scale if one was named', async () => {
+  const E = await import('../src/engine/index.js');
+  const { loadData } = await import('../scripts/simulate.mjs');
+  const w = E.createWorld(await loadData(), { seed: 5, player: 'USA' });
+  assert.deepEqual(E.directOrder(w, 'nuke Iran'), { type: 'strike', target: 'IRN', level: null });
+  assert.equal(E.directOrder(w, 'I want to nuke Iran, total').level, 'full');
+  assert.equal(E.directOrder(w, 'Tactical nuclear strike on North Korea').target, 'PRK');
+  assert.equal(E.directOrder(w, 'tactical nuclear strike on North Korea').level, 'tactical');
+  assert.equal(E.directOrder(w, 'launch the missiles at Moscow, all-out').target, 'RUS');
+  assert.equal(E.directOrder(w, 'Stop Iran from getting a nuke'), null);
+  assert.equal(E.directOrder(w, "don't nuke Iran"), null);
+  assert.equal(E.directOrder(w, 'improve relations with Iran'), null);
+  assert.equal(E.countryIn(w, 'pressure South Korea and Korea'), 'KOR');
+});

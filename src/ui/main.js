@@ -699,20 +699,22 @@ function labBlock() {
     <div class="inline">${pickList('shock', Object.entries(E.SHOCKS).map(([k, d]) => [k, d.label]), 'Event')}${fields.join('')}<button class="act danger" data-ui="labFire" style="flex-direction:row"><b>Trigger</b></button></div></div>`;
 }
 
-function confirmStrike(target) {
+function confirmStrike(target, asked = null) {
   const p = world.player;
   const r = E.check(world, p, { type: 'strike', target, level: 'tactical' });
   const T = world.C[target];
   if (!r.ok) return toast(r.reason);
+  const mark = (lv) => (asked === lv ? ' asked' : '');
+  const tag = (lv) => (asked === lv ? ' <span class="chip bad">Your order</span>' : '');
   const reply = r.theirs > 0 ? `${nm(target)} has about ${r.theirs.toLocaleString('en')} warheads and will almost certainly answer in kind, possibly one step higher.` : r.patron ? `${nm(target)} has no nuclear weapons, but ${nm(r.patron)} guarantees its defence and may answer for it.` : `${nm(target)} cannot answer with nuclear weapons.`;
   const fullWinter = E.winterLossFor(Math.min(Math.ceil(r.mine * 0.6), 400) * 0.045 + (r.theirs > 0 ? Math.min(Math.ceil(r.theirs * 0.6), 400) * 0.045 : 0));
   showModal(`<div class="card"><span class="lbl">Nuclear release authority</span><h2>Use nuclear weapons against ${nm(target)}?</h2>
     <p>You hold ${r.mine.toLocaleString('en')} warheads. ${reply}</p>
     <p class="sub">Any use breaks a taboo that has held since 1945. Every government not allied to you will cut you off, and it cannot be undone.</p>
     <div class="options">
-      <button class="act danger" data-level="tactical"><b>Tactical strike</b><small>A few warheads on ${nm(target)}'s forces in the field. Breaks its army, kills tens of thousands, and invites the same in return.</small></button>
-      <button class="act danger" data-level="limited"><b>Limited strike</b><small>Dozens of warheads on cities and bases. Millions dead in ${nm(target)}; the war ends because nothing is left to win.</small></button>
-      <button class="act danger" data-level="full"><b>Full-scale attack</b><small>Most of your arsenal, aimed at ending ${nm(target)} as a country.${T.pop > 5e7 ? ` If it answers in kind, soot from the fires could cut world harvests by around ${Math.round(fullWinter * 100)}% for years.` : ''}</small></button>
+      <button class="act danger${mark('tactical')}" data-level="tactical"><b>Tactical strike${tag('tactical')}</b><small>A few warheads on ${nm(target)}'s forces in the field. Breaks its army, kills tens of thousands, and invites the same in return.</small></button>
+      <button class="act danger${mark('limited')}" data-level="limited"><b>Limited strike${tag('limited')}</b><small>Dozens of warheads on cities and bases. Millions dead in ${nm(target)}; the war ends because nothing is left to win.</small></button>
+      <button class="act danger${mark('full')}" data-level="full"><b>Total attack${tag('full')}</b><small>Most of your arsenal, aimed at ending ${nm(target)} as a country.${T.pop > 5e7 ? ` If it answers in kind, soot from the fires could cut world harvests by around ${Math.round(fullWinter * 100)}% for years.` : ''}</small></button>
       <button class="ghost" data-level="">Stand down</button>
     </div></div>`, (b) => {
     if (b.dataset.level == null) return;
@@ -986,6 +988,18 @@ function ordersBlock() {
 
 async function briefCabinet(directive, auto = false) {
   if (cabinetBusy || !world?.player || !directive.trim()) return;
+  // A plain order to use nuclear weapons is not a matter for interpretation: go straight to
+  // release authority and let the leader pick the scale.
+  const direct = auto ? null : E.directOrder(world, directive);
+  if (direct) {
+    const r = E.check(world, world.player, { type: 'strike', target: direct.target, level: 'tactical' });
+    setSpeed(0);
+    cabinetPlan = null;
+    cabinetNote = r.ok ? '' : `You ordered a nuclear strike on ${nm(direct.target)}. It cannot be carried out: ${r.reason.toLowerCase()}.${me().nukes > 0 ? '' : ' A weapons programme can be started from Your state, Budget, and takes about four years.'}`;
+    renderPanel(true);
+    if (r.ok) confirmStrike(direct.target, direct.level);
+    return;
+  }
   cabinetBusy = true;
   cabinetPlan = null;
   cabinetNote = '';

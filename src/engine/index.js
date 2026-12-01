@@ -14,7 +14,7 @@ export { COMMODITIES, supplyShare, foodStress } from './markets.js';
 export { computeAccess, chipLeverage, frontier } from './airace.js';
 export { FAMILIES, describe, grievance, isDemocracy, holdsElections } from './politics.js';
 export { flashpointBetween } from './flashpoints.js';
-export { cabinetPrompt, reviewPlan, executePlan } from './cabinet.js';
+export { cabinetPrompt, reviewPlan, executePlan, directOrder, countryIn } from './cabinet.js';
 export { LEVELS, winterLossFor, escalationRisk } from './doom.js';
 export { agenda, acknowledge, unacknowledge } from './advisor.js';
 export { FAITHS, BRANCHES, describeFaith, sectarianTension, faithAffinity } from './religion.js';

@@ -603,3 +603,4 @@ ul.agenda li.s3 { background: color-mix(in oklab, var(--foe) 7%, transparent); }
   .lockup .mark { width: 40px; height: 40px; }
   .card { padding: 18px; }
 }
+.options .act.asked { border-color: var(--foe); box-shadow: inset 0 0 0 1px var(--foe); background: color-mix(in oklab, var(--foe) 14%, transparent); }

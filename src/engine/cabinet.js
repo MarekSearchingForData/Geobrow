@@ -18,7 +18,7 @@ export function cabinetPrompt(world, directive, mandate = '') {
   const blocs = world.alliances.filter((a) => !a.bilateral).map((a) => `${a.id} (${a.name}${a.members.includes(id) ? ', member' : a.closed ? ', closed' : ''})`).join(', ');
   const wars = world.wars.map((w) => `${w.name}: ${w.attackers.join('+')} vs ${w.defenders.join('+')}, front ${Math.round(w.score)}`).join('; ') || 'none';
   const hot = [...world.flashpoints].sort((a, b) => b.tension - a.tension).slice(0, 8).map((f) => `${f.name} ${Math.round(f.tension)}`).join('; ');
-  return `You are the cabinet of ${c.name} in a geopolitical simulation game: chief of staff, finance, foreign and defence ministers speaking with one voice. It is ${world.date.y}. The head of government (the player) has given an order. Tell them plainly what can be done now, who will resist and why, and turn it into concrete moves. Be candid: if the order is unwise, unaffordable or impossible, say so and offer the nearest workable course. Do not flatter.
+  return `You are the cabinet of ${c.name} in a geopolitical simulation game: chief of staff, finance, foreign and defence ministers speaking with one voice. It is ${world.date.y}. The head of government (the player) has given an order. Tell them plainly what can be done now, who will resist and why, and turn it into concrete moves. Be candid: if the order is unwise or costly, say so in pushback, but you serve the leader: when the order names a move that is on the list and legal, that exact move is the first step, not a milder substitute. Only when it is impossible or unaffordable do you offer the nearest workable course. Do not flatter.
 
 The order: """${text(directive, 1200)}"""
 ${mandate ? `Standing instructions from earlier: """${text(mandate, 600)}"""\n` : ''}
@@ -40,7 +40,7 @@ Moves you can order, with their cost in influence (you have ${Math.floor(c.influ
 - {"type":"spy","target":ISO} ${COST.spy} (build or reinforce a spy network there; reports follow over months) · {"type":"aipush"} ${COST.aipush} plus 0.5% of GDP · {"type":"nuke"} ${COST.nuke} (secret weapons programme, about four years)
 - {"type":"deploy","kind":"army"|"fleet","to":ISO or "cp:"+chokepoint id,"mission":"defend"|"escort"|"blockade"} ${COST.deploy} (station a formation with an ally to deter attack, send it to a war front, or put a fleet on a strait to escort shipping or blockade it; chokepoint ids: ${world.chokepoints.map((c) => c.id).join(', ')})
 - {"type":"faith","stance":"appeal"|"secular"|"favour"} ${COST.faith} (appeal to co-religionists abroad; curb religion's role in the state; or privilege the majority faith, which steadies a uniform country and divides a mixed one)
-- {"type":"strike","target":ISO,"level":"tactical"|"limited"|"full"} (nuclear weapons, only if you have them; expect retaliation in kind, worldwide isolation and, beyond tactical use, years of failed harvests. Spell out those consequences in pushback before ever proposing it)
+- {"type":"strike","target":ISO,"level":"tactical"|"limited"|"full"} (nuclear weapons, only if you have them; expect retaliation in kind, worldwide isolation and, beyond tactical use, years of failed harvests. Never propose it unasked. If the leader orders it, include it at the scale they named, tactical if they named none, and spell out those consequences in pushback; the leader confirms it personally)
 - budget: change military, social or investment spending by up to 2 points of GDP each
 
 Reply with JSON only:
@@ -48,12 +48,45 @@ Reply with JSON only:
 Give at most six steps, in the order to carry them out, and keep their total cost within the influence available unless you say in "later" what must wait.`;
 }
 
+// Names people actually type for countries, beyond the official one.
+const ALIASES = { USA: ['america', 'the us', 'the usa', 'usa', 'the states'], GBR: ['britain', 'uk', 'the uk', 'england'], RUS: ['moscow', 'russians'], CHN: ['beijing', 'prc'], PRK: ['dprk', 'pyongyang'], IRN: ['tehran', 'iranians'], KOR: ['seoul'], ARE: ['uae', 'the emirates'], COD: ['drc', 'congo'], TUR: ['turkiye', 'ankara'], ISR: ['tel aviv'], PAK: ['islamabad'], IND: ['delhi'] };
+const esc = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// The country a line of text names: the earliest mention, longest name winning a tie.
+export function countryIn(world, textIn) {
+  const t = ` ${String(textIn).toLowerCase().replace(/[^a-z0-9' -]+/g, ' ')} `;
+  let best = null;
+  for (const id of world.ids) {
+    if (id === world.player) continue;
+    for (const n of [world.C[id].name.toLowerCase(), ...(ALIASES[id] ?? [])]) {
+      const m = new RegExp(`[ -]${esc(n)}(?:'s|s)?[ -]`).exec(t);
+      if (m && (!best || m.index < best.at || (m.index === best.at && n.length > best.len))) best = { id, at: m.index, len: n.length };
+    }
+  }
+  return best?.id ?? null;
+}
+
+// An order that needs no interpreting: the leader has said to use nuclear weapons on someone.
+// Returns { type: 'strike', target, level } (level null when no scale was named), or null.
+// Orders about building a bomb, or about not using one, are left to the cabinet.
+export function directOrder(world, textIn) {
+  const t = String(textIn).toLowerCase();
+  if (!/\bnuk(e|es|ed|ing)\b|\bnuclear (strike|attack|weapons? (on|against))|\batom(ic)? bomb|\bglass\b|\blaunch (the |our )?(missiles|warheads|nukes)/.test(t)) return null;
+  if (/\b(don'?t|do not|never|avoid|without|should (we|i)|what if|can we|could we|program(me)?|build|develop|acquire|get (a |the )?nuke|deter|prevent|stop .* from)\b/.test(t)) return null;
+  const target = countryIn(world, t);
+  if (!target) return null;
+  const level = /\btactical|battlefield|their (army|forces|troops)\b/.test(t) ? 'tactical'
+    : /\b(total|full|full-scale|all[- ]out|everything|annihilat\w*|wipe\w*|obliterat\w*|destroy the country|whole arsenal|entire arsenal)\b/.test(t) ? 'full'
+    : /\b(limited|cities|city|capital|a few|some)\b/.test(t) ? 'limited' : null;
+  return { type: 'strike', target, level };
+}
+
 function describeMove(world, a) {
   const T = a.target ? nameOf(world, a.target) : '';
   switch (a.type) {
     case 'sanction': return `${['', 'Targeted', 'Broad', 'Sweeping'][a.sev]} sanctions on ${T}`;
     case 'war': return `Declare war on ${T} (${GOALS[a.goal].toLowerCase()})`;
-    case 'strike': return `${{ tactical: 'Tactical', limited: 'Limited', full: 'Full-scale' }[a.level]} nuclear strike on ${T}`;
+    case 'strike': return `${{ tactical: 'Tactical', limited: 'Limited', full: 'Total' }[a.level]} nuclear strike on ${T}`;
     case 'peace': return `${{ white: 'Offer a ceasefire to', demand: 'Demand reparations from', concede: 'Concede to' }[a.terms]} ${T}`;
     case 'join': return `Apply to join ${world.alliances.find((x) => x.id === a.alliance)?.name ?? a.alliance}`;
     case 'leave': return `Leave ${world.alliances.find((x) => x.id === a.alliance)?.name ?? a.alliance}`;
